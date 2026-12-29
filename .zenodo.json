@@ -1,0 +1,65 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200 (Lean 4)",
+  "description": "For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. Lean 4 verifies both estimates in one theorem and the counting identities in a supporting lemma, with no external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. The earlier paper (doi:10.5281/zenodo.25715564) already proved a surplus and the resulting degree bound for nonpencils of size at least three under an unspecified fractional cap. Here the squared correction covers all arrangements for sufficiently large sizes, and the cap and surplus are explicit.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "pseudoline arrangements",
+    "wiring diagrams",
+    "incidences"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25757639",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/pseudoline-incidences-above-n2-3",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.25715564",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.37236/8335",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1201/b18333",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.4064/sm-20-2-181-225",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/bf02579184",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/bf02579194",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

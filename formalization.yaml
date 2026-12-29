@@ -1,0 +1,385 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200
+  description: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines
+    in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes
+    exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most
+    n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. Lean 4 verifies both estimates in one theorem and the counting identities in a supporting lemma, with no external hypotheses. Generated and checked by AI systems. No human mathematician
+    has yet refereed the proof. https://mathdiscoveries.org/results/pseudoline-incidences-above-n2-3
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - math.CO
+  - cs.CG
+  - math.MG
+  msc2020:
+  - 52C30
+  - 52C35
+  - 52C10
+sources:
+- title: Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25757639"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25757639"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "incidence_lower_large formalizes both bounds and the contrapositive of the line degree conclusion. incidence_counts proves the counting identities and average in the setup. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Tyler B. Hughes (doi:10.5281/zenodo.25715564) already proved a surplus and the resulting degree bound for nonpencils of size at least three under an unspecified fractional cap. Here the squared correction covers all arrangements for sufficiently large sizes, and the cap and surplus are explicit. Companion page: https://mathdiscoveries.org/results/pseudoline-incidences-above-n2-3."
+- title: A Uniform Surplus Above n^2/3 Incidences for Low-Multiplicity Pseudoline Arrangements
+  authors:
+  - Tyler B. Hughes
+  id: doi:10.5281/zenodo.25715564
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25715564
+  relationship: adapts
+  author_endorsement: participated
+  note: The Lean proof of small_mult supplies the wiring construction and the finite grid method. PseudolineArrangement.wiring
+    transports multiplicities and truncated_wiring extends the grid calculation to arrangements with omitted large
+    crossings and a new kernel. Tyler B. Hughes (doi:10.5281/zenodo.25715564) already proved a surplus and the resulting
+    degree bound for nonpencils of size at least three under an unspecified fractional cap. Here the squared correction
+    covers all arrangements for sufficiently large sizes, and the cap and surplus are explicit.
+- title: schoenflies-lean
+  authors:
+  - Álvaro Begué
+  id: https://github.com/alonamaloh/schoenflies-lean
+  type: other
+  location: commit 05a43d2
+  relationship: adapts
+  author_endorsement: n/a
+  note: The port of the Jordan curve and Jordan–Schoenflies proofs supplies Schoenflies.jordan_curve_theorem and
+    Schoenflies.jordan_schoenflies_of_homeomorph for the topology used in lineAtInfinityTheorem.
+- title: Pseudoline arrangements
+  authors:
+  - Stefan Felsner
+  - Jacob E. Goodman
+  id: https://www.csun.edu/~ctoth/Handbook/chap5.pdf
+  type: paper
+  location: Handbook of Discrete and Computational Geometry, 3rd edition (2017), Chapter 5, Theorem 5.1.4
+  relationship: adapts
+  author_endorsement: n/a
+  note: Theorem 5.1.4 gives a wiring representation. PseudolineArrangement.wiring uses the incidence data constructed
+    for nonpencils by wiringIncidence_of_lineAtInfinity.
+- title: Proof of a conjecture of Burr, Grünbaum, and Sloane
+  authors:
+  - Jacob E. Goodman
+  id: https://www.sciencedirect.com/science/article/pii/0012365X80900965
+  type: paper
+  location: Discrete Mathematics 32 (1980), 27–35
+  relationship: adapts
+  author_endorsement: n/a
+  note: Wiring representation as quoted in Felsner and Goodman, Theorem 5.1.4. Only the abstract of the original
+    article was read.
+- title: A Note on the Weak Dirac Conjecture
+  authors:
+  - Zeye Han
+  id: https://arxiv.org/abs/1701.06266
+  type: paper
+  location: Theorem 9
+  relationship: adapts
+  author_endorsement: n/a
+  note: Theorem 9 gives the dual integer degree conclusion for nonconcurrent real straight lines. incidence_lower_large
+    proves the degree conclusion for sufficiently large pseudoline arrangements under the n/200 cap by averaging.
+    Alternate identifier 10.37236/6688.
+- title: Spanned lines and Langer's inequality
+  authors:
+  - Frank de Zeeuw
+  id: https://arxiv.org/abs/1802.08015
+  type: paper
+  location: Theorem 1.1
+  relationship: background
+  author_endorsement: n/a
+  note: At least n(n + 3)/3 incidences over the complex numbers when at most 2n/3 points are collinear. It applies
+    to straight lines.
+- title: Logarithmic orbifold Euler numbers of surfaces with applications
+  authors:
+  - Adrian Langer
+  id: https://arxiv.org/abs/math/0012180
+  type: paper
+  location: Proposition 11.3.1
+  relationship: adapts
+  author_endorsement: n/a
+  note: Proposition 11.3.1 gives at least n²/3 + n incidences for n ≥ 3 distinct complex projective lines if no
+    point lies on more than 2n/3 of them. By averaging, some line then contains at least ⌈n/3⌉ + 1 vertices.
+    The theorem incidence_lower_large proves this degree bound by a different argument for all sufficiently large
+    arrangements of n pseudolines in the real projective plane with every vertex of multiplicity at most n/200.
+- title: The Dirac–Goodman–Pollack Conjecture
+  authors:
+  - Adrian Dumitrescu
+  id: https://arxiv.org/abs/2204.06101
+  type: paper
+  location: Theorems 8, 9 and 10
+  relationship: background
+  author_endorsement: n/a
+  note: Theorem 8 gives a pseudoline with at least n/845 vertices for sufficiently large nontrivial arrangements.
+    Also published as doi:10.1007/s00454-023-00487-z.
+- title: Hirzebruch-type inequalities viewed as tools in combinatorics
+  authors:
+  - Piotr Pokora
+  id: https://doi.org/10.37236/8335
+  type: paper
+  location: The Electronic Journal of Combinatorics 28 (2021), P1.9, Theorem 3
+  relationship: adapts
+  author_endorsement: n/a
+  note: Theorem 3 states Melchior’s inequality for nonconcurrent real projective lines. WiringDiagram.sum_deficit
+    replaces this step in the incidence argument. Alternate identifier arXiv:1808.09167.
+- title: Über Vielseite der projektiven Ebene
+  authors:
+  - Eberhard Melchior
+  id: https://zbmath.org/0025.09105
+  type: paper
+  location: Deutsche Mathematik 5 (1941), 461–475
+  relationship: adapts
+  author_endorsement: n/a
+  note: Real line inequality as quoted in Pokora, Theorem 3. Only reviews of the original were read. The descent
+    count here allows a linear error.
+- title: Measure Theory and Fine Properties of Functions
+  authors:
+  - Lawrence Craig Evans
+  - Ronald F. Gariepy
+  id: https://doi.org/10.1201/b18333
+  type: book
+  location: Revised edition (2015), §6.1.2, Theorem 6.2, p. 260, https://doi.org/10.1201/b18333
+  relationship: adapts
+  author_endorsement: n/a
+  note: Theorem 6.2 (§6.1.2) gives the Sobolev differentiability used in §0 fact 4 and §3 Lemma 1 of sources/proof.md.
+    In Lean, the proof of exists_affine_scale replaces this step with almost everywhere differentiability of
+    Lipschitz maps.
+- title: Local properties of solutions of elliptic partial differential equations
+  authors:
+  - Alberto P. Calderón
+  - Antoni Zygmund
+  id: https://doi.org/10.4064/sm-20-2-181-225
+  type: paper
+  location: Studia Mathematica 20 (1961), 181–225
+  relationship: adapts
+  author_endorsement: n/a
+  note: The original proof of the local law uses Calderón–Zygmund differentiability as quoted in Evans and Gariepy,
+    Theorem 6.2. The original article was not read. In Lean, the proof of exists_affine_scale replaces this
+    Sobolev step with almost everywhere differentiability of Lipschitz maps.
+- title: A Pseudoline Counterexample to the Strong Dirac Conjecture
+  authors:
+  - Ben D. Lund
+  - George B. Purdy
+  - Justin W. Smith
+  id: arXiv:1202.3110
+  type: paper
+  location: https://arxiv.org/abs/1202.3110
+  relationship: background
+  author_endorsement: not-contacted
+  note: Examples of pseudoline arrangements with an upper bound on the largest line degree. Also published as doi:10.37236/4015.
+- title: On the number of regions and multiplicities of vertices in plane arrangements
+  authors:
+  - Igor Shnurnikov
+  id: arXiv:1203.1296
+  type: paper
+  location: https://arxiv.org/abs/1203.1296
+  relationship: background
+  author_endorsement: not-contacted
+  note: Theorem 3 gives a linear inequality in the vertex counts. See also the published version doi:10.1007/s00454-015-9744-4
+    with a different multiplicity restriction.
+- title: Progress on Dirac's Conjecture
+  authors:
+  - Michael S. Payne
+  - David R. Wood
+  id: arXiv:1207.3594
+  type: paper
+  location: https://arxiv.org/abs/1207.3594
+  relationship: background
+  author_endorsement: not-contacted
+  note: Theorem 4 concerns incidences of real points with their spanned lines. Also published as doi:10.37236/3722.
+- title: On the Sylvester-Gallai and the orchard problem for pseudoline arrangements
+  authors:
+  - Jürgen Bokowski
+  - Piotr Pokora
+  id: arXiv:1607.05864
+  type: paper
+  location: https://arxiv.org/abs/1607.05864
+  relationship: background
+  author_endorsement: not-contacted
+  note: Small configurations of pseudolines and triple points.
+- title: A new progress on Weak Dirac conjecture
+  authors:
+  - Hoang-Ha Pham
+  - Tien-Cuong Phi
+  id: arXiv:1607.08398
+  type: paper
+  location: https://arxiv.org/abs/1607.08398
+  relationship: background
+  author_endorsement: not-contacted
+  note: Row C8 of the search log quotes the degree bound as printed. The proof uses n ≥ 5 for the bound n/26 + 2 on the maximum degree of a noncollinear real point set. The three vertices of a triangle each have degree 2, below 2 + 3/26.
+- title: The Archimedean limit of random sorting networks
+  authors:
+  - Duncan Dauvergne
+  id: arXiv:1802.08934
+  type: paper
+  location: https://arxiv.org/abs/1802.08934
+  relationship: background
+  author_endorsement: not-contacted
+  note: Trajectory limits in random sorting networks.
+- title: Combinatorics of free and simplicial line arrangements
+  authors:
+  - David Geis
+  id: arXiv:1809.09362
+  type: paper
+  location: https://arxiv.org/abs/1809.09362
+  relationship: background
+  author_endorsement: not-contacted
+  note: Ordinary crossings and real roots of characteristic polynomials.
+- title: Characterizing real-representable matroids with large average hyperplane-size
+  authors:
+  - Rutger Campbell
+  - Matthew E. Kroeker
+  - Ben Lund
+  id: arXiv:2410.05513
+  type: paper
+  location: https://arxiv.org/abs/2410.05513
+  relationship: background
+  author_endorsement: not-contacted
+  note: Average flat sizes in representable matroids.
+- title: A Miyaoka-Yau inequality for hyperplane arrangements in $\mathbb{CP}^n$
+  authors:
+  - Martin de Borbon
+  - Dmitri Panov
+  id: arXiv:2411.09573
+  type: paper
+  location: https://arxiv.org/abs/2411.09573
+  relationship: background
+  author_endorsement: not-contacted
+  note: The proof of the semistable cone inequality uses parabolic bundles. Conjecture 7.42 concerns an extension to pseudolines.
+- title: The Hirzebruch quadratic form of a hyperplane arrangement and flat logarithmic connections
+  authors:
+  - Martin de Borbon
+  - Dmitri Panov
+  id: arXiv:2601.15430
+  type: paper
+  location: https://arxiv.org/abs/2601.15430
+  relationship: background
+  author_endorsement: not-contacted
+  note: Under strict nonconcentration, a balanced Hermitian metric makes the unit normals a tight frame. The authors sum squared absolute inner products to obtain the incidence inequality in Corollary 4.1.
+- title: Ordinary lines, point degrees, and matroid density
+  authors:
+  - Matthew E. Kroeker
+  - Ben Lund
+  id: arXiv:2610.21415
+  type: paper
+  location: https://arxiv.org/abs/2610.21415
+  relationship: background
+  author_endorsement: not-contacted
+  note: Point degrees for complex point sets.
+- title: Random Sorting Networks
+  authors:
+  - Omer Angel
+  - Alexander E. Holroyd
+  - Dan Romik
+  - Bálint Virág
+  id: arXiv:math/0609538
+  type: paper
+  location: https://arxiv.org/abs/math/0609538
+  relationship: background
+  author_endorsement: not-contacted
+  note: Probabilistic limits for sorting networks.
+- title: On the lattice property of the plane and some problems of Dirac, Motzkin and Erdős in combinatorial geometry
+  authors:
+  - József Beck
+  id: doi:10.1007/bf02579184
+  type: paper
+  location: https://doi.org/10.1007/bf02579184
+  relationship: background
+  author_endorsement: not-contacted
+  note: Connecting lines and degrees in Euclidean point sets.
+- title: Extremal problems in discrete geometry
+  authors:
+  - Endre Szemerédi
+  - William T. Trotter
+  id: doi:10.1007/bf02579194
+  type: paper
+  location: https://doi.org/10.1007/bf02579194
+  relationship: background
+  author_endorsement: not-contacted
+  note: An upper incidence estimate for Euclidean points and lines.
+- title: Point-balanced arrangements in the real projective plane and the Hirzebruch property
+  authors:
+  - Martin de Borbon
+  id: arXiv:2610.09826
+  type: paper
+  location: https://arxiv.org/abs/2610.09826
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The doubled angles in Proposition 3.1 motivate the doubled directions in Harmonic.phase.
+    The Lean proof assumes no result from this paper. The angles here may coincide.
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: IncidenceBoundAbovePseudolineArrangements
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: IncidenceBoundAbovePseudolineArrangements/Verify.lean
+  sanity_file: IncidenceBoundAbovePseudolineArrangements/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 2
+  exact_claims: 4
+  total_claims: 4
+  claims_counted_in: IncidenceBoundAbovePseudolineArrangements/fidelity.json
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations:
+- id: https://github.com/alonamaloh/schoenflies-lean
+  relationship: builds-on
+  note: Álvaro Begué, commit 05a43d2, Apache-2.0. The bundled port supplies the Jordan curve and Jordan–Schoenflies
+    theorems for the proof of lineAtInfinityTheorem.
+- id: https://github.com/mathdiscoveries/pseudoline-n-over-3-lower-bou-split-4d30fac7870d
+  relationship: builds-on
+  note: Tyler B. Hughes, Mathdisc commit 46d54d88b46c3e8ed5c943d4d2749b9598240bc5. The Wiring directory adapts the
+    topology and finite local estimates from this Lean package.
+status:
+  scope: The two compared theorems cover counting, the cutoff estimate, the cap estimate, the degree conclusion
+    and its contrapositive.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: Lean checks the proofs and reports the axioms of the compared statements.
+    prompting_notes: AI assistants formalized the statements, proofs and tests from the mathematical sources and
+      adapted the earlier Lean files.
+  spend_usd: not tracked
+  notes: "The human author operated the automated workflow and oversees release decisions. AI systems produced the discovery, the written proof and the Lean formalization. The Lean 4 kernel checks the proofs during lake build. Verify.lean reports the axioms for the two listed declarations. The included Schoenflies library is credited separately. Challenge.lean contains placeholders for comparison. Solution.lean imports the proved library. Specific AI model names and versions are not included in this archive."
+fidelity:
+  divergences: Pseudolines are labelled by Fin n. A finite partition of unity on a wiring diagram replaces the weak
+    limits of pair measures. The linear error in the descent count is absorbed by the asymptotic tolerance. limit_bound
+    recovers Theorem A from the uniform finite estimate.
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: IncidenceBoundAbovePseudolineArrangements
+  theorems:
+  - name: incidence_counts
+    informal: For n ≥ 1 pseudolines in an arrangement the two incidence sums coincide, some line carries at least
+      I/n vertices and the ordered pair count is n(n−1).
+  - name: incidence_lower_large
+    informal: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines
+      in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes
+      exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most
+      n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. The same threshold
+      gives the contrapositive of the degree bound.

@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "target": "IncidenceBoundAbovePseudolineArrangements",
+  "discipline": "pure-math",
+  "sources_sha256": "f56694fa4100fe35895f7f662dc3d90e2724155dca7ca6ce92105d0a11ece8d2",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 4746,
+    "specification_definitions": 10,
+    "compared_theorems": 2,
+    "supporting": 4744,
+    "note": "axiom_reports counts the standalone #print axioms queries in IncidenceBoundAbovePseudolineArrangements/Verify.lean, not all declarations."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "> I counts incidences between vertices and pseudolines. Equivalently, I is the\n> sum over the pseudolines of the number of distinct vertices on each, so some\n> pseudoline has at least I/n vertices. Every pair of pseudolines meets at\n> exactly one vertex, so Σ_v r_v(r_v − 1) = n(n − 1).",
+      "lean_theorem": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "lean_statement_sha256": "cf42855278e7589630fbc701a1b3444db38f7940875d8cd3aa52b996fa67860c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "IncidenceBoundAbovePseudolineArrangements.Sanity.incidence_counts_nonvacuous",
+      "justification": "Matches all three assertions verbatim for every topological PseudolineArrangement n (n ≥ 1, including n = 1 and pencils): double counting ∑ v ∈ A.vertices, A.mult v = ∑ i, (A.verticesOn i).card in ℕ; existence of a pseudoline i with real quotient (∑ v, (A.mult v : ℝ)) / n ≤ ((A.verticesOn i).card : ℝ) where n ≥ 1 prevents division by zero; and pair counting ∑ v ∈ A.vertices, A.mult v * (A.mult v - 1) = n * (n - 1) where A.mult v ≥ 2 on vertices and n ≥ 1 prevent truncation. Bundling vertices : Finset Plane is non-restrictive by Sanity.vertex_enumeration, and nonvacuity is witnessed by Sanity.incidence_counts_nonvacuous. No external theorem is assumed."
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "> For every ε in (0,1) there is an integer N(ε) such that every\n> arrangement of n ≥ N(ε) pseudolines satisfies\n>\n> I ≥ c·(n² − Σ r_v²) − ε·n²,\n>\n> where the sum runs only over the vertices v with r_v ≥ ε·n. [Theorem context: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. The same threshold gives the contrapositive of the degree bound.]",
+      "lean_theorem": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "lean_statement_sha256": "b0fe2682dd3f7ce86d89c191e33c9e88917de11786b9e8fd289bdb597d1350c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct of incidence_lower_large proves ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ N : ℕ, ∀ n ≥ N, ∀ A : PseudolineArrangement n, (89828723 / 268125000 : ℝ) * ((n : ℝ)^2 - ∑ v ∈ A.vertices.filter (fun v => ε * n ≤ (A.mult v : ℝ)), (A.mult v : ℝ)^2) - ε * (n : ℝ)^2 ≤ ∑ v ∈ A.vertices, (A.mult v : ℝ). Quantifier order (N depends only on ε), exact constant c = 89828723/268125000, inclusive cutoff ε * n ≤ (A.mult v : ℝ), real arithmetic, and inclusion of pencils match the informal claim ledger exactly. Sanity.arrangement_exists, Sanity.epsilon_witness, and Sanity.low_degree_witness confirm nonvacuity at arbitrarily large n. No external theorem is assumed."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "> There is an integer N₀ such that every arrangement of n ≥ N₀\n> pseudolines in which every vertex satisfies r_v ≤ n/200 has\n>\n> I > (1/3 + 1/100000)·n²,\n>\n> and therefore contains a pseudoline with at least ⌈n/3⌉+1 vertices. [Theorem context: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. The same threshold gives the contrapositive of the degree bound.]",
+      "lean_theorem": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "lean_statement_sha256": "b0fe2682dd3f7ce86d89c191e33c9e88917de11786b9e8fd289bdb597d1350c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first implication of the second conjunct of incidence_lower_large proves ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ A : PseudolineArrangement n, (∀ v ∈ A.vertices, (A.mult v : ℝ) ≤ (n : ℝ) / 200) → (1/3 + 1/100000 : ℝ) * (n : ℝ)^2 < (∑ v ∈ A.vertices, (A.mult v : ℝ)) ∧ ∃ i, ⌈(n : ℝ) / 3⌉₊ + 1 ≤ (A.verticesOn i).card. The absolute threshold N₀, inclusive multiplicity cap r_v ≤ n/200, strict incidence inequality, and line-degree lower bound match the informal claim ledger verbatim; since n ≥ 1, Nat.ceil ((n : ℝ) / 3) equals the mathematical ceiling ⌈n/3⌉. Sanity.cap_witness constructs simple arrangements satisfying the cap for all n ≥ 400. No external theorem is assumed."
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "> Equivalently, for n ≥ N₀, an arrangement in which every pseudoline has at most\n> ⌈n/3⌉ vertices must have a vertex lying on more than n/200 of its pseudolines. [Theorem context: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most n/200, then I > (1/3 + 1/100000)n² and some pseudoline contains at least ⌈n/3⌉ + 1 vertices. The same threshold gives the contrapositive of the degree bound.]",
+      "lean_theorem": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "lean_statement_sha256": "b0fe2682dd3f7ce86d89c191e33c9e88917de11786b9e8fd289bdb597d1350c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The second implication of the second conjunct of incidence_lower_large shares the same absolute threshold N₀ with C3 and proves (∀ i, (A.verticesOn i).card ≤ ⌈(n : ℝ) / 3⌉₊) → ∃ v ∈ A.vertices, (n : ℝ) / 200 < (A.mult v : ℝ). Both the inclusive degree bound (A.verticesOn i).card ≤ ⌈(n : ℝ) / 3⌉₊ and the strict multiplicity violation (n : ℝ) / 200 < (A.mult v : ℝ) match the informal claim ledger verbatim. Sanity.low_degree_witness constructs pencils satisfying the hypothesis for every n ≥ 1. No external theorem is assumed."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "kind": "division_operator",
+      "justification": "Uses real division (HDiv.hDiv on ℝ) in (∑ v ∈ A.vertices, (A.mult v : ℝ)) / n. The field A.positive : 1 ≤ n guarantees the real denominator n is at least 1, so division by zero never occurs."
+    },
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction appears only in A.mult v - 1 (for v ∈ A.vertices) and n - 1. Every v ∈ A.vertices lies on at least two distinct pseudolines (PseudolineArrangement.mult_two proves 2 ≤ A.mult v) and A.positive gives 1 ≤ n, so neither subtraction truncates."
+    },
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "kind": "division_operator",
+      "justification": "Every division in incidence_lower_large is real division (HDiv.hDiv on ℝ) with an explicit positive constant denominator (268125000, 3, 100000, or 200), so division by zero cannot occur."
+    },
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only finding absent from kernel_fidelity.footguns: every subtraction in incidence_lower_large is ordinary real subtraction on ℝ, not natural-number subtraction."
+    }
+  ],
+  "shipped_source_files": 179
+}

@@ -1,0 +1,180 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.CrossAt",
+      "type": "Set IncidenceBoundAbovePseudolineArrangements.Plane →\n  Set IncidenceBoundAbovePseudolineArrangements.Plane → IncidenceBoundAbovePseudolineArrangements.Plane → Prop",
+      "value": "fun (L M : Set IncidenceBoundAbovePseudolineArrangements.Plane) (p : IncidenceBoundAbovePseudolineArrangements.Plane) =>\n  ∃ (f : ℝ × ℝ → IncidenceBoundAbovePseudolineArrangements.Plane),\n    Topology.IsOpenEmbedding f ∧ f (0, 0) = p ∧ ∀ (u : ℝ × ℝ), (f u ∈ L ↔ u.2 = 0) ∧ (f u ∈ M ↔ u.1 = 0)"
+    },
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.IsPseudoline",
+      "type": "Set IncidenceBoundAbovePseudolineArrangements.Plane → Prop",
+      "value": "fun (L : Set IncidenceBoundAbovePseudolineArrangements.Plane) =>\n  (∃ (f : IncidenceBoundAbovePseudolineArrangements.ParameterCircle → IncidenceBoundAbovePseudolineArrangements.Plane),\n      Continuous f ∧ Function.Injective f ∧ Set.range f = L) ∧\n    IsConnected Lᶜ"
+    },
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.ParameterCircle",
+      "type": "Type",
+      "value": "Quotient (projectivizationSetoid ℝ (ℝ × ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.Plane",
+      "type": "Type",
+      "value": "Quotient (projectivizationSetoid ℝ ((ℝ × ℝ) × ℝ))"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "positive",
+              "type": "1 ≤ n"
+            },
+            {
+              "binder": "explicit",
+              "name": "line",
+              "type": "Fin n → Set IncidenceBoundAbovePseudolineArrangements.Plane"
+            },
+            {
+              "binder": "explicit",
+              "name": "distinct",
+              "type": "Function.Injective line"
+            },
+            {
+              "binder": "explicit",
+              "name": "curve",
+              "type": "∀ (i : Fin n), IncidenceBoundAbovePseudolineArrangements.IsPseudoline (line i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "meet",
+              "type": "∀ (i j : Fin n), i ≠ j → ∃ (p : IncidenceBoundAbovePseudolineArrangements.Plane), line i ∩ line j = {p} ∧ IncidenceBoundAbovePseudolineArrangements.CrossAt (line i) (line j) p"
+            },
+            {
+              "binder": "explicit",
+              "name": "vertices",
+              "type": "Finset IncidenceBoundAbovePseudolineArrangements.Plane"
+            },
+            {
+              "binder": "explicit",
+              "name": "mem_vertices",
+              "type": "∀ (p : IncidenceBoundAbovePseudolineArrangements.Plane), p ∈ vertices ↔ ∃ (i : Fin n) (j : Fin n), i ≠ j ∧ p ∈ line i ∧ p ∈ line j"
+            }
+          ],
+          "name": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.mk",
+          "type": "{n : ℕ} →\n  1 ≤ n →\n    (line : Fin n → Set IncidenceBoundAbovePseudolineArrangements.Plane) →\n      Function.Injective line →\n        (∀ (i : Fin n), IncidenceBoundAbovePseudolineArrangements.IsPseudoline (line i)) →\n          (∀ (i j : Fin n),\n              i ≠ j →\n                ∃ (p : IncidenceBoundAbovePseudolineArrangements.Plane),\n                  line i ∩ line j = {p} ∧ IncidenceBoundAbovePseudolineArrangements.CrossAt (line i) (line j) p) →\n            (vertices : Finset IncidenceBoundAbovePseudolineArrangements.Plane) →\n              (∀ (p : IncidenceBoundAbovePseudolineArrangements.Plane),\n                  p ∈ vertices ↔ ∃ (i : Fin n) (j : Fin n), i ≠ j ∧ p ∈ line i ∧ p ∈ line j) →\n                IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "positive",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.positive",
+          "type": "1 ≤ n"
+        },
+        {
+          "binder": "explicit",
+          "name": "line",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.line",
+          "type": "Fin n → Set IncidenceBoundAbovePseudolineArrangements.Plane"
+        },
+        {
+          "binder": "explicit",
+          "name": "distinct",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.distinct",
+          "type": "Function.Injective line"
+        },
+        {
+          "binder": "explicit",
+          "name": "curve",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.curve",
+          "type": "∀ (i : Fin n), IncidenceBoundAbovePseudolineArrangements.IsPseudoline (line i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "meet",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.meet",
+          "type": "∀ (i j : Fin n), i ≠ j → ∃ (p : IncidenceBoundAbovePseudolineArrangements.Plane), line i ∩ line j = {p} ∧ IncidenceBoundAbovePseudolineArrangements.CrossAt (line i) (line j) p"
+        },
+        {
+          "binder": "explicit",
+          "name": "vertices",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.vertices",
+          "type": "Finset IncidenceBoundAbovePseudolineArrangements.Plane"
+        },
+        {
+          "binder": "explicit",
+          "name": "mem_vertices",
+          "projection": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.mem_vertices",
+          "type": "∀ (p : IncidenceBoundAbovePseudolineArrangements.Plane), p ∈ vertices ↔ ∃ (i : Fin n) (j : Fin n), i ≠ j ∧ p ∈ line i ∧ p ∈ line j"
+        }
+      ],
+      "kind": "structure",
+      "name": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.mult",
+      "type": "{n : ℕ} →\n  IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n →\n    IncidenceBoundAbovePseudolineArrangements.Plane → ℕ",
+      "value": "fun {n : ℕ} (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n)\n    (v : IncidenceBoundAbovePseudolineArrangements.Plane) =>\n  {i : Fin n | v ∈ A.line i}.card"
+    },
+    {
+      "kind": "def",
+      "name": "IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement.verticesOn",
+      "type": "{n : ℕ} →\n  IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n →\n    Fin n → Finset IncidenceBoundAbovePseudolineArrangements.Plane",
+      "value": "fun {n : ℕ} (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n) (i : Fin n) =>\n  {v ∈ A.vertices | v ∈ A.line i}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+      "statement": "∀ {n : ℕ} (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), ∑ v ∈ A.vertices, A.mult v = ∑ i : Fin n, (A.verticesOn i).card ∧ (∃ (i : Fin n), (∑ v ∈ A.vertices, ↑(A.mult v)) / ↑n ≤ ↑(A.verticesOn i).card) ∧ ∑ v ∈ A.vertices, A.mult v * (A.mult v - 1) = n * (n - 1)",
+      "statement_sha256": "cf42855278e7589630fbc701a1b3444db38f7940875d8cd3aa52b996fa67860c",
+      "statement_typed": "∀ {n : ℕ} (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), ∑ v ∈ A.vertices, A.mult v = ∑ i : Fin n, (A.verticesOn i).card ∧ (∃ (i : Fin n), (∑ v ∈ A.vertices, (↑(A.mult v) : ℝ)) / (↑n : ℝ) ≤ (↑(A.verticesOn i).card : ℝ)) ∧ ∑ v ∈ A.vertices, A.mult v * (A.mult v - 1) = n * (n - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+      "statement": "(∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (N : ℕ), ∀ n ≥ N, ∀ (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), 89828723 / 268125000 * (↑n ^ 2 - ∑ v ∈ A.vertices with ε * ↑n ≤ ↑(A.mult v), ↑(A.mult v) ^ 2) - ε * ↑n ^ 2 ≤ ∑ v ∈ A.vertices, ↑(A.mult v)) ∧ ∃ (N₀ : ℕ), ∀ n ≥ N₀, ∀ (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), ((∀ v ∈ A.vertices, ↑(A.mult v) ≤ ↑n / 200) → (1 / 3 + 1 / 100000) * ↑n ^ 2 < ∑ v ∈ A.vertices, ↑(A.mult v) ∧ ∃ (i : Fin n), ⌈↑n / 3⌉₊ + 1 ≤ (A.verticesOn i).card) ∧ ((∀ (i : Fin n), (A.verticesOn i).card ≤ ⌈↑n / 3⌉₊) → ∃ v ∈ A.vertices, ↑n / 200 < ↑(A.mult v))",
+      "statement_sha256": "b0fe2682dd3f7ce86d89c191e33c9e88917de11786b9e8fd289bdb597d1350c1",
+      "statement_typed": "(∀ (ε : ℝ), 0 < ε → ε < 1 → ∃ (N : ℕ), ∀ n ≥ N, ∀ (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), 89828723 / 268125000 * ((↑n : ℝ) ^ 2 - ∑ v ∈ A.vertices with ε * (↑n : ℝ) ≤ (↑(A.mult v) : ℝ), (↑(A.mult v) : ℝ) ^ 2) - ε * (↑n : ℝ) ^ 2 ≤ ∑ v ∈ A.vertices, (↑(A.mult v) : ℝ)) ∧ ∃ (N₀ : ℕ), ∀ n ≥ N₀, ∀ (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), ((∀ v ∈ A.vertices, (↑(A.mult v) : ℝ) ≤ (↑n : ℝ) / 200) → (1 / 3 + 1 / 100000) * (↑n : ℝ) ^ 2 < ∑ v ∈ A.vertices, (↑(A.mult v) : ℝ) ∧ ∃ (i : Fin n), ⌈(↑n : ℝ) / 3⌉₊ + 1 ≤ (A.verticesOn i).card) ∧ ((∀ (i : Fin n), (A.verticesOn i).card ≤ ⌈(↑n : ℝ) / 3⌉₊) → ∃ v ∈ A.vertices, (↑n : ℝ) / 200 < (↑(A.mult v) : ℝ))"
+    }
+  ]
+}

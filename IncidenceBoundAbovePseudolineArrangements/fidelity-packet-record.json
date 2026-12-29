@@ -1,0 +1,51 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "e620a090158863ba7fd4b13cb47ed2c777860217b70efca12cd3ca246112c33d",
+    "lake-manifest.json": "a534fe4de5aaf0cd0bb239928e880df2e05baf1b881791c9ff5bc8a1916cdb19",
+    "lakefile.toml": "c9c9b781cdbb077f08bfe762bcbfcd380a0603a03fbf89f39f26ef10488d1610",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "f770b4b34b472db476fc1f5af32c9fae965840da2ebe2e0873a7376b54a0b726",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_counts",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "IncidenceBoundAbovePseudolineArrangements.incidence_counts": "∃ (n : ℕ) (A : IncidenceBoundAbovePseudolineArrangements.PseudolineArrangement n), True",
+      "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "IncidenceBoundAbovePseudolineArrangements.incidence_counts": "cf42855278e7589630fbc701a1b3444db38f7940875d8cd3aa52b996fa67860c",
+      "IncidenceBoundAbovePseudolineArrangements.incidence_lower_large": "b0fe2682dd3f7ce86d89c191e33c9e88917de11786b9e8fd289bdb597d1350c1"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "IncidenceBoundAbovePseudolineArrangements"
+}
