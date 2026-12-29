@@ -1,4 +1,4 @@
-# Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200
+# Pseudoline incidences above n²/3
 
 Let I count incidences between the n pseudolines of a real projective
 arrangement and their vertices. Write r for the multiplicity at a vertex.
@@ -87,4 +87,4 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 - Martin de Borbon, [Point-balanced arrangements in the real projective plane and the Hirzebruch property](https://arxiv.org/abs/2610.09826). The doubled angles in Proposition 3.1 motivate the doubled directions in `Harmonic.phase`. The angles here may coincide.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

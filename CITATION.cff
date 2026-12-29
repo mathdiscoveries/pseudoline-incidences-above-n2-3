@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200 (Lean 4)"
+title: "Pseudoline incidences above n²/3 (Lean 4)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

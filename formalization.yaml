@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200
+  name: "Pseudoline incidences above n²/3"
   description: For every 0 < ε < 1 and all sufficiently large n depending only on ε, every arrangement of n pseudolines
     in the real projective plane has I ≥ (89828723/268125000)(n² − Σ r²) − εn² incidences, where the sum includes
     exactly the vertices of multiplicity r ≥ εn. For all sufficiently large n, if every multiplicity is at most
@@ -22,7 +22,7 @@ classification:
   - 52C35
   - 52C10
 sources:
-- title: Incidences above n²/3 for sufficiently large pseudoline arrangements with vertex multiplicities at most n/200
+- title: "Pseudoline incidences above n²/3"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25757639"
