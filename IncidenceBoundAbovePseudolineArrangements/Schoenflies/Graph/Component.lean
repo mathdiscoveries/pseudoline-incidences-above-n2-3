@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -16,8 +16,9 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.Graph.TwoCon
 
 The two prerequisites of the relative ear decomposition (`lem:relative-ear`) that no earlier
 module builds: the **component** of a vertex, and a **shortest** walk between two vertices.
-Both are then spent on the geometric heart of that lemma — a component of `G - S` has two
-distinct neighbours in `S`, and a path between two of them whose interior lies outside `S`.
+The component is then spent on the geometric heart of that lemma — a component of `G - S` has two
+distinct neighbours in `S`, and a path between two of them whose interior lies outside `S`. Any path
+across the component serves there, so the shortest one is not used.
 
 ## The component is a comprehension
 

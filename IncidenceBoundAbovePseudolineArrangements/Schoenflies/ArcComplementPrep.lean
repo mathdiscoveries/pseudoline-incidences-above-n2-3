@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -45,9 +45,9 @@ outer-chain lemma (`lem:outer-chain`), so that the theorem itself becomes a shor
    before it.
 
 3. *The uniform-continuity partition.* `Schoenflies.sample n i = i / n` is the even partition
-   of `[0,1]`; `exists_mesh` says that for `n` large enough — and `n` may be asked to be a
-   multiple of any prescribed `k`, which is what makes the fine partition refine the coarse
-   one — every point of `α '' [t i, t (i+1)]` is within `ε` of `α (t i)`.
+   of `[0,1]`; `exists_mesh` says that for some `n` — which may be asked to be a multiple of any
+   prescribed `k > 0`, and that is what makes the fine partition refine the coarse one — every point
+   of `α '' [t i, t (i+1)]` is within `ε` of `α (t i)`.
 
 4. *Nonadjacent subarcs are at positive distance.* `exists_pos_dist_nonadjacent`.
 
@@ -84,9 +84,9 @@ namespace Schoenflies
 /-! ## Part 1: the boundary of a square, as a polygon
 
 Everything is done in coordinates. The four corners are named, the four sides are the four
-segments between consecutive corners, and the two lemmas `Plane.mem_seg_horiz` and
-`Plane.mem_seg_vert` of `Schoenflies/ModelCurve.lean` reduce membership of a side to a pair of
-scalar conditions. -/
+segments between consecutive corners, and the two lemmas `Schoenflies.mem_segment_horiz` and
+`Schoenflies.mem_segment_vert` of `Schoenflies/ModelCurve.lean` reduce membership of a side to a
+pair of scalar conditions. -/
 
 namespace Plane
 
@@ -132,8 +132,8 @@ def sqSE (c : Plane) (r : ℝ) : Plane := mk (c 0 + r) (c 1 - r)
 @[simp] theorem sqSE_zero : sqSE c r 0 = c 0 + r := rfl
 @[simp] theorem sqSE_one : sqSE c r 1 = c 1 - r := rfl
 
-/-- A real number is within `r` of `a` exactly when it lies on the segment from `a - r` to
-`a + r`, in either order. Stated through `uIcc` so that the two orders are one lemma. -/
+/-- For `0 ≤ r`, a real number is within `r` of `a` exactly when it lies on the segment from `a - r`
+to `a + r`; `mem_segment_abs'` is the same for the segment in the other order. -/
 theorem mem_segment_abs {a r x : ℝ} (hr : 0 ≤ r) :
     x ∈ segment ℝ (a - r) (a + r) ↔ |x - a| ≤ r := by
   rw [segment_eq_Icc (by linarith), mem_Icc, abs_le]
@@ -572,10 +572,11 @@ connected boundary curve.
 **The route taken here is the coordinate one**, and it proves more than the blueprint asks.
 Write the two centres as `c₁` and `c₂ = c₁ + (a, b)` with `|a|, |b| < r`. Then
 
-* the vertical side of `S₁` on the side of `c₂` crosses the horizontal side of `S₂` away from
-  `c₁`, in the single point `(c₁₀ ± r, c₂₁ ∓ r)`;
-* the horizontal side of `S₁` away from `c₂` crosses the vertical side of `S₂` on the side of
-  `c₁`, in the single point `(c₂₀ ∓ r, c₁₁ ± r)`;
+* the vertical side of `S₁` on the side of `c₂` crosses the horizontal side of `S₂` on the side of
+  `c₁`, in a single point, which is `(c₁₀ + r, c₂₁ - r)` for `c₂` to the north-east;
+* the horizontal side of `S₁` on the side of `c₂` crosses the vertical side of `S₂` on the side of
+  `c₁`, in a single point, which is `(c₂₀ - r, c₁₁ + r)` for `c₂` to the north-east (the other cases
+  are the reflections);
 
 and the two points differ because their first coordinates differ by `2r - |a| ≠ 0`. Each is a
 *transversal* crossing — the meet of the two sides is a singleton, not a segment — which is
@@ -1083,13 +1084,15 @@ theorem image_subset_iUnion_closedSquare {α : ℝ → Plane} {n : ℕ} (hn : 0 
 
 /-! ## The shape of `lem:outer-chain` this module expects to be handed
 
-This is a note to the integrator, not a declaration.  `thm:arc-complement` consumes the
-outer-chain lemma exactly once, and the form that makes the assembly short is the following.
-`Γ : ℕ → Graph Plane Piece` are the chain graphs, all subgraphs of **one** overlay graph `G`
-built from the concatenation of the `squarePieces` of every sample — so that "after subdividing
-common points into vertices" is discharged by construction rather than assumed, and so that all
-the `Γ i` are `Graph.Compatible` with each other for free (they share edge names because they
-share the ambient edge type `Piece`).
+This is a note to the integrator, not a declaration. The lemma as proved is
+`Graph.IsPlaneChain.outer_chain'` in `Schoenflies/OuterChainClosed.lean`, and
+`Schoenflies/ArcComplement.lean` uses it in that form. `thm:arc-complement` consumes the outer-chain
+lemma exactly once, and the form that makes the assembly short is the following.
+`Γ : ℕ → Graph Plane Piece` are the chain graphs, all subgraphs of **one** overlay graph `G` built
+from the concatenation of the `squarePieces` of every sample — so that "after subdividing common
+points into vertices" is discharged by construction rather than assumed, and so that all the `Γ i`
+are `Graph.Compatible` with each other for free (they share edge names because they share the
+ambient edge type `Piece`).
 
 ```
 theorem outer_chain {k : ℕ} (hk : 3 ≤ k) (Γ : ℕ → Graph Plane Piece)
@@ -1113,14 +1116,15 @@ with `chainUnion Γ k` the fold of `Graph.union` over `i < k`, exported as a `de
 * **"outer face" must be stated as `¬ IsBounded (face …)`, not as `face … = face … base` for
   some chosen base point.**  `Graph.exists_unbounded_face` and `Graph.unbounded_face_unique`
   make the two equivalent, but the arc-complement proof gets its hypothesis from
-  `Graph.beyondSquare_subset_face` applied to a containing square, which is naturally an
+  `Schoenflies.outer_of_notMem_closedSquare` applied to a containing square, which is naturally an
   unboundedness statement about `x`'s own face.
 * **`hshare` must be about vertices**, which is what `exists_two_common_vertices` and
   `exists_two_cut_points` + `exists_overlayPiece_end_subset` above deliver.  Two common
   *points* would not compose with `Graph.IsTwoConnected.union`.
 * **`hfar` is about point sets, not vertex sets.**  The arc-complement proof gets it from
-  `exists_pos_dist_nonadjacent`: nonadjacent samples are at distance `≥ δ` while the squares
-  have radius `δ/4`, so the two point sets are `δ/2` apart.
+  `exists_pos_dist_nonadjacent`: nonadjacent samples are at Euclidean distance `≥ δ`, hence at sup
+  distance more than `δ/2`, while the squares have sup radius `δ/4`, so the two point sets are
+  disjoint.
 -/
 
 end Schoenflies

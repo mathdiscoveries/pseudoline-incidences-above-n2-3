@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -59,8 +59,7 @@ theorem IsCompact.exists_closedSquare {s : Set Plane} (hs : IsCompact s) :
     ∃ r : ℝ, 0 ≤ r ∧ s ⊆ closedSquare 0 r :=
   exists_closedSquare_of_isBounded hs.isBounded
 
-/-- Two squares about the origin merge by taking the larger radius; kept nonnegative so that
-callers never split on which is larger. -/
+/-- A closed square about the origin is contained in every one of larger radius. -/
 theorem closedSquare_mono {r s : ℝ} (h : r ≤ s) : closedSquare 0 r ⊆ closedSquare 0 s :=
   fun _ hx => le_trans hx h
 

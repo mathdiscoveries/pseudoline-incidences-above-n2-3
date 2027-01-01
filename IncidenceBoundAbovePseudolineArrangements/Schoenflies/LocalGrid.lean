@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -18,10 +18,9 @@ Two things, and the second is the more important.
 
 ## 1. `prop:anchored-square-mesh` clause 5 — which hypothesis repairs it
 
-`docs/ROADMAP.md` records clause 5, *the skeleton of `T` is 2-connected*, as **false** for
-`Schoenflies.squareMesh` when the fresh-point set is too small, and names
-`Schoenflies.FreshDense` as "the shape the missing hypothesis should take". The first section
-of this module checks that, and the answer is **no: `FreshDense` alone does not repair
+Clause 5, *the skeleton of `T` is 2-connected*, is **false** for `Schoenflies.squareMesh` when the
+fresh-point set is too small, and `Schoenflies.FreshDense` looks like the missing hypothesis. The
+first section of this module checks that, and the answer is **no: `FreshDense` alone does not repair
 clause 5.**
 
 * `Schoenflies.freshDense_of_four_sqrt_two_le` — for `4√2 ≤ δ`, `FreshDense fresh δ` holds for
@@ -42,9 +41,9 @@ and two distinct fresh points is exactly the right amount, because *fewer* is al
 
 * `Schoenflies.not_isTwoConnected_meshGraph_of_fresh_subsingleton` — a mesh whose fresh points
   are not two distinct points is **never** 2-connected. This closes the case
-  `SquareMeshFixed.lean` left open in prose: with exactly one fresh point `z` the mesh is
-  connected, but `z` is a cut vertex, because the spoke at `z` is the only edge of the mesh
-  that changes the sup norm and every other edge preserves it.
+  `SquareMeshFixed.lean` left open in prose: with exactly one fresh point `z` the mesh is connected,
+  but `z` is a cut vertex, because every edge of the mesh that joins a vertex of sup norm `1` to one
+  of smaller sup norm ends at `z`.
 
 So the correct statement of clause 5 carries the hypothesis `∃ z ∈ fresh, ∃ w ∈ fresh, z ≠ w`,
 which `FreshDense fresh δ ∧ δ < 4` supplies, and which is necessary as well as sufficient in
@@ -64,8 +63,8 @@ diameter `< ε` — together with the instantiation of the general grid lemmas a
 coordinates.
 
 The rest of `prop:local-grid-attachment` — the overlay of `K` with the polygonal nonboundary
-skeleton of `Γ`, the three cases, and the component-joining loop — is **not** here; see the
-report.
+skeleton of `Γ`, the three cases, and the component-joining loop — is **not** here; see
+`Schoenflies/GridAttach.lean`.
 
 ## Blueprint
 
@@ -78,8 +77,8 @@ report.
 * `prop:local-grid-attachment`, clause 3 — `dist_le_of_mem_localGridCell` (the closed grid
   rectangle), `dist_lt_of_avoiding_localGrid` (a connected subset of `W` missing the grid),
   `localGridCount`, `localGridCount_spec`, `localGrid_fine`.
-* `lem:union-two-connected` — used through `Graph.IsTwoConnected.union` and
-  `Graph.IsTwoConnected.ear`; `Graph.IsTwoConnected.of_le_of_vertexSet_subset` is the
+* `lem:union-two-connected` — `Graph.IsTwoConnected.union` and `Graph.IsTwoConnected.ear`, which are
+  not applied directly in this module; `Graph.IsTwoConnected.of_le_of_vertexSet_subset` is the
   "spanning 2-connected subgraph" form the assembly needs.
 -/
 
@@ -648,9 +647,10 @@ theorem localGridCount_spec (hε : 0 < ε) :
   rw [mul_div_assoc', div_lt_iff₀ hN0]
   linarith
 
-/-- **`prop:local-grid-attachment` clauses 2 and 3, packaged.** On the window `W` of centre `p`
-and radius `s` there is a rectangular grid — 2-connected, still 2-connected after any
-subdivision, a plane graph — every closed rectangle of which has diameter `< ε`. -/
+/-- **`prop:local-grid-attachment` clauses 2 and 3, packaged.** On the window `W` of centre `p` and
+radius `s` there is a rectangular grid — 2-connected and a plane graph — every closed rectangle of
+which has diameter `< ε`. (That it stays 2-connected after subdivision is
+`localGrid_subdivide_isTwoConnected`.) -/
 theorem localGrid_fine (hs : 0 < s) (hε : 0 < ε) :
     (localGrid p s (localGridCount s ε)).IsTwoConnected ∧
       Graph.IsDrawing (localGrid p s (localGridCount s ε)) segmentDrawing ∧

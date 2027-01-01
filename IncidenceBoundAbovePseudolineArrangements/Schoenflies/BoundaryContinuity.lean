@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -22,9 +22,10 @@ Two anchors lying in a common finite stage are joined by a polygonal crosscut of
 domain that lies *in that stage's skeleton* (`jordan_schoenflies.tex` 2857-2872). This file
 proves the first clause, for the source side.
 
-Everything here concerns **one finite plane graph**: a stage is a
-finite plane graph whose point set carries the Jordan curve `C` as its outer boundary
-(`Graph.IsStageOn`), and nothing below mentions the sequence of stages that produces it.
+Everything here concerns **one plane graph**, assumed finite where that is needed. In the
+application it is a stage, whose point set carries the Jordan curve `C` as its outer boundary.
+`Graph.IsStageOn` records only the conditions relative to `C` and `D` that the proof uses, and
+nothing below mentions the sequence of stages that produces it.
 
 The blueprint's proof splits on whether some *nonboundary* edge — one whose arc is not
 contained in `C` — has both of its ends on `C`. If one does, its open interior is a whole
@@ -36,20 +37,22 @@ the open nonboundary part into relatively clopen pieces.
 ## What is here, and what is not
 
 This module was written in one sitting that ended early, and it stops after the source-side
-crosscut. The rest of the section — the target crosscut of clause 2,
-`lem:crosscut-side-correspondence`, `prop:boundary-continuity`, and the assembly of
-`thm:square-extension` — is in `Schoenflies/BoundaryContinuity2.lean`, which imports this one.
-An earlier version of this docstring listed those as if they were here; they never were.
+crosscut. The target crosscut of clause 2 is in `Schoenflies/BoundaryAnchors.lean`. The rest of the
+section — `lem:crosscut-side-correspondence`, `prop:boundary-continuity`, and the assembly of
+`thm:square-extension` — is in `Schoenflies/BoundaryContinuity2.lean`, which imports this one. An
+earlier version of this docstring listed those as if they were here; they never were.
 
 ## Blueprint
 
-* `Graph.IsStageOn` — a finite plane graph carrying `C` as its outer boundary.
+* `Graph.IsStageOn` — the conditions on a plane graph relative to `C` and `D` that the crosscut
+  extraction uses. That the graph is finite and contains `C` is not among its clauses.
 * `Graph.Nonboundary`, `Graph.interiorPart`, `Graph.attachEdges`,
-  `Graph.isPreconnected_interiorPart` — the interior subgraph and its connectedness, which is
-  the substance of the second case.
+  `Graph.IsStageOn.isPreconnected_interiorPart` — the interior subgraph and its connectedness, which
+  is the substance of the second case.
 * `Graph.IsStageOn.exists_crosscut` — **`lem:skeleton-crosscuts`, clause 1**: the source-side
-  polygonal crosscut between two prescribed points of `C` that the stage joins. Clause 2, the
-  target crosscut, is in `Schoenflies/BoundaryContinuity2.lean`.
+  polygonal crosscut between two prescribed points of `C` that the stage joins. Clause 2, the target
+  crosscut, is obtained in `Schoenflies/BoundaryAnchors.lean`
+  (`prescribedSourceAnchorSet_hasAnchorCrosscuts`).
 -/
 
 open Metric Set Schoenflies
@@ -57,12 +60,14 @@ open scoped Graph
 
 /-! ## `lem:skeleton-crosscuts`
 
-A stage of the skeleton is a finite plane graph whose point set carries the Jordan curve `C` as
-its outer boundary. The blueprint's proof splits on whether some *nonboundary* edge — an edge
-whose arc is not contained in `C` — has both of its ends on `C`.
+In the blueprint a stage of the skeleton is a finite plane graph whose point set carries the Jordan
+curve `C` as its outer boundary. `Graph.IsStageOn` below records only the conditions relative to `C`
+and `D` that the proof uses; finiteness is a separate assumption of the theorems that need it, and
+that `C` is a Jordan curve contained in the point set is not recorded. The blueprint's proof splits
+on whether some *nonboundary* edge — an edge whose arc is not contained in `C` — has both of its
+ends on `C`.
 
-Everything in this section speaks about one finite plane graph and never
-about the stages that produce it.
+Everything in this section speaks about one plane graph and never about the stages that produce it.
 -/
 
 namespace Graph
@@ -73,11 +78,13 @@ variable {β : Type*} {G : Graph Plane β} {drawing : β → ℝ → Plane} {C D
 def Nonboundary (drawing : β → ℝ → Plane) (C : Set Plane) (e : β) : Prop :=
   ¬ edgeArc drawing e ⊆ C
 
-/-- **One finite stage of the skeleton**, as `lem:skeleton-crosscuts` uses it.
+/-- **One stage of the skeleton**, as `lem:skeleton-crosscuts` uses it: the conditions relative to
+`C` and `D`. That the graph is finite, that `C` is a Jordan curve and that `C` lies in the point set
+are not among the clauses.
 
-`C` is the outer boundary and `D` the region it bounds. The two substantive clauses are
-`edge_split` — every edge either runs inside `C` or has all of its non-endpoint points in `D` —
-and `isConnected_diff`, the admissibility hypothesis that the *open nonboundary part*
+In the application `C` is the outer boundary and `D` the region it bounds. The two substantive
+clauses are `edge_split` — every edge either runs inside `C` or has all of its non-endpoint points
+in `D` — and `isConnected_diff`, the admissibility hypothesis that the *open nonboundary part*
 `|Γ| ∖ C` is connected.
 
 `D` is an arbitrary set disjoint from `C`, not `Schoenflies.inside C`: the proof uses nothing

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -47,9 +47,10 @@ all. Once the curve is known to separate, the two values are forced:
 * across an interior point of any one edge the count jumps by one (Lemma 2.2), and the two test
   points lie off the curve, so they lie in different regions — so the other region carries `1`.
 
-Both steps are stated for an arbitrary closed chain whose cover separates the plane
+Both steps are stated for a closed chain whose cover separates the plane
 (`Schoenflies.parity_eq_zero_of_mem_outside_cover`, `…parity_eq_one_of_mem_inside_cover`); the
-`PrePolygon` statements are instances. **The `ClosedPolygon` versions in
+second also assumes two points off the cover with different parities, which the jump across an edge
+supplies for a polygon. The `PrePolygon` statements are instances. **The `ClosedPolygon` versions in
 `Schoenflies/PolygonalJordan.lean` are instances too** — `ClosedPolygon.parity_eq_one_of_mem_inside`
 currently goes through `StripData`, and does not have to.
 
@@ -63,9 +64,9 @@ currently goes through `StripData`, and does not have to.
 * `Schoenflies.PrePolygon.isSeparating_carrier` — **Theorem 2.3** in the form Definition 2.4 asks
   for, for a polygon presented with redundant vertices.
 * `Schoenflies.PrePolygon.parity_flip_carrier` — Lemma 2.2, second half.
-* `Schoenflies.parity_eq_zero_of_mem_outside_cover`,
-  `Schoenflies.parity_eq_one_of_mem_inside_cover` — the last sentence of Theorem 2.3, for an
-  arbitrary closed chain whose cover separates.
+* `Schoenflies.parity_eq_zero_of_mem_outside_cover`, `Schoenflies.parity_eq_one_of_mem_inside_cover`
+  — the last sentence of Theorem 2.3, for a closed chain whose cover separates; the second also
+  assumes two points off the cover with different parities.
 * `Schoenflies.PrePolygon.parity_eq_zero_of_mem_outside`, `…parity_eq_one_of_mem_inside`,
   `…parity_eq_zero_iff`, `…parity_eq_one_iff` — the same, read off a `PrePolygon`.
 
@@ -84,13 +85,13 @@ moved up beside `ClosedPolygon` in `Schoenflies/Strip.lean`.
 **Merging collinear edges is a subdivision, but not one this development can point at.** Deleting
 a redundant vertex `v` replaces the two edges at `v` by their union, which is exactly undoing
 `Schoenflies.splitAt v` on the merged edge; iterating, `P.pieces` is `subdivide P'.pieces vs` for
-the list `vs` of deleted vertices — *up to the order of the list*, which `rotate` disturbs. So two
-things are missing before `parity_subdivide` could be used here: `Schoenflies.parity` invariance
-under `List.Perm` (immediate, `parity` is a sum over the list), and a strengthening of
-`exists_closedPolygon_of_prePolygon` to
+the list `vs` of deleted vertices — *up to the order of the list*, which `rotate` disturbs. So one
+thing is missing before `parity_subdivide` could be used here. Invariance of `Schoenflies.parity`
+under `List.Perm` is `Schoenflies.parity_perm` in `Schoenflies/ParitySplitting.lean`; what is needed
+is a strengthening of `exists_closedPolygon_of_prePolygon` to
 `∃ m' (P' : ClosedPolygon m') (vs : List Plane), P'.carrier = P.carrier ∧
-  P.pieces ~ subdivide P'.pieces vs`, carried through the induction. The direct argument below is
-shorter than either.
+  P.pieces ~ subdivide P'.pieces vs`,
+carried through the induction. The direct argument below is shorter.
 -/
 
 open Bornology Metric Set
@@ -114,8 +115,9 @@ private theorem eq_one_of_ne_zero_zmod_two {x : ZMod 2} (h : x ≠ 0) : x = 1 :=
 /-! ## The two parity values from separation alone
 
 The blueprint reads the two values off a point far along the ray direction and off a point either
-side of an edge. Neither step knows anything about vertices, so both are stated here for an
-arbitrary closed chain whose cover separates the plane. -/
+side of an edge. Neither step knows anything about vertices, so both are stated here for a closed
+chain whose cover separates the plane, the second one given two points off the cover with different
+parities. -/
 
 section GeneralParity
 

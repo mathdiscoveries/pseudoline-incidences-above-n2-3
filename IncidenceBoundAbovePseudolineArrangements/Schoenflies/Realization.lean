@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -78,9 +78,11 @@ pieces. That list satisfies `vertex_inj` and `edges_meet` but not `corner`, whic
 `exists_closedPolygon_arcs` requires the two cut points to be corners.
 `ClosedPolygon.isCornerAt_vertex` shows that this cannot be dropped: every vertex of every
 realization is a corner, so a cut point at which the curve runs straight is a vertex of *no*
-realization, and no `ClosedPolygon` with that carrier has an arc ending there. A consumer that
-needs to cut at a straight point has to change the curve — bend it there — which is a different
-theorem, and is exactly the freedom `Graph.IsK33Config.not_isDrawing` reserves for itself.
+realization, and no `ClosedPolygon` with that carrier has an arc ending there. A consumer that needs
+to cut at a straight point has two ways out: change the curve — bend it there — which is the freedom
+`Graph.IsK33Config.not_isDrawing` reserves for itself, or keep the curve and use a `PrePolygon`,
+which may have a vertex at any point of it (`Schoenflies.exists_prePolygon_split` in
+`Schoenflies/PrePolygonArc.lean`).
 -/
 
 open Metric Set unitInterval
@@ -94,7 +96,8 @@ open Plane
 `PrePolygon` is `ClosedPolygon` with the `corner` field removed. Everything the curve bridge of
 `Schoenflies/PolygonBridge.lean` proves about a `ClosedPolygon` — that its carrier is a Jordan
 curve, that it is polygonal — uses only `vertex_inj` and `edges_meet`, so it is already true
-here; what `corner` buys is the germ argument of the strip lemma, and nothing else. -/
+here; what `corner` buys is the germ argument of the strip lemma and, below, that every vertex is a
+corner of the curve (`ClosedPolygon.isCornerAt_vertex`). -/
 
 /-- A simple closed polygonal curve presented by its cyclic vertex list, with redundant
 vertices allowed: `ClosedPolygon` less its `corner` field. -/
@@ -1291,8 +1294,8 @@ theorem ClosedPolygon.isCornerAt_vertex {m : ℕ} (P : ClosedPolygon m) (i : ZMo
     · exact h'
 
 /-- **The realization theorem, with named corners.** Any finite list of corners of the curve can
-be required to be among the vertices — and by `ClosedPolygon.exists_vertex_eq_of_isCornerAt`,
-being a corner is exactly what a point must be for that to be possible. -/
+be required to be among the vertices — and by `ClosedPolygon.isCornerAt_vertex`, being a corner is
+exactly what a point must be for that to be possible. -/
 theorem exists_closedPolygon_corners {C : Set Plane} (hJ : IsJordanCurve C) (hP : IsPolygonal C)
     (S : List Plane) (hS : ∀ p ∈ S, IsCornerAt C p) :
     ∃ (m : ℕ) (P : ClosedPolygon m), P.carrier = C ∧

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -65,7 +65,7 @@ theorem arc_complement_poly {A : Set Plane} (hA : IsArc A) {u w : Plane}
 regions, one bounded and one unbounded, and both have the curve as their boundary.
 
 `IsSeparating` packages all of that, and is the same predicate the polygonal case
-(`Schoenflies.ClosedPolygon.polygonal_jordan`) is stated through — so `Schoenflies.inside`,
+(`Schoenflies.ClosedPolygon.isSeparating_carrier`) is stated through — so `Schoenflies.inside`,
 `Schoenflies.outside` and the whole region API of `Schoenflies/CrosscutCells.lean` apply to a
 general Jordan curve with nothing to transport. -/
 theorem jordan_curve_theorem {C : Set Plane} (hC : IsJordanCurve C) : IsSeparating C :=

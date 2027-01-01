@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -27,7 +27,8 @@ Mathlib already has it: `Graph.deleteVerts G X = G.induce (V(G) \ X)`, in
 is the deletion of one vertex, and what this file adds is the transfer of *walks* across it,
 which Mathlib has no notion of.
 
-Two of those transfers are the whole story, and both are corollaries of `Graph.IsWalk.anti`:
+Two of those transfers are the whole story. The first is a corollary of `Graph.IsWalk.anti`, and the
+second is read off the edge set of `G - x`:
 
 * `Graph.IsWalk.deleteVerts_singleton` — a walk that never visits `x` is a walk of `G - x`.
   The edges of such a walk automatically survive, because the ends of an edge of a walk are
@@ -51,9 +52,9 @@ is not known to be finite at the point where its third vertex is produced. `Set.
 on an infinite set, so `3 ≤ V(G).ncard` would additionally make every infinite graph fail to
 be 2-connected, which is not the intent of the convention.
 
-What consumers actually use is never the clause itself but `Graph.HasThreeVertices.exists_ne_ne`
-— any two vertices leave a third over. `Graph.hasThreeVertices_iff_ncard` is the bridge back to
-the count, for a consumer that has one.
+What consumers mostly use is not the clause itself but `Graph.HasThreeVertices.exists_ne_ne` — any
+two vertices leave a third over. `Graph.hasThreeVertices_iff_ncard` is the bridge back to the count,
+for a consumer that has one.
 
 ## The convention, verbatim, and what it costs
 
@@ -84,9 +85,10 @@ an edge belonging to both graphs, `G`'s ends win:
 which makes the definition total. It has to be resolved somehow: two graphs may disagree
 about the ends of a shared edge name, and then no graph has both as subgraphs. When the two
 graphs are `Graph.Compatible` — in particular when both are subgraphs of one graph, via
-`Graph.Compatible.of_le_le`, which is the only way the plane layer forms unions — the
-disjunction collapses to the naive one (`Graph.Compatible.union_isLink`) and both graphs are
-subgraphs of the union.
+`Graph.Compatible.of_le_le`, or when their edge sets are disjoint, via
+`Graph.Compatible.of_disjoint_edgeSet`, the two ways the plane layer forms unions — the disjunction
+collapses to the naive one (`Graph.Compatible.union_isLink`) and both graphs are subgraphs of the
+union.
 
 ## Blueprint
 
@@ -101,8 +103,9 @@ subgraphs of the union.
   `lem:subdivision-ear-preserve` (a) that the ear decomposition runs on. Stated as "deleting
   the edge leaves its ends connected", which is the form `lem:cycle-criterion` consumes; the
   cycle itself is built elsewhere.
-* `Graph.IsTwoConnected.union` — `lem:union-two-connected`, "if two finite 2-connected graphs
-  have at least two vertices in common, their union is 2-connected".
+* `Graph.IsTwoConnected.union` — `lem:union-two-connected`, "if two finite 2-connected graphs have
+  at least two vertices in common, their union is 2-connected", for `Graph.Compatible` graphs and
+  without finiteness.
 -/
 
 open Set
@@ -198,9 +201,8 @@ theorem HasThreeVertices.mono (h : G.HasThreeVertices) (hV : V(G) ⊆ V(H)) :
   obtain ⟨p, hp, q, hq, r, hr, hpq, hpr, hqr⟩ := h
   exact ⟨p, hV hp, q, hV hq, r, hV hr, hpq, hpr, hqr⟩
 
-/-- **Any two vertices leave a third over.** This, and not the counting clause itself, is what
-every consumer of 2-connectivity uses; the two named vertices need not even be vertices of the
-graph. -/
+/-- **Any two vertices leave a third over.** This, and not the counting clause itself, is what most
+consumers of 2-connectivity use; the two named vertices need not even be vertices of the graph. -/
 theorem HasThreeVertices.exists_ne_ne (h : G.HasThreeVertices) (u v : α) :
     ∃ w ∈ V(G), w ≠ u ∧ w ≠ v := by
   obtain ⟨p, hp, q, hq, r, hr, hpq, hpr, hqr⟩ := h
@@ -342,9 +344,9 @@ theorem Compatible.union_isLink (h : G.Compatible H) :
   · exact Or.inl hxy
   · exact h.right_le_union.isLink_mono hxy
 
-/-- **Two connected parts covering a graph and sharing a vertex make it connected.** Used
-twice below — once for the union itself, once for the union with a vertex deleted — and both
-times the two parts are `G` and `H` while the whole is not their union on the nose. -/
+/-- **Two connected parts covering a graph and sharing a vertex make it connected.** Used twice
+below — once for the union itself, with parts `G` and `H`, and once for the union with a vertex
+deleted, with that vertex deleted from both parts. -/
 theorem Connected.of_two_subgraphs (h₁ : G₁ ≤ K) (h₂ : G₂ ≤ K) (hV : V(K) ⊆ V(G₁) ∪ V(G₂))
     (hc₁ : G₁.Connected) (hc₂ : G₂.Connected) (hs₁ : s ∈ V(G₁)) (hs₂ : s ∈ V(G₂)) :
     K.Connected := by
@@ -357,8 +359,8 @@ theorem Compatible.union_connected (h : G.Compatible H) (hG : G.Connected) (hH :
     (hs : s ∈ V(G)) (hs' : s ∈ V(H)) : (G.union H).Connected :=
   Connected.of_two_subgraphs (left_le_union G H) h.right_le_union subset_rfl hG hH hs hs'
 
-/-- **`lem:union-two-connected`**: two 2-connected graphs with at least two vertices in common
-have 2-connected union.
+/-- **`lem:union-two-connected`**: two compatible 2-connected graphs with at least two vertices in
+common have 2-connected union.
 
 The blueprint's proof is one sentence — after deleting one vertex, each graph remains
 connected and at least one common vertex remains. The work is the case where the deleted

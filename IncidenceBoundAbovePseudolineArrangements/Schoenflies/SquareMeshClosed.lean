@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -24,15 +24,15 @@ module proves that path-subdivision hypothesis for the mesh.
 
 `Schoenflies.SubdividesToPath pieces points` says: *the overlay edges lying inside a source
 segment are exactly the edges of a path of the overlay from one end of that segment to the
-other.* `SquareMeshFixed.lean` states it as an explicit hypothesis, and its docstring says the
-theorem does not exist on `main`.
+other.* `SquareMeshFixed.lean` states it as an explicit hypothesis, and the header of
+`SquareMeshConnected.lean` says why the outer cycle and clause 5 for the mesh need it.
 
-It does exist. `Schoenflies.exists_incWalk_insideEdges` in `Schoenflies/SquareCycle.lean` is
-exactly that statement in the vocabulary of `Graph.IsIncWalk` — a walk along which
-`dist P.1 ·` strictly increases — and `Graph.IsIncWalk.isPath` turns it into a path. The two
-modules were simply never in one import chain: `SquareCycle.lean` was imported only by
-`Schoenflies/JordanClosed.lean`. `Schoenflies.subdividesToPath_of_overlay` is the four-line
-bridge, allowing the results of `SquareMeshFixed.lean` to be applied directly to the mesh.
+It is a theorem. `Schoenflies.exists_incWalk_insideEdges` in `Schoenflies/SquareCycle.lean` is
+exactly that statement in the vocabulary of `Graph.IsIncWalk` — a walk along which `dist P.1 ·`
+strictly increases — and `Graph.IsIncWalk.isPath` turns it into a path. The two modules were simply
+never in one import chain: `SquareCycle.lean` was imported only by `Schoenflies/JordanClosed.lean`.
+`Schoenflies.subdividesToPath_of_overlay` is the four-line bridge, allowing the results of
+`SquareMeshFixed.lean` to be applied directly to the mesh.
 
 ## The outer cycle, as data
 
@@ -69,13 +69,15 @@ to the mesh, since every mesh vertex lies on a ring or on a spoke.
 `prop:anchored-square-mesh` is exported as **data with its clauses as separate lemmas**: the
 object is the `def` `Schoenflies.squareMesh δ fresh anchors`, and nothing is `∃`-packaged.
 
-1. every 2-cell has diameter `< δ` — `Schoenflies.squareMesh_face_small`;
+1. for `δ > 0` and `FreshDense fresh δ`, every bounded 2-cell has diameter `< δ` —
+   `Schoenflies.squareMesh_face_small`;
 2. every anchor on `S` is a boundary vertex — `Schoenflies.squareMesh_anchor_mem_vertexSet`;
 3. every new internal edge meeting `S` ends at a fresh point —
    `Schoenflies.squareMesh_inner_edge_at_fresh`;
 4. exactly one such edge at each fresh point — `Schoenflies.squareMesh_unique_inner_edge`;
-5. the skeleton is 2-connected — **`Schoenflies.squareMesh_isTwoConnected`** (this module);
-6. `|T| ∖ S` is connected — `Schoenflies.squareMesh_isConnected_diff`.
+5. for `FreshDense fresh δ` and `δ < 4`, the skeleton is 2-connected —
+   **`Schoenflies.squareMesh_isTwoConnected`** (this module);
+6. `|T| ∖ S` is connected if there is a fresh point — `Schoenflies.squareMesh_isConnected_diff`.
 
 and the outer cycle, which `def:admissible-graph` and every downstream consumer need as a
 genuine cycle rather than a point set — `Schoenflies.squareMesh_isLongCycle_outerCycle`,
@@ -86,8 +88,9 @@ genuine cycle rather than a point set — `Schoenflies.squareMesh_isLongCycle_ou
 * `subdividesToPath_of_overlay`, `meshSubdividesToPath` — `lem:polygonal-overlay`: the
   subdivision of one source segment is a path of the overlay. This discharges
   `Schoenflies.SubdividesToPath`.
-* `meshGraph_outer_cycle_of_mem_modelCurve`, `squareMesh_outer_cycle` —
-  `prop:anchored-square-mesh` clause 3 as a **cycle**, with no hypothesis beyond `fresh ⊆ S`.
+* `meshGraph_outer_cycle_of_mem_modelCurve`, `squareMesh_outer_cycle` — the outer cycle of
+  `prop:anchored-square-mesh` as a **cycle** of the graph, with no hypothesis beyond `fresh ⊆ S`
+  (and `2 ≤ N` for `meshGraph`).
 * `outerCycleEdge`, `outerCycleStart`, `outerCycleEnd`, `outerCycleThird`, `outerCycleDetour`,
   `squareMesh_isLongCycle_outerCycle`, `squareMesh_outerCycle_subset_modelCurve`,
   `squareMesh_outerCycle_edgesCover` — the same cycle as data with its clauses as lemmas.
@@ -120,8 +123,8 @@ to `Q ∈ overlayPieces pieces points` by `Iff.rfl`. So the only work is to turn
 walk into a path, which `Graph.IsIncWalk.isPath` does. -/
 
 /-- **The subdivision of a source segment is a path of the overlay.** This is
-`Schoenflies.SubdividesToPath`, the hypothesis `Schoenflies/SquareMeshFixed.lean` carries
-through all of its results, proved from `Schoenflies.exists_incWalk_insideEdges`. -/
+`Schoenflies.SubdividesToPath`, the hypothesis `Schoenflies/SquareMeshFixed.lean` takes in its
+outer-cycle results, proved from `Schoenflies.exists_incWalk_insideEdges`. -/
 theorem subdividesToPath_of_overlay {pieces : List Piece} {points : List Plane}
     (hnd : ∀ P ∈ pieces, P.Nondeg) (hEnds : EndsAreCut pieces points)
     (hMeets : MeetsAreCut pieces points) : SubdividesToPath pieces points := by
@@ -136,9 +139,9 @@ theorem meshSubdividesToPath {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
   subdividesToPath_of_overlay (meshSegments_nondeg hN hfresh)
     (meshPoints_endsAreCut N fresh anchors) (meshPoints_meetsAreCut N fresh anchors)
 
-/-! ### The outer cycle, with no hypothesis -/
+/-! ### The outer cycle, without the hypothesis `SubdividesToPath` -/
 
-/-- **Clause 3 as a cycle**, for `meshGraph`. -/
+/-- **The outer cycle**, as a cycle of `meshGraph`. -/
 theorem meshGraph_outer_cycle_of_mem_modelCurve {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (anchors : List Plane) :
     ∃ (e : Piece) (u v x : Plane) (D : List Piece),
@@ -147,7 +150,7 @@ theorem meshGraph_outer_cycle_of_mem_modelCurve {N : ℕ} (hN : 2 ≤ N) {fresh 
         Graph.edgesCover segmentDrawing (e :: D) = modelCurve :=
   meshGraph_outer_cycle hN hfresh anchors (meshSubdividesToPath hN hfresh anchors)
 
-/-- **Clause 3 as a cycle**, for `squareMesh`. -/
+/-- **The outer cycle**, as a cycle of `squareMesh`. -/
 theorem squareMesh_outer_cycle {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) (anchors : List Plane) :
     ∃ (e : Piece) (u v x : Plane) (D : List Piece),
@@ -225,8 +228,8 @@ theorem outerCycleData_spec {fresh : List Plane} (hfresh : ∀ z ∈ fresh, z �
   simpa [outerCycleEdge, outerCycleStart, outerCycleEnd, outerCycleThird, outerCycleDetour, hd]
     using h.choose_spec
 
-/-- **Clause 3, as data.** The edge, the two ends, the third vertex and the detour form a long
-cycle of the mesh. -/
+/-- **The outer cycle, as data.** The edge, the two ends, the third vertex and the detour form a
+long cycle of the mesh. -/
 theorem squareMesh_isLongCycle_outerCycle {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) (anchors : List Plane) :
     (squareMesh δ fresh anchors).IsLongCycle (outerCycleEdge δ fresh anchors)
@@ -357,7 +360,7 @@ are four overlay paths, three concatenations glue them into one path once round 
 the last edge of the fourth is peeled off to close the cycle.
 
 This is the theorem the blueprint's *"adding these finitely many cycles one at a time"* needs
-for the inner rings, and which `Schoenflies/SquareMeshFixed.lean` names as missing. -/
+for the inner rings, and which `Schoenflies/SquareMeshFixed.lean` leaves to this module. -/
 
 /-- **Every ring of the mesh is a long cycle of the mesh graph**, and its edges occupy exactly
 that ring.
@@ -616,13 +619,11 @@ theorem mem_vertexSet_ringGraph {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
 
 /-! ### Where a spoke crosses a ring
 
-`Schoenflies/SquareMeshFixed.lean` records the crossing points `r • z` as the thing its
-assembly of clause 5 lacked: *"the crossing points `r • z` as vertices (which needs the
-`MeetsAreCut` clause of `meshPoints`)"*. That is what this section supplies. The sup norm is a
-faithful coordinate along a spoke (`Schoenflies.supNorm_smul_of_mem_modelCurve`), so a spoke
-meets the ring of radius `r` in the single point `r • z`; a singleton meet forces both ends of
-the `MeetsAreCut` segment to be that point; and `mem_vertexSet_ringGraph` then makes it a
-vertex of the ring. -/
+The assembly of clause 5 needs the crossing points `r • z` as vertices, which takes the
+`MeetsAreCut` clause of `meshPoints`. That is what this section supplies. The sup norm is a faithful
+coordinate along a spoke (`Schoenflies.supNorm_smul_of_mem_modelCurve`), so a spoke meets the ring
+of radius `r` in the single point `r • z`; a singleton meet forces both ends of the `MeetsAreCut`
+segment to be that point; and `mem_vertexSet_ringGraph` then makes it a vertex of the ring. -/
 
 theorem inv_le_of_mem_meshRadii {N : ℕ} (hN : 2 ≤ N) {r : ℝ} (hr : r ∈ meshRadii N) :
     ((N : ℝ)⁻¹) ≤ r := by
@@ -1004,7 +1005,8 @@ theorem meshCore_isTwoConnected {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
 
 /-! ### Adding every ring and every spoke -/
 
-/-- Both crossing points of a spoke lie on the ear, whichever ring they belong to. -/
+/-- For every ring, its crossing points with the two spokes at `z` and at `w` both lie on the ear.
+-/
 theorem smul_mem_walkVertices_meshEar {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
     (hfresh : ∀ x ∈ fresh, x ∈ modelCurve) (anchors : List Plane) {z w : Plane}
     (hz : z ∈ fresh) (hw : w ∈ fresh) (hzw : z ≠ w) {r : ℝ} (hr : r ∈ meshRadii N) :

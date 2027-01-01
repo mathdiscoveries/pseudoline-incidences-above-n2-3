@@ -7,9 +7,9 @@ Notation is that of `target.md`. Constants used throughout:
 - F(u) = Σ_{k=1}^{6} c_k cos 2ku, so F(0) = 1 + a.
 - β = Σ_{k} c_k/(4k² − 1) = −Σ_k c_k/(1 − 4k²). Exact arithmetic gives β = c = 89828723/268125000.
 
-Lines marked **[exact]** are finite rational computations. See Section 8 for
-the role of `verify.py`. Nothing in the proof rests on a floating-point
-computation.
+Lines marked **[exact]** are finite rational computations; `verify.py` carries
+them out in exact arithmetic and tests each numerical comparison as it is printed
+on such a line. Nothing in the proof rests on a floating-point computation.
 
 An arrangement whose pseudolines all pass through one point is called a *pencil*.
 
@@ -107,8 +107,11 @@ the same for τ. So |∇u_aⁿ| ≤ 2√2/δ on T_{jl}, which has area δ/n². H
 ∫_{Zⁿ} |∇u_aⁿ|^{3/2} ≤ (2√2)^{3/2} n^{−2} Σ_{j<l} (t_l − t_j)^{−1/2}
  ≤ (2√2)^{3/2} · (1/n) Σ_{d=1}^{n} (d/n)^{−1/2} ≤ 2(2√2)^{3/2}.  (1.3)
 
-(At exponent 2 the all-pairs upper bound in (1.3) grows logarithmically. That is
-why weak continuity of Jacobians is proved below with exponent 3/2.)
+(With exponent 2 in place of 3/2 the same estimate, summed over all pairs, gives only
+the upper bound 8n^{−2} Σ_{j<l} (t_l − t_j)^{−1} = 8(1/2 + 1/3 + … + 1/n), which grows
+like log n. This is a statement about the bound, not about the integral itself. The
+bound (1.3) does not depend on n, and that is why weak continuity of Jacobians is
+proved below with exponent 3/2.)
 
 ---
 
@@ -239,8 +242,8 @@ t = Re p³, so |t| ≤ s^{3/2}. From P_k = pP_{k−1} − p̄P_{k−2} + P_{k−
 (c_3 = 0, so P_3 is not needed.) Let E(s,t) = Σc_k|P_k|² − 3a. Its t³
 coefficient is the constant −16c_6. Its t² coefficient C(s) is a quadratic in s
 whose s and s² coefficients are positive. On our range therefore
-∂²E/∂t² ≤ 2C((11/25)²) + 96c_6(11/25)³ < −1.27 **[exact]**. So E is concave in t
-for |t| ≤ s^{3/2}, and it is at least the smaller of its values at t = ±s^{3/2}.
+∂²E/∂t² ≤ 2C((11/25)²) + 96c_6(11/25)³ = −1.27995809550336 < −1.27 **[exact]**.
+So E is concave in t for |t| ≤ s^{3/2}, and it is at least the smaller of its values at t = ±s^{3/2}.
 Those are the values of H(x) = E(x²,x³) at x = ±s^{1/2}, where **[exact]**
 
 H(x) = Σ_k c_k(1 + 2T_k((x−1)/2))² − 3a.
@@ -263,7 +266,8 @@ With c_2|P_2|² = 0.531a(4q² − 4q Re p² + ρ⁴) this gives
 Σc_k|P_k|² − 2a ≥ (c_1 − 4a)ρ² + 0.124a q² + 1.876a q Re p² + 0.531aρ⁴ − a Re p⁴
  ≥ ρ²[c_1 − 4a − 1.876a·6 − 0.469a·(13/100)] ≥ 0,
 
-because the bracket exceeds 0.0325 **[exact]**.
+because the bracket is 0.99748 − 0.252 − 0.709128 − 0.00384111 = 0.03251089 > 0.0325
+**[exact]**.
 
 **r = 5.** Let p = e_1, e_4 = p̄, e_5 = 1, q = e_2, e_3 = q̄, ρ = |p|. If
 ρ ≥ 13/50, then c_1ρ² ≥ a. If |P_2| ≥ 7/5, then c_2|P_2|² ≥ 0.531·1.96a ≥ a.
@@ -404,10 +408,13 @@ vertices. The last sentence of (b) is the contrapositive of this. ∎
 
 ## 8. What the finite tests cover
 
-`verify.py` computes the curvature bound and four-point bracket exactly, testing
-their signs. The stronger comparisons with −1.27 and 0.0325 follow by direct
-rational comparison. It also runs bounded
-tests, which are not part of the proof: inequality (4.1) on grids of angles and by
+`verify.py` repeats every computation marked **[exact]** in rational arithmetic and
+tests the comparisons printed there. In Lemma 2 it finds that the curvature bound for
+r = 3 equals −1.27995809550336 and tests that this is below −1.27, finds that the
+bracket for r = 4 equals 0.03251089 and tests that this is above 0.0325, and compares
+the printed formulas for |P_1|², |P_2|², |P_4|², |P_5|², |P_6|² with the recursion. In
+Lemma 3 it tests the signs of g_2,…,g_6 and their printed roundings. It also runs
+bounded tests, which are not part of the proof: inequality (4.1) on grids of angles and by
 random descent for r = 2,…,5; Lemma 3 on 1480 random and nearly degenerate sets of 2
 to 12 vectors; the tiling, area and Jacobian identities of Section 1, in rational
 arithmetic, on 400 random wiring diagrams with 3 to 12 pseudolines, about a third of

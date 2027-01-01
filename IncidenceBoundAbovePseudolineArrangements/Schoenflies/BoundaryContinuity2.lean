@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -274,8 +274,9 @@ theorem exists_separating_anchors (hC : IsJordanCurve C) (hsub : 𝒜 ⊆ C) (hd
 
 /-! ### The hypotheses
 
-Two predicates, one for each thing that is still being built. Both are *statements about one
-curve*, so a consumer can discharge them curve by curve. -/
+Two predicates, one for each input from the construction; both are supplied in
+`Schoenflies/BoundaryAnchors.lean`. Both are *statements about one curve*, so a consumer can
+discharge them curve by curve. -/
 
 /-- **`lem:skeleton-crosscuts` together with `prop:skeleton-agreement`**, as
 `lem:crosscut-side-correspondence` consumes them: any two distinct anchors are joined by a
@@ -308,10 +309,10 @@ agreement clause follows from agreement of the limit map with that homeomorphism
 crosscut. Neither says anything about the square, so both apply to the source and the target
 side of any of the stages. -/
 
-/-- **The image of a crosscut is a crosscut.** All that is asked of the map is continuity and
-injectivity on a set containing the crosscut, plus the two clauses that are genuinely about the
-target configuration: the image is polygonal, and everything but its two endpoints lies in the
-target Jordan domain. -/
+/-- **The image of a crosscut is a crosscut.** The map is asked to be continuous and injective on a
+set containing the crosscut. The remaining hypotheses are about the target configuration: `C'` is a
+Jordan curve, the two endpoints go to points of `C'`, the image is polygonal, and everything but its
+two endpoints lies in the target Jordan domain. -/
 theorem IsCrosscut.image_of_injOn {C' Sk : Set Plane} {g : Plane → Plane}
     (hP : IsCrosscut C P a b) (hPSk : P ⊆ Sk) (hcont : ContinuousOn g Sk) (hinj : InjOn g Sk)
     (hC' : IsJordanCurve C') (hpoly : IsPolygonal (g '' P)) (ha : g a ∈ C') (hb : g b ∈ C')

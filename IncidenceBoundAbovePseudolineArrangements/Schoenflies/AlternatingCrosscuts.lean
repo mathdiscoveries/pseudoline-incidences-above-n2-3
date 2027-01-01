@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -71,17 +71,19 @@ exact hcross.alternating_inter_nonempty hA hB hinter
   (hd.edge_isArcBetween (hK33.isLink (s + 1) (s + 1 + 1))) hside hw₁ hw₂
 ```
 
-with `hreal` the still-missing realization step: the hexagon, as a polygonal Jordan curve cut
-into the two arcs `A` and `B`, presented as a `ClosedPolygon` with `C.arc a k = A` and
-`C.arc (a + k) (m + 3 - k) = B`. Everything on either side of that step is in place. Note that
-the two arcs must be obtained from `chords_alternate` *before* the realization, since it is
-those particular sets the realization has to reproduce.
+with `hreal` the realization step: the hexagon, as a polygonal Jordan curve cut into the two arcs
+`A` and `B`, presented as a `ClosedPolygon` with `C.arc a k = A` and
+`C.arc (a + k) (m + 3 - k) = B`. That form needs the cut points to be corners, so the argument is
+finished in `Schoenflies/Graph/K33Land.lean` with `PrePolygon` instead
+(`Graph.IsK33Config.isPreHexCrosscut`). Note that the two arcs must be obtained from
+`chords_alternate` *before* the realization, since it is those particular sets the realization has
+to reproduce.
 
 ## Blueprint
 
 * `IsArcBetween.isPreconnected_diff`, `IsArcBetween.left_mem_closure_diff`,
   `IsArcBetween.right_mem_closure_diff` — the interior of an arc is connected and has both
-  endpoints in its closure. General-purpose; they belong in `Subarc.lean`.
+  endpoints in its closure. General-purpose; they are proved in `Schoenflies/Subarc.lean`.
 * `IsPolygonalCrosscut.connectedComponentIn_cover_eq` — the region the crosscut enters is the
   component of any of its points off `C`.
 * `IsPolygonalCrosscut.inter_cover_nonempty` — `cor:alternating-crosscuts`, core form.

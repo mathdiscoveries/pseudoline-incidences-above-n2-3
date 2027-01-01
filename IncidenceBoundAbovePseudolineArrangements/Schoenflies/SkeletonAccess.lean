@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -47,11 +47,13 @@ connected components of the punctured disk:
 
 with `Schoenflies.localSectors_finite`, `Schoenflies.sUnion_localSectors`,
 `Schoenflies.localSectors_pairwiseDisjoint`, `Schoenflies.isOpen_of_mem_localSectors` and
-`Schoenflies.isConnected_of_mem_localSectors`. In the generic case the members are exactly the
-cones (`Schoenflies.cone_mem_localSectors`); in the degenerate cases there is exactly one
-member (`Schoenflies.localSectors_eq_of_subsingleton`). A set of sets rather than an indexed
-family, because the natural index — a consecutive pair of local directions — does not exist at
-the two degenerate points.
+`Schoenflies.isConnected_of_mem_localSectors`. In the generic case every cone is a member
+(`Schoenflies.cone_mem_localSectors`), and there are no others, by
+`Schoenflies.IsLocalRadius.ball_diff_eq_iUnion_cone` and
+`Schoenflies.IsLocalRadius.connectedComponentIn_eq_cone`; in the degenerate cases there is exactly
+one member (`Schoenflies.localSectors_eq_of_subsingleton`). A set of sets rather than an indexed
+family, because the natural index — a consecutive pair of local directions — does not exist at the
+two degenerate points.
 
 ## 2. Polygonal-side accessibility
 
@@ -152,8 +154,8 @@ private theorem det_zero_right (a : Plane) : Plane.det a 0 = 0 := by
 /-! ### Two ways to miss a radius
 
 A point of the disk fails to lie on the radius at `x` in direction `d` for one of two reasons:
-it is off the line of `d` altogether, or it is on that line but on the far side. Both are sign
-conditions on `Plane.det`, and both are used three times below. -/
+it is off the line of `d` altogether, or it is on that line but on the far side. Both are conditions
+on `Plane.det`, and both are used below. -/
 
 /-- A point off the line of `d` through `x` is not on the radius at `x` in direction `d`. -/
 theorem notMem_radial_of_det_ne_zero (hd : Plane.IsDirection d) (hr : 0 < r)
@@ -467,9 +469,9 @@ theorem IsLocalRadius.union_of_disjoint {C : Set Plane} (h : IsLocalRadius S x r
 The blueprint's "`B(x,r) \ |G|` is a finite union of open circular sectors" is delivered here
 without the two-branch hypothesis, by naming the sectors as what they are proved to be in
 `Schoenflies.IsLocalRadius.connectedComponentIn_eq_cone`: the connected components of the
-punctured disk. With at least two branches each component *is* one of the cones
-(`Schoenflies.cone_mem_localSectors`); with fewer there is exactly one component, the whole
-punctured disk (`Schoenflies.localSectors_eq_of_subsingleton`). -/
+punctured disk. With at least two branches every cone between consecutive directions is such a
+component (`Schoenflies.cone_mem_localSectors`), and there are no others; with fewer there is
+exactly one component, the whole punctured disk (`Schoenflies.localSectors_eq_of_subsingleton`). -/
 
 /-- **The sectors of the punctured local disk at `x`**: its connected components.
 
@@ -583,9 +585,10 @@ theorem IsLocalRadius.openSegment_subset_connectedComponentIn (h : IsLocalRadius
 
 /-! ### `lem:cellulation-invariants`(i), as a hypothesis
 
-The only thing assumed in this module. It is *not* a restatement of the goal: it speaks about
-the cells of a cellulation, an object that has no Lean definition yet, and it is exactly the
-invariant that another module is proving by induction over the two elementary operations. -/
+The only thing assumed in this module. It is *not* a restatement of the goal: it speaks about the
+cells of a cellulation, and for a realized cell structure `IsCellDecomposition.cellsAbsorb` in
+`Schoenflies/FiniteTransfer.lean` proves it from the cell-decomposition and Jordan-face invariants.
+-/
 
 /-- **`lem:cellulation-invariants`(i)** for a family `cells` of open 2-cells whose skeleton is
 `K`: *a connected set disjoint from the skeleton lies in a single open 2-cell.*

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -14,10 +14,10 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.OuterChain
 # Building the crosscut of the outer-chain descent
 
 `Graph.CrosscutExists`, the combinatorial half of the descent step of `lem:outer-chain`,
-discharged. Nothing here is geometric: the only fact about the plane that enters is
-`Graph.IsPlaneChain.disjoint_block_far`, "`Γ j` meets the earlier chain only through
-`Γ (j-1)`", and it is used exactly twice, to say that a vertex cannot lie on both
-`Γ i ∪ ⋯ ∪ Γ (j-2)` and `Γ j`.
+discharged. Nothing here is geometric. Two facts about how the members of the chain meet are used:
+`Graph.IsPlaneChain.disjoint_block_far`, "`Γ j` meets the earlier chain only through `Γ (j-1)`",
+which says that a vertex cannot lie on both `Γ i ∪ ⋯ ∪ Γ (j-2)` and `Γ j`, and the disjointness of
+the edge sets (`Graph.IsPlaneChain.disjoint_edgeSet`).
 
 ## The blueprint's argument, and how it is formalised here
 
@@ -91,8 +91,9 @@ section General
 variable {α β : Type*} {G : Graph α β}
 
 /-- **A path cut at one of its edges.** The two extra clauses are exactly what
-`Graph.IsCycleThrough.split_aux` asks for: the near half never returns to the far end of the
-cut edge, and a vertex reached by both halves is the near end of it.
+`Graph.IsCycleThrough.split_aux` asks for: the far half never returns to the near end of the cut
+edge, and a vertex reached both by the near half and by the cut edge followed by the far half is
+that near end.
 
 This is the edge-indexed companion of `Graph.IsPath.split_meet`, which cuts at a vertex. -/
 theorem IsPath.split_at_edge {u v : α} {W : List β} {g : β} (h : G.IsPath u W v) (hg : g ∈ W) :

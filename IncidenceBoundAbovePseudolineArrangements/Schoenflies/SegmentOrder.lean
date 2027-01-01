@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -30,8 +30,8 @@ at every use.
 The two results the module exists for come last, and they are what makes cutting at every
 meet enough:
 
-* a piece that meets an overlap and keeps the overlap's ends out of its interior lies inside
-  the overlap (`segment_inside_of_ends_outside`);
+* a piece whose interior meets the interior of an overlap, and which keeps the overlap's ends out of
+  its own interior, lies inside the overlap (`segment_inside_of_ends_outside`);
 * two pieces whose interiors meet, each keeping the other's ends out of its interior, are the
   same pair of points (`same_ends_of_meeting_interiors`).
 
@@ -210,8 +210,8 @@ theorem le_dist_right_of_notMem_openSegment (hab : a ≠ b) {u v y : Plane}
 
 /-! ### What the overlay is after -/
 
-/-- A piece that meets an overlap and keeps the overlap's two ends out of its interior lies
-inside the overlap — near-end-first form. -/
+/-- A piece whose interior meets the interior of an overlap, and which keeps the overlap's two ends
+out of its own interior, lies inside the overlap — near-end-first form. -/
 theorem segment_inside_of_ends_outside_oriented (hab : a ≠ b) {u v s t x : Plane}
     (hu : u ∈ segment ℝ a b) (hv : v ∈ segment ℝ a b) (hpiece : dist a u ≤ dist a v)
     (hs : s ∈ segment ℝ a b) (ht : t ∈ segment ℝ a b) (hover : dist a s ≤ dist a t)
@@ -283,8 +283,8 @@ that is what the arithmetic wants; these decide the orientation themselves. Ever
 is restated in both spellings first, so each of the four cases is just "which way round, then
 cite". -/
 
-/-- A piece that meets an overlap and keeps the overlap's two ends out of its interior lies
-inside the overlap.
+/-- A piece whose interior meets the interior of an overlap, and which keeps the overlap's two ends
+out of its own interior, lies inside the overlap.
 
 Collinearity is not optional: every point named is a point of one ambient `segment ℝ a b`. A
 piece crossing the overlap transversally would meet it and avoid both its ends without lying

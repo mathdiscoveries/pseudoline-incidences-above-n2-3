@@ -7,7 +7,7 @@ module
 
 public import IncidenceBoundAbovePseudolineArrangements.Wiring.Order
 public import IncidenceBoundAbovePseudolineArrangements.Wiring.Counting
-/-! # Incidence numbers of an arrangement and of its wiring diagram agree -/
+/-! # The incidence form of the wiring theorem, stated for arrangements that are not pencils -/
 
 public section
 

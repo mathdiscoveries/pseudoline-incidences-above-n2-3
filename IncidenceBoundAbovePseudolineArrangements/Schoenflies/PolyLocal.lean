@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -39,7 +39,7 @@ The fix is `IsLocallyPolyConnAt'`: *arbitrarily small* neighbourhoods `U` of `p`
 any two points of `U ∩ S` are joined **inside `U ∩ S`**. B5's proof already produces this —
 its paths are two segments inside convex pieces of the small square about `p`, and the
 square's radius may be shrunk freely — so nothing geometric is lost, only misstated.
-`isLocallyPolyConn'_compl_openSquare` and `isLocallyPolyConn'_compl_biUnion` are B5 in the
+`isLocallyPolyConnAt'_compl_openSquare` and `isLocallyPolyConn'_compl_biUnion` are B5 in the
 strengthened form, and `IsLocallyPolyConn'.weaken` recovers the original statements.
 
 ## Blueprint
@@ -56,10 +56,12 @@ Brick B5 ↔ brick B6 of `lem:polygonal-redrawing` (H6), and the interface B7 us
   strengthened.
 * `IsLocallyPolyConn'.inter_isOpen` — shrinkability: a relatively open piece of a locally
   polygonally connected set is locally polygonally connected.
-* `IsRelOpenIn`, `isRelOpenIn_connectedComponentIn` — components of relatively open subsets
-  are relatively open, the fact B7 quotes for `U_e`.
-* `polyReaches_of_isPreconnected_of_isRelOpenIn`, `polyReaches_connectedComponentIn` — the
-  payoff: two points of a connected relatively open piece are joined *inside that piece*.
+* `IsRelOpenIn`, `isRelOpenIn_connectedComponentIn` — in a locally polygonally connected set
+  (`IsLocallyPolyConn'`), components of relatively open subsets are relatively open, the fact B7
+  quotes for `U_e`.
+* `polyReaches_of_isPreconnected_of_isRelOpenIn`, `polyReaches_connectedComponentIn` — the payoff:
+  in a locally polygonally connected set, two points of a connected relatively open piece are joined
+  by a polygonal path *inside that piece*.
 -/
 
 open Metric Set

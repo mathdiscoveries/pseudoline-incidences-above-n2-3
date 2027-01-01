@@ -44,6 +44,10 @@ Each of these ten files says so in its header too. The module comment in
 `JordanClosed.lean` also corrects the reference to the first sentence of
 `thm:general-crosscut`. Comments in `InitialPair.lean` and `JordanClosed.lean`
 clarify how the boundary arcs label the two sides of a crosscut.
+Comments and docstrings were corrected in 97 of the files, and each of them
+says so in its header: statements that a result was still missing although
+another module proves it, names of declarations and files, counts, and
+conditions that a description left out. These corrections change no code.
 Nothing else is changed.
 
 In this package the 128 modules are under

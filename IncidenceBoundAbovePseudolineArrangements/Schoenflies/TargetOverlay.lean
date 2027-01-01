@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -52,12 +52,15 @@ reverse-transfer stage.
   spokes cannot create a second nonouter incidence against the current target trace.
 * `Schoenflies.finiteOpenTargetCover` — the nonouter edge carriers, with the model curve
   removed, form a finite connected nontrivial cover of the old open target skeleton.
-* `Schoenflies.exists_fine_openTarget_scale` — every generated target has a positive scale
-  below `4` at which all pieces of that cover are wider than the mesh.
+* `Schoenflies.exists_fine_openTarget_scale` — every generated target has a positive scale below `4`
+  at which every point of its open skeleton lies in a connected subset of it with two points farther
+  apart than that scale.
 * `Schoenflies.TargetSegmentCover.exists_scale_isSourceExtension_relabelledMeshOverlay` — at
   that scale, every dense anchored mesh gives the complete relabelled source extension.
 * `Schoenflies.TargetSegmentCover.finite_transfer_toward_source_relabelledMeshOverlay_of_outerCycle`
-  — the accessible clean overlay performs the complete reverse finite transfer.
+  — once the relabelled overlay is a source extension and the outer edges of `S₀` form a cycle, an
+  overlay with strongly accessible, clean fresh points performs the complete reverse finite
+  transfer.
 -/
 
 open Set
@@ -224,7 +227,7 @@ theorem targetVertices_subset_meshOverlay (Q : TargetSegmentCover P)
   · rw [meshPieces, cover_append, Q.cover_eq]
     exact Or.inl (Graph.vertexSet_subset_pointSet hx)
 
-/-- Every square-mesh vertex is an endpoint of a source piece for the combined overlay. -/
+/-- Every square-mesh vertex is a vertex of the combined overlay. -/
 theorem squareMeshVertices_subset_meshOverlay (Q : TargetSegmentCover P)
     {fresh : List Plane} (hfresh : ∀ z ∈ fresh, z ∈ modelCurve)
     (delta : ℝ) (anchors : List Plane) :
@@ -1162,8 +1165,8 @@ theorem exists_uniform_piece_width (pieces : List (Set Plane))
         dsimp only [epsilon]
         linarith [min_le_left (delta / 2) (dist x y / 2)]
 
-/-- A finite open-target cover supplies a positive scale at which every open-skeleton point
-has a connected neighborhood wider than the mesh. -/
+/-- A finite open-target cover supplies a positive scale at which every open-skeleton point lies in
+a connected subset of the open skeleton that is wider than that scale. -/
 theorem FiniteOpenTargetCover.exists_locallyWiderThan
     (C : FiniteOpenTargetCover P) :
     ∃ delta : ℝ, 0 < delta ∧ OpenTargetLocallyWiderThan P delta := by
@@ -1183,8 +1186,8 @@ theorem OpenTargetLocallyWiderThan.mono
   obtain ⟨A, hA, hconn, hzA, x, hx, y, hy, hxy⟩ := h z hz
   exact ⟨A, hA, hconn, hzA, x, hx, y, hy, lt_of_le_of_lt hle hxy⟩
 
-/-- Every generated target has a positive mesh scale below `4` at which all of its open edge
-pieces are wider than the mesh. -/
+/-- Every generated target has a positive mesh scale below `4` at which every point of its open
+skeleton lies in a connected subset of it with two points farther apart than that scale. -/
 theorem exists_fine_openTarget_scale
     (P : GeneratedPair S₀ srcOuter srcDom modelCurve (Plane.closedSquare 0 1)) :
     ∃ delta : ℝ, 0 < delta ∧ delta < 4 ∧ OpenTargetLocallyWiderThan P delta := by
@@ -1258,8 +1261,8 @@ theorem mesh_hits_openTarget_of_locallyWider
   obtain ⟨u, huA, huMesh⟩ := hmeet
   exact ⟨u, huA, huMesh, (hA huA).2⟩
 
-/-- If every connected piece of the old open skeleton meets the connected open part of the
-mesh, their union is connected.  This is the set-theoretic core of the quantitative
+/-- If every point of the old open skeleton lies in a connected piece of it that meets the connected
+open part of the mesh, their union is connected. This is the set-theoretic core of the quantitative
 mesh-hitting argument. -/
 theorem meshOverlay_isConnected_diff_of_hits (Q : TargetSegmentCover P)
     {fresh : List Plane} (hfresh : ∀ z ∈ fresh, z ∈ modelCurve)
@@ -1343,8 +1346,8 @@ theorem isSourceExtension_relabelledMeshOverlay
     exact hconnected
 
 /-- The mesh-hitting condition is enough to discharge the connectedness field of the target
-extension.  Thus only 2-connectivity and the quantitative fact that the mesh meets every
-connected piece of the old open skeleton remain. -/
+extension. Thus only 2-connectivity and the quantitative fact that every point of the old open
+skeleton lies in a connected piece of it that the mesh meets remain. -/
 theorem isSourceExtension_relabelledMeshOverlay_of_hits
     (Q : TargetSegmentCover P)
     {fresh : List Plane} (hfresh : ∀ z ∈ fresh, z ∈ modelCurve)

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -19,11 +19,10 @@ diameter bound, the anchors, the inward edges at the fresh points, and connected
 `|T| ∖ S` — and leaves two clauses open, both of them combinatorial:
 
 * clause 5, *the skeleton of `T` is 2-connected*, is absent;
-* clause 3 is proved only as a point-set equation, never as a **cycle** of the graph.
+* the outer cycle is proved only as a point-set equation, never as a **cycle** of the graph.
 
 This module supplies both for the object the blueprint's own proof of the proposition is about:
-the **rectangular grid**. See "What this does and does not close" below for exactly what the
-integrator still has to do.
+the **rectangular grid**. See "What this does and does not close" below for what other modules add.
 
 ## The grid, concretely
 
@@ -35,9 +34,9 @@ what Part II does.
 
 The hypotheses on the coordinates are exactly as strong as each statement needs, and no
 stronger: 2-connectivity needs only that **consecutive** coordinates differ, the outer cycle
-needs the coordinates **distinct** (`Set.InjOn xc (Set.Iic m)`), and only the drawing — the
-clause that makes the grid a plane graph — needs them **increasing**
-(`StrictMonoOn xc (Set.Iic m)`).
+needs the coordinates **distinct** (`Set.InjOn xc (Set.Iic m)`), what the outer cycle occupies needs
+them weakly increasing, and the drawing — the clause that makes the grid a plane graph — needs them
+strictly **increasing** (`StrictMonoOn xc (Set.Iic m)`).
 
 The graph is `pieceListGraph (gridEdges xc yc m n)`, where `pieceListGraph` is the general
 "a list of straight segments, read as a graph" constructor: an edge is a `Piece`, and it links
@@ -62,8 +61,8 @@ which is shorter and needs no ear at all:
   between them, hence again two vertices.
 
 Both chains need at least two vertices in common at every step, so both need `1 ≤ m` and
-`1 ≤ n`: a grid with a single row of points is a path and is not 2-connected. That is the
-degenerate case, and it is a hypothesis, not an oversight.
+`1 ≤ n`: with `m = 0` or `n = 0` there are no cells, so `gridGraph` is the empty graph and is not
+2-connected. That is the degenerate case, and it is a hypothesis, not an oversight.
 
 ## The outer cycle
 
@@ -85,34 +84,33 @@ Jordan curve (`gridBoundary_isJordanCurve`) and the whole face machinery applies
 **Closed.** Both clauses, for the rectangular grid, from an explicit construction, together
 with the drawing that makes the grid a plane graph.
 
-**Not closed.** Neither clause is transported to `Schoenflies.squareMesh`, and the reason is
-structural, not a matter of effort: `squareMesh` is `overlayGraph` applied to a list of
-segments *and an unspecified list of cut points* obtained from `exists_cut_points` by choice.
-Its edges are therefore the pieces of a subdivision nobody can enumerate, so neither "the
-edges on `S` form a cycle" nor "the rings are cycles glued along the spokes" is available
-without first proving that the subdivision of a segment at a finite point set is a **path** —
-a theorem no module on `main` has. The honest statement of the missing collar step is
-`Graph.IsTwoConnected.attach_cycles` below: it takes a 2-connected hub `K` and finitely many
-2-connected pieces each meeting `K` in two distinct vertices, and concludes for the union.
-Instantiating it at `squareMesh` needs the collar rectangles of the mesh as cycles, which is
-exactly the enumeration that is missing.
+**Not closed here.** Neither clause is transported to `Schoenflies.squareMesh` in this module. Its
+edges are the pieces of a subdivision at cut points obtained from `exists_cut_points` by choice, so
+one first needs that the subdivision of a segment at a finite point set is a **path**. That is
+`Schoenflies.exists_incWalk_insideEdges` in `Schoenflies/SquareCycle.lean`, and
+`Schoenflies/SquareMeshClosed.lean` uses it to prove both clauses for `squareMesh`
+(`squareMesh_outer_cycle`, and `squareMesh_isTwoConnected` when `FreshDense fresh δ` and `δ < 4`).
+The general form of the collar step is `Graph.IsTwoConnected.attach_cycles` below: it takes a
+2-connected hub `K` and finitely many 2-connected pieces each meeting `K` in two distinct vertices,
+and concludes for the union. For `squareMesh` itself the assembly of rings and spokes is carried out
+in `Schoenflies/SquareMeshClosed.lean`.
 
-**A degenerate case that would have to be excluded.** `squareMesh δ fresh anchors` is *not*
-2-connected when `fresh` has fewer than two distinct points, so the missing theorem cannot be
-stated without a hypothesis. With `fresh = []` the mesh is `meshCount δ` pairwise disjoint
-concentric ring frames and is not even connected. With one fresh point `z` the spoke at `z` is
-the only thing joining the rings, so every vertex of that spoke is a cut vertex: deleting the
-one at radius `k/N` separates the rings inside it from the rings outside. Two fresh points are
-what make the rings and the two spokes a chain of quadrilaterals, which is the same picture the
-grid presents here. The corresponding hypothesis for the grid is `1 ≤ m` and `1 ≤ n`, and it is
-carried explicitly by every theorem below that needs it.
+**A degenerate case that has to be excluded.** `squareMesh δ fresh anchors` is *not* 2-connected
+when `fresh` has fewer than two distinct points, so clause 5 for `squareMesh` cannot be stated
+without a hypothesis. With `fresh = []` the mesh is `meshCount δ` pairwise disjoint concentric ring
+frames and is not even connected. With one fresh point `z` the spoke at `z` is the only thing
+joining the rings, so every vertex of that spoke is a cut vertex: deleting the one at radius `k/N`
+separates the rings inside it from the rings outside. Two fresh points are what make the rings and
+the two spokes a chain of quadrilaterals, which is the same picture the grid presents here. The
+corresponding hypothesis for the grid is `1 ≤ m` and `1 ≤ n`, and it is carried explicitly by every
+theorem below that needs it.
 
 ## Blueprint
 
 * `prop:anchored-square-mesh`, clause 5, for the inner grid — `gridGraph_isTwoConnected`.
-* `prop:anchored-square-mesh`, clause 3, as a cycle — `gridGraph_isCycleThrough_boundary`
-  together with `edgesCover_gridBoundary`, `edgesCover_gridBoundary_modelCurve` and the
-  packaged `gridGraph_outer_cycle`.
+* `prop:anchored-square-mesh`, the outer cycle, as a cycle of the graph —
+  `gridGraph_isCycleThrough_boundary` together with `edgesCover_gridBoundary`,
+  `edgesCover_gridBoundary_modelCurve` and the packaged `gridGraph_outer_cycle`.
 * `lem:polygonal-overlay`, the drawing clause, for the grid — `gridGraph_isDrawing`.
 * `lem:union-two-connected` — used through `Graph.IsTwoConnected.union`; iterated here as
   `Graph.IsTwoConnected.attach_cycles`, which is the blueprint's "adding these finitely many
@@ -546,8 +544,8 @@ theorem stripGraph_isTwoConnected {xc yc : ℕ → ℝ} {i : ℕ} (hx : xc i ≠
 /-- **The grid is 2-connected.** Each new column shares with what is already there the whole
 vertical line between them — in particular the two ends of its lowest edge.
 
-The two size hypotheses are not decoration: a grid one point wide is a path, and a path is not
-2-connected. -/
+The two size hypotheses are not decoration: without a column or a row of cells the graph is empty,
+and so not 2-connected. -/
 theorem gridGraph_isTwoConnected_aux {xc yc : ℕ → ℝ} {n : ℕ}
     (hy : ∀ j ≤ n, yc j ≠ yc (j + 1)) :
     ∀ k : ℕ, (∀ i ≤ k, xc i ≠ xc (i + 1)) →
@@ -776,8 +774,8 @@ def gridBoundaryDetour (xc yc : ℕ → ℝ) (m n : ℕ) : List Piece :=
 def gridBoundaryLast (xc yc : ℕ → ℝ) (m n : ℕ) : Piece :=
   gridBoundaryEdge xc yc m n (2 * m + 2 * n - 1)
 
-/-- **`prop:anchored-square-mesh`, clause 3, as a cycle.** The boundary of the grid is a cycle
-of the grid graph — not merely a point set. -/
+/-- **`prop:anchored-square-mesh`, the outer cycle of the grid.** The boundary of the grid is a
+cycle of the grid graph — not merely a point set. -/
 theorem gridGraph_isCycleThrough_boundary {xc yc : ℕ → ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (hx : Set.InjOn xc (Set.Iic m)) (hy : Set.InjOn yc (Set.Iic n)) :
     (gridGraph xc yc m n).IsCycleThrough (gridBoundaryLast xc yc m n)
@@ -985,9 +983,9 @@ theorem edgesCover_gridBoundary {xc yc : ℕ → ℝ} {m n : ℕ} (hm : 1 ≤ m)
     iUnion_gridHEdge_seg hm hxmono 0, iUnion_gridHEdge_seg hm hxmono n,
     iUnion_gridVEdge_seg hn hymono m, iUnion_gridVEdge_seg hn hymono 0]
 
-/-- **The outer cycle of a grid on `[-1,1]²` occupies exactly `S`.** This is the missing half of
-`prop:anchored-square-mesh` clause 3: not "the edges lying on `S` cover `S`", but "`S` is the
-realisation of a distinguished cycle of the graph", which is the form
+/-- **The outer cycle of a grid on `[-1,1]²` occupies exactly `S`.** This is the outer cycle of
+`prop:anchored-square-mesh` in its stronger form, for the grid: not "the edges lying on `S` cover
+`S`", but "`S` is the realisation of a distinguished cycle of the graph", which is the form
 `thm:finite-transfer`(b) consumes. -/
 theorem edgesCover_gridBoundary_modelCurve {xc yc : ℕ → ℝ} {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (hxmono : ∀ i, i < m → xc i ≤ xc (i + 1)) (hymono : ∀ j, j < n → yc j ≤ yc (j + 1))

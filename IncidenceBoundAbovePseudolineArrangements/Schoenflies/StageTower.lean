@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -29,12 +29,12 @@ shared parent map, the growth of the source skeleton, the nesting of the skeleto
 two shrinking estimates — and `StageSequence.limitTower` turns one into a `LimitTower` for the
 concrete source and target of the problem.
 
-Every field is either read off a
-`GeneratedPair` or is one of the four recorded facts about the concrete domains. The point of
-writing it before the recursion exists is that it pins the interface down: the recursion now has
-a single named target, and any mismatch between what `thm:finite-transfer` delivers and what the
-limit section demands shows up here rather than at the end. Two such mismatches would otherwise
-have been easy to miss, and both check out:
+Every field is either read off the `StageSequence` and its `GeneratedPair`s or is one of the six
+recorded facts about the concrete domains. The point of a separate interface is that it pins things
+down: the recursion, which is in `Schoenflies/QuantitativeRecursion.lean`, has a single named
+target, and any mismatch between what `thm:finite-transfer` delivers and what the limit section
+demands shows up here rather than at the end. Two such mismatches would otherwise have been easy to
+miss, and both check out:
 
 * `LimitTower` wants the *same* parent map on both sides (`srcRefines` and `tgtRefines` along one
   `par n`). `IsPartialTransferOf` delivers exactly that — its `refines_src` and `refines_tgt`
@@ -42,7 +42,7 @@ have been easy to miss, and both check out:
 * `LimitTower` wants the two cell decompositions against *closed* domains `C ∪ D` and `Q`, and
   `GeneratedPair` is parametrized by exactly those two sets.
 
-## The four facts about the concrete domains
+## The six facts about the concrete domains
 
 `LimitTower` asks for the source domain to be closed and bounded and its interior open, and the
 same for the target. On the source side `IsSeparating C` gives all three:
@@ -60,7 +60,7 @@ facts about the square.
 * `Schoenflies.StageSequence.limitTower` — the passage to the head of the section *The limit
   homeomorphism of the interiors*, i.e. to `tex 2568`'s "we now forget how the decompositions
   were constructed".
-* `Schoenflies.StageSequence.isHomeoOn_F`, `.interior_homeomorphism` —
+* `Schoenflies.StageSequence.isHomeoOn_F` —
   **`prop:interior-homeomorphism`** for a stage sequence, which is the third conjunct of
   `Schoenflies.HasLimitHomeomorphism`.
 -/
@@ -101,8 +101,8 @@ A sequence of generated matched cellulations of the closed Jordan domain and the
 each refining its predecessor along one parent map shared by the two sides, with growing source
 skeletons, nested skeleton maps, and the two convergence statements of `prop:shrinking-stars`.
 
-Every field beyond `stage` and `base` is something the recursion establishes at the step that
-produces it; none is a property of a single stage, which is why they cannot live in
+Every field beyond `stage`, `base` and `isSeparating` is something the recursion establishes; these
+fields tie the stages to one another or to the sequence `eps`, which is why they cannot live in
 `GeneratedPair`. -/
 structure StageSequence (γ : Type*) [Nonempty γ] (S₀ : CellStructure γ) (C : Set Plane) where
   /-- The stage-`n` matched cellulation `(Γ_n, Γ'_n)`, with both realizations. -/
@@ -151,8 +151,8 @@ theorem skelHomeo_succ (n : ℕ) :
       (T.stage n).src.skeletonSet :=
   (T.transition n).homeo_eqOn
 
-/-- **The tower the limit section consumes.** Every field is read off the stages or is one of
-the four facts about the two concrete domains; there is no mathematics here beyond the two
+/-- **The tower the limit section consumes.** Every field is read off the stage sequence or is one
+of the six facts about the two concrete domains; there is no mathematics here beyond the two
 recorded above. -/
 def limitTower : CellStructure.LimitTower γ where
   str n := (T.stage n).str
@@ -202,9 +202,10 @@ theorem isHomeoOn_F :
 /-- **`prop:skeleton-agreement`** for a stage sequence: on the closed domain the limit map agrees
 with every stage's skeleton homeomorphism wherever that stage's skeleton reaches.
 
-This is the bridge that will discharge `Schoenflies.HasAnchorCrosscuts`: the crosscut a stage
-produces between two anchors lies in that stage's skeleton, so `F` carries it to the target
-crosscut by the *finite* map, and `Schoenflies.image_sdiff_eq_of_eqOn` finishes. -/
+This is the bridge used in `Schoenflies/BoundaryAnchors.lean` to prove
+`Schoenflies.HasAnchorCrosscuts`: the crosscut a stage produces between two anchors lies in that
+stage's skeleton, so `F` carries it to the target crosscut by the *finite* map, and
+`Schoenflies.image_sdiff_eq_of_eqOn` finishes. -/
 theorem F_eq_skelHomeo {n : ℕ} {x : Plane} (hx : x ∈ (T.stage n).src.skeletonSet)
     (hxD : x ∈ C ∪ inside C) : T.limitTower.F x = (T.stage n).homeo.toFun x :=
   CellStructure.LimitTower.F_eq_skelHomeo hx hxD

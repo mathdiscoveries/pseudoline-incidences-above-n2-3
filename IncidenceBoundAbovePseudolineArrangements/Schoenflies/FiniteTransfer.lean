@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the type variable `α` of `exists_injective_pinned_avoiding`, auto-bound upstream, is bound explicitly.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the type variable `α` of `exists_injective_pinned_avoiding`, auto-bound upstream, is bound explicitly. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -23,8 +23,8 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.MatchedArc
 # Finite transfer, direction (a): toward the square
 
 `thm:finite-transfer` is the largest single statement of the manuscript. This module states it —
-in full, with every hypothesis — for **direction (a)** only, and proves as much of its four-step
-proof as is within reach of what is on `main`.
+in full, with every hypothesis — for **direction (a)** only, and proves the steps of its proof
+listed below; `Schoenflies/CommonSubdivision.lean` completes it.
 
 Direction (b) is deliberately absent: its extra accessibility problem at the wild source
 boundary needs `lem:tangent-cone`, `lem:compact-separation`(c) and the fresh-point bookkeeping
@@ -95,12 +95,14 @@ survives verbatim is what the construction uses downstream — the occupied set,
   recovered from `lem:combinatorial-invariance`: the reproduced realization has the same
   2-connectivity and the same connectedness of the open nonboundary part as the given one.
   This uses only the hypotheses of the finite-transfer statement.
-* **The induction scheme, steps 2 and 3** — `Schoenflies.transfer_of_ears`. With `earStep`
-  supplying each insertion, `lem:relative-ear` in its iterated form
-  (`Graph.IsTwoConnected.ear_decomposition`) transfers the whole extension. This is the backbone
-  of the induction, and it honours `rem:intermediate-disconnection`: the invariant carried
-  through the induction, `Schoenflies.IsPartialTransferOf`, asks only for *weak* admissibility,
-  and connectedness of the open nonboundary part is restored only at the very end.
+* **The induction scheme, steps 2 and 3** — `Schoenflies.transfer_of_ears_of_commonSubdivision`,
+  which takes the step-1 interface `Schoenflies.CommonSubdivision` as a hypothesis
+  (`Schoenflies.transfer_of_ears` in `Schoenflies/CommonSubdivision.lean` is the version without
+  it). With `earStep` supplying each insertion, `lem:relative-ear` in its iterated form
+  (`Graph.IsTwoConnected.ear_decomposition`) transfers the whole extension. This is the backbone of
+  the induction, and it honours `rem:intermediate-disconnection`: the invariant carried through the
+  induction, `Schoenflies.IsPartialTransferOf`, asks only for *weak* admissibility, and
+  connectedness of the open nonboundary part is restored only at the very end.
 
 ## Completion of step 1
 
@@ -927,8 +929,8 @@ end EarStepData
 
 /-! #### Locating the source face of a graph-theoretic ear -/
 
-/-- A nontrivial graph-theoretic ear determines two abstract endpoint vertices and a unique
-source face containing its open arc.  This is the complete source-side input needed to choose
+/-- A nontrivial graph-theoretic ear has two abstract endpoint vertices, and there is a source face
+containing its open arc. This is the complete source-side input needed to choose
 the boundary paths of `SplitData`; in particular `CellsAbsorb` is no longer an extra
 hypothesis. -/
 theorem exists_source_face_of_ear
@@ -1023,7 +1025,7 @@ structure IsTransferOf (T P : GeneratedPair S₀ srcOuter srcDom tgtOuter tgtDom
   admissible target realization `H'`". -/
   tgt_isAdmissible : T.tgt.IsAdmissible tgtOuter tgtDom
 
-/-! ### The two assumed steps
+/-! ### The two step interfaces
 
 Both are strictly weaker than `thm:finite-transfer`(a) itself, and both are statements a later
 module can discharge without circularity.
@@ -1038,8 +1040,8 @@ of `H`, not about `H`.
 
 `EarStep` is **step 3**: one ear insertion — at most two edge subdivisions followed by one
 2-cell split — carries a partial transfer of `B` to a partial transfer of `B` with the ear glued
-on. Its geometric core in direction (a) is `Schoenflies.exists_target_crosscut_split` below,
-which is proved here; only the abstract-data bookkeeping around it is assumed.
+on. Its geometric core in direction (a) is `Schoenflies.exists_target_crosscut_split` below, and the
+whole step is proved below as `Schoenflies.earStep`.
 
 **`EarStep` carries `[Infinite γ]`, and without it the hypothesis is false.** Every cell of
 every structure in sight is a *name* drawn from the one type `γ`: `V(skel)`, `E(skel)` and
@@ -1050,17 +1052,17 @@ conclusion `IsPartialTransferOf T' P (B ∪ ear) Hdraw par'` forces `T'` to real
 of the enlarged graph, so `V(B ∪ ear) ⊆ V(T'.src.graph) = T'.src.pos '' V(T'.str.skel)` and the
 new skeleton must occupy strictly more of the plane than the old one. On a finite `γ` those
 demands eventually exceed the supply: a structure realizing a subdivision of a 2-connected graph
-with `e` edges needs at least `e` edge names, at least as many vertex names, and at least one
-face name per complementary region, all pairwise distinct inside `γ`. A `γ` large enough to
-carry the transfer of `B` and too small to carry the transfer of `B` with one more ear makes the
+with `e` edges and `v` vertices needs at least `e` edge names, at least `v` vertex names, and at
+least one face name per complementary region, all pairwise distinct inside `γ`. A `γ` large enough
+to carry the transfer of `B` and too small to carry the transfer of `B` with one more ear makes the
 hypotheses of `EarStep` satisfiable and its conclusion unsatisfiable.
 
 That argument is prose, not machine-checked: pinning it down needs a `GeneratedPair` over an
 exactly-exhausted finite `γ`, which is a page of construction for a defect the type class
 removes outright. What *is* machine-checked is that nothing below needs more than `Infinite γ`,
-and the consumer instantiates `γ := ℕ`. The rule that found this is the standing one: a
-hypothesis must be a statement one believes, and `EarStep` without a supply of fresh names is
-not one. -/
+and consumers instantiate `γ` with infinite name types such as the one of the initial pair. The rule
+that found this is the standing one: a hypothesis must be a statement one believes, and `EarStep`
+without a supply of fresh names is not one. -/
 
 /-- **Step 1, the common subdivision**, as an interface. -/
 def CommonSubdivision (P : GeneratedPair S₀ srcOuter srcDom tgtOuter tgtDom)
@@ -1778,11 +1780,12 @@ theorem exists_overlay_of_biUnion_finite {ι : Type*} {s : Set ι} {A : ι → S
 /-! ### The interface, exercised
 
 `thm:finite-transfer` exists to feed the recursion of the quantitative-refinement section, which
-consumes a transfer only through `Realization.Refines`. This anonymous example is a
-machine-checked statement that the conclusion of `finite_transfer_toward_square` delivers exactly
-what that recursion reads: the source carrier refines (`lem:refinement-compatibility`(a)), the
-same parent map serves both sides (part (c)), and the closed target star of a fixed source point
-shrinks (`T_{n+1}(x) \subseteq T_n(x)`).
+consumes a transfer through `StageTransition`: the two `Realization.Refines` clauses, growth of the
+source skeleton, and agreement of the skeleton maps. This anonymous example is a machine-checked
+statement that the conclusion of `finite_transfer_toward_square` delivers the refinement part of
+what that recursion reads: the source carrier refines (`lem:refinement-compatibility`(a)), the same
+parent map serves both sides (part (c)), and the closed target star of a fixed source point shrinks
+(`T_{n+1}(x) \subseteq T_n(x)`).
 
 Nothing below mentions how the transfer was built. If a later change to `IsTransferOf` stopped
 serving that recursion, this would break. -/

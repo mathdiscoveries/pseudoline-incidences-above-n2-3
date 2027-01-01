@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -31,21 +31,24 @@ hypotheses `edges₁`/`edges₂` — multiset equalities `SameEdges Jᵢ.pieces 
 as well, for the reason `Schoenflies/FaceCyclesProof.lean` records: the merged curve `Aᵢ ∪ P` may
 run straight through a cut point, and then no presentation of it has an edge ending there.
 
-Both go away at once by never realizing `J₁` and `J₂` at all. The two curves of the split are
-given by *literal* edge lists `Aᵢ ++ K`, so Lemma 2.7 (`Schoenflies.parity_split`) applies with
-nothing to check, and only the *easy* half of Theorem 2.3 is asked of them: "points in the same
-region have the same crossing count", which is Lemma 2.2
-(`Schoenflies.parity_eq_of_mem_connectedComponentIn`) and needs no realization. The hard half —
-the two values `0` and `1` — is needed for `J` alone, where
-`Schoenflies.PrePolygon.parity_eq_one_iff` of `Schoenflies/PrePolygonSep.lean` supplies it. That
-is the whole of the reduction; Lemma 2.6 (`Schoenflies.crosscut_cells`) is already stated at the
-set level and is quoted unchanged.
+Both go away at once by never asking for a realization of `J₁` and `J₂` with a prescribed edge list.
+That each of the two curves separates the plane is a set-level fact
+(`Schoenflies.isSeparating_of_isJordanCurve`), whose proof realizes the curve by some
+`ClosedPolygon` but whose edge list is never used. For the crossing counts the two curves are given
+by *literal* edge lists `Aᵢ ++ K`, so Lemma 2.7 (`Schoenflies.parity_split`) applies with nothing to
+check, and only the *easy* half of Theorem 2.3 is asked of these lists: "points in the same region
+have the same crossing count", which is Lemma 2.2
+(`Schoenflies.parity_eq_of_mem_connectedComponentIn`) and needs no realization. The hard half — the
+two values `0` and `1` — is needed for `J` alone, where `Schoenflies.PrePolygon.parity_eq_one_iff`
+of `Schoenflies/PrePolygonSep.lean` supplies it. That is the whole of the reduction; Lemma 2.6
+(`Schoenflies.crosscut_cells`) is already stated at the set level and is quoted unchanged.
 
 What the presentation still has to do is put the two cut points *on* its vertex list, and that is
 `Schoenflies.PrePolygon.insertLast` of `Schoenflies/PrePolygonArc.lean`, the inverse of
 `Schoenflies.PrePolygon.deleteLast`. A point interior to an edge is brought to the last edge by
-`Schoenflies.PrePolygon.rotate` and the edge is split in two; simplicity survives because the far
-end of the split edge lies on neither half.
+`Schoenflies.PrePolygon.rotate` and the edge is split in two; simplicity survives because neither
+end of the split edge lies on the half at the other end, and the two halves meet only at the new
+vertex.
 
 ## For the integrator
 

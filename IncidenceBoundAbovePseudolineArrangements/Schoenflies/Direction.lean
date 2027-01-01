@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -33,8 +33,9 @@ forms are positive. This definition is manifestly invariant under rotating the t
 is the point — it is correct for *both* arcs at once, the short one and the long one, with no
 sign hypothesis in the definition itself.
 
-`Plane.mem_ray_or_mem_arcCCW` and `Plane.arcCCW_disjoint` say that the two arcs and the two
-bounding rays partition the nonzero vectors.
+`Plane.mem_ray_or_mem_arcCCW` says that the two arcs and the two bounding rays cover the nonzero
+vectors, and `Plane.arcCCW_disjoint` that the two arcs are disjoint; that the rays miss the arcs is
+`Plane.notMem_arcCCW_smul` in `Schoenflies/Strip.lean`.
 
 ## The transfer fact
 
@@ -64,7 +65,8 @@ mirror statement — a direction with positive `det` against `u` and one with ne
 against `w` both lie on `arcCCW u w` — is *not* available from one sign each, because that arc is
 cut out by the *conjunction* (`Plane.mem_arcCCW_iff`). Lemma 1.8 needs the mirror statement too,
 for the two right germs, and there the missing second sign is exactly what "`s/t` small" buys:
-`Plane.exists_germ_threshold` supplies it, with an explicit threshold.
+`Plane.germs_split` has the explicit condition, and `Plane.exists_germ_threshold` says that some
+positive bound on `s/t` is enough.
 -/
 
 open Set
@@ -418,8 +420,8 @@ theorem exists_isDirection_det_and_inner_ne_zero {S : Set Plane} (hS : S.Finite)
 
 /-! ### The arcs are open
 
-Not needed by Lemma 1.8, which uses only the partition, but it justifies the word "open" in
-"two open arcs of directions". -/
+Used in Lemma 1.8 for the openness of the vertex sectors; it also justifies the word "open" in "two
+open arcs of directions". -/
 
 theorem continuous_det_right (u : Plane) : Continuous fun d : Plane => det u d := by
   refine Continuous.sub (Continuous.mul continuous_const ?_) (Continuous.mul continuous_const ?_)

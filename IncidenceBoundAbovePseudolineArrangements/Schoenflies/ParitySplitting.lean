@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -403,8 +403,8 @@ theorem isChainFrom_arcPieces (C : ClosedPolygon m) (a : ZMod (m + 3)) (k : ℕ)
   rw [hmap, key]
   simp
 
-/-- **The two arcs from a vertex use every edge exactly once.** Cutting the cycle at `a` is a
-rotation, and a rotation is a permutation: the list is `X ++ Y` and `C.pieces` is `Y ++ X`. -/
+/-- **Running once round from any vertex uses every edge exactly once.** Cutting the cycle at `a` is
+a rotation, and a rotation is a permutation: the list is `X ++ Y` and `C.pieces` is `Y ++ X`. -/
 theorem arcPieces_full_perm (C : ClosedPolygon m) (a : ZMod (m + 3)) :
     (C.arcPieces a (m + 3)).Perm C.pieces := by
   have hlt : a.val < m + 3 := ZMod.val_lt a

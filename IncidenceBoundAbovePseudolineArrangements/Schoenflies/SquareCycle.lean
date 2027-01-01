@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -22,9 +22,9 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.FaceCycles
 `Schoenflies.squareGraph pieces points c r` is the part of a polygonal overlay lying on the
 boundary of the axis-parallel square of `ℓ^∞`-radius `r` about `c`, when the four sides of that
 square are among the overlay's source segments.  It is the subdivided boundary of the square,
-so it is a cycle, and `Graph.IsLongCycle.isTwoConnected` finishes.  What is missing on `main`
-is the **cyclic order** of the cut points: the graph is presented as a set of edges, with
-nothing saying which edge follows which.
+so it is a cycle, and `Graph.IsLongCycle.isTwoConnected` finishes. What has to be supplied is the
+**cyclic order** of the cut points: the graph is presented as a set of edges, with nothing saying
+which edge follows which.
 
 ## The route
 
@@ -62,10 +62,9 @@ boundary, a number in `[0, 8r)`.  It is affine on each side, and it is the order
   wanting the boundary cycle of a square as an object, rather than 2-connectedness, takes it
   from here.
 * `Schoenflies.exists_incWalk_insideEdges` — the subdivision of one source segment of a
-  polygonal overlay, as a **path**.  `Schoenflies/SquareMeshConnected.lean` names exactly this
-  as the theorem missing from `main` that blocks `prop:anchored-square-mesh` from being carried
-  over to `Schoenflies.squareMesh`.  Its own ground is `Schoenflies.exists_incWalk_of_chain`,
-  which knows nothing about overlays either.
+  polygonal overlay, as a **path**.  `Schoenflies/SquareMeshClosed.lean` uses it to carry
+  `prop:anchored-square-mesh` over to `Schoenflies.squareMesh`. Its own ground is
+  `Schoenflies.exists_incWalk_of_chain`, which knows nothing about overlays either.
 * `Graph.IsIncWalk` — no blueprint statement; it is the device that makes
   `lem:polygonal-overlay`'s cut points into an ordered cycle.
 -/
@@ -374,10 +373,10 @@ theorem mem_seg_of_end {Q : Piece} {z : Plane} (h : z = Q.1 ∨ z = Q.2) : z ∈
 /-- **A tiling of a segment is a chain.**  The pieces are walked through from `p` to `b`, one
 at a time, in increasing distance from `a`; the walk's edge list is exactly the family.
 
-The induction is on the number of pieces, and the step removes the piece leaving `p`.  Three
-of the seven clauses of `Schoenflies.IsPieceChain` are inherited verbatim by the smaller
-family; the work is in re-establishing the other two — that everything left lies beyond the
-new point, and that it still covers. -/
+The induction is on the number of pieces, and the step removes the piece leaving `p`.  Four of the
+seven clauses of `Schoenflies.IsPieceChain` pass directly to the smaller family; the work is in
+re-establishing the other three — that the new point is on the ambient segment, that everything left
+lies beyond the new point, and that it still covers. -/
 theorem exists_incWalk_of_chain {G : Graph Plane Piece} (hab : a ≠ b) (hbG : b ∈ V(G)) :
     ∀ (n : ℕ) (p : Plane) (E : Set Piece), E.ncard = n → IsPieceChain a b p E →
       (∀ Q ∈ E, G.IsLink Q Q.1 Q.2) →
@@ -798,9 +797,9 @@ theorem side_subset_frontier (hr : 0 ≤ r) {S : Piece} (hS : S ∈ squarePieces
 
 /-! ### The subdivision of one source segment
 
-Nothing about squares enters here.  `Schoenflies/SquareMeshConnected.lean` records this as the
-theorem missing from `main` — "the subdivision of a segment at a finite point set is a path" —
-that blocks `prop:anchored-square-mesh` from being carried over to `Schoenflies.squareMesh`. -/
+Nothing about squares enters here.  The subdivision of a segment at a finite point set is a path;
+`Schoenflies/SquareMeshClosed.lean` uses this to carry `prop:anchored-square-mesh` over to
+`Schoenflies.squareMesh`. -/
 
 /-- The edges of an overlay lying inside one of its source segments. -/
 def insideEdges (pieces : List Piece) (points : List Plane) (P₀ : Piece) : Set Piece :=

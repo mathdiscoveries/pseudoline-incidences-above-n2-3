@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -23,12 +23,12 @@ s_n(p) = r(p) - min(r(p)/2, ε_n),
 W_n(p) = { x : ‖x - p‖_∞ ≤ s_n(p) },
 ```
 
-and records `0 < s_n(p) < r(p)`, `r(p) - s_n(p) ≤ ε_n`, and `W_n(p) ⊆ D`. Those four lines and
-the arithmetic that `prop:shrinking-stars` performs on them are all this module contains. It is
-entirely metric: no cell structure, no graph, nothing from Part II. That is deliberate — the
-window bookkeeping is the one part of the quantitative refinement that can be finished before
-the recursion it serves exists, and getting the constants wrong later, inside a proof that also
-has to manage cellulations, is expensive.
+and records `0 < s_n(p) < r(p)`, `r(p) - s_n(p) ≤ ε_n`, and `W_n(p) ⊆ D`. This module contains those
+four lines, the arithmetic that `prop:shrinking-stars` performs on them, and the facts about the two
+sequences `b_n` and `ε_n` that the proof uses. It is entirely metric: no cell structure, no graph,
+nothing from Part II. That is deliberate — the window bookkeeping is the one part of the
+quantitative refinement that can be finished before the recursion it serves exists, and getting the
+constants wrong later, inside a proof that also has to manage cellulations, is expensive.
 
 ## Why an ℓ^∞ distance-to-a-set had to be built
 
@@ -57,10 +57,11 @@ with the blueprint's constants:
 > `s_n(b) ≥ r(b) - ε_n > 3d/4`. Because `‖b - x‖_∞ < d/8`, the point `x` lies in the interior
 > of `W_n(b)`.
 
-Nothing here mentions the enumeration `b_1, b_2, …` of `B = ℚ² ∩ D` or the sequence
-`ε_n = 2^{-n}`; `windowRadius` takes `ε` as a parameter, so the recursion may pick the sequence.
-`Schoenflies.exists_mem_rat_supDist_lt` is the one fact about `B` the proof uses — that a dense
-subset of the plane supplies a `b` as close to `x` as asked, inside `D`.
+The window lemmas do not mention the enumeration `b_1, b_2, …` of `B = ℚ² ∩ D` or the sequence
+`ε_n = 2^{-n}`, which are treated separately at the end of the module; `windowRadius` takes `ε` as a
+parameter, so the recursion may pick the sequence. `Schoenflies.exists_mem_rat_supDist_lt` is the
+one fact about `B` the proof uses — that a dense subset of the plane supplies a `b` as close to `x`
+as asked, inside `D`.
 
 ## Blueprint
 

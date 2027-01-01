@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -36,8 +36,9 @@ Assuming `drawing d.edge 0 = pos d.left` would be a false hypothesis for half of
 the caller cannot repair it (swapping `d.left` with `d.right` in the `SubdivData` also swaps the
 two new edge *names*, producing a different abstract structure). So the orientation is read off
 instead: `SubdivData.leftParam` is the endpoint parameter, `0` or `1`, at which the drawn edge
-sits at `d.left`. Every statement below is orientation-free; only the two lemmas
-`SubdivData.drawing_leftParam` and `SubdivData.drawing_rightParam` look inside.
+sits at `d.left`. Every later statement is orientation-free; only the two lemmas
+`SubdivData.leftParam_eq_zero_or_one` and `SubdivData.drawing_params` look inside, and
+`SubdivData.drawing_leftParam` and `SubdivData.drawing_rightParam` are the two halves of the second.
 
 Because of that, the construction is phrased with `Schoenflies.subarc` — the general affine
 reparametrization already on `main` — rather than with `firstHalf` / `secondHalf`, which are the
@@ -307,8 +308,9 @@ theorem leftParam_eq_zero_or_one : d.leftParam R = 0 ∨ d.leftParam R = 1 := by
   split_ifs
   exacts [Or.inl rfl, Or.inr rfl]
 
-/-- **The two endpoint parameters land on the two endpoints.** The only lemma that looks inside
-`leftParam`; everything downstream is orientation-free. -/
+/-- **The two endpoint parameters land on the two endpoints.** Apart from
+`leftParam_eq_zero_or_one`, the only lemma that looks inside `leftParam`; everything downstream is
+orientation-free. -/
 theorem drawing_params :
     R.drawing d.edge (d.leftParam R) = R.pos d.left ∧
       R.drawing d.edge (d.rightParam R) = R.pos d.right := by

@@ -323,9 +323,10 @@ theorem symmGlue_symmGlue (h₂ : IsSphereSide J₂ U₂) (h : IsSphereSide J U)
       · exact h₂.notMem _ hθ (by simpa using h₂.neg_mem _ h1)
     rw [symmGlue_of_notMem hv, symmGlue_of_notMem hn, neg_neg, hinv _ (Or.inl hnv), neg_neg]
 
-/-- **Gluing.** A homeomorphism between the closed sides `U₁ ∪ J₁` and `U₂ ∪ J₂`, taking the
-sides to the sides and the curves to the curves, and commuting with the antipodal map on `J₁`,
-extends to a homeomorphism of the sphere commuting with the antipodal map. -/
+/-- **Gluing.** From a homeomorphism between the closed sides `U₁ ∪ J₁` and `U₂ ∪ J₂`, taking the
+sides to the sides and the curves to the curves, and commuting with the antipodal map on `J₁`, one
+gets a homeomorphism of the sphere that commutes with the antipodal map and takes `J₁` onto `J₂`.
+The proof extends the given one, but the statement does not record that. -/
 theorem exists_symm_homeomorph (h₁ : IsSphereSide J U) (h₂ : IsSphereSide J₂ U₂)
     (hc : ContinuousOn θ (U ∪ J)) (hc' : ContinuousOn θ' (U₂ ∪ J₂))
     (hU : MapsTo θ U U₂) (hU' : MapsTo θ' U₂ U) (hJ : MapsTo θ J J₂) (hJ' : MapsTo θ' J₂ J)

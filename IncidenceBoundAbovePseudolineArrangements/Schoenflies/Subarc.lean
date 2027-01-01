@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: one `simpa` step rewritten for Mathlib v4.35.0.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: one `simpa` step rewritten for Mathlib v4.35.0. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -37,16 +37,17 @@ through the subtype `↥A`, since every consumer here works with subsets of the 
 ## Blueprint
 
 The blueprint uses subarcs throughout §1 without a numbered statement of their own; they are
-the tool behind, among others, the model-curve parametrization (`lem:jordan-circle`), where
-"the relatively open subarcs of `C`" are exactly the images produced by `image_isRelOpen`, and
-the density arguments of `lem:accessible-dense`, which need `basic_piece_inside_ball`.
+the tool behind, among others, the simple-arc version of the clause of `lem:jordan-circle` on "the
+relatively open subarcs of `C`", which here are the images produced by `image_isRelOpen`, and the
+density arguments of `lem:accessible-dense`, which need `basic_piece_inside_ball`.
 
 * `subarc`, `isArcBetween_subarc` — a piece of an arc is again an arc.
 * `IsArc.exists_isArcBetween_subset` — the set-level reading: two points of an arc bound a
   subarc of it.
 * `openArc` — the blueprint's `P°`, an arc without its two endpoints.
 * `image_isRelOpen` — a parametrisation is an open map onto its arc; `openArc_isRelOpen` and
-  `openArc_subarc_isRelOpen` are the "relatively open subarcs" of `lem:jordan-circle`.
+  `openArc_subarc_isRelOpen` are the analogue for a simple arc of the "relatively open subarcs" of
+  `lem:jordan-circle`. They assume `f` injective on `[0, 1]`, so they do not cover a loop.
 * `basic_piece_inside_ball` — the subarc basis.
 -/
 

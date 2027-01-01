@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -57,8 +57,8 @@ Edge deletion is Mathlib's `Graph.deleteEdges`, not a new definition; `G.deleteE
 the graph with the single name `e` removed. What this file adds is the transfer interface —
 a walk or a path survives a deletion exactly when it never took a deleted edge — which is the
 whole content of a deletion argument, since which vertices an edge joins is not a question a
-subgraph can answer differently. `Graph.IsWalk.anti` from `Walk.lean` is the engine;
-`Graph.IsPath.anti` is proved here, since freshness has to be carried down too.
+subgraph can answer differently. `Graph.IsWalk.anti` and `Graph.IsPath.anti`, both from `Walk.lean`,
+are the engine; the second also carries freshness down.
 
 ## Blueprint
 
@@ -93,8 +93,8 @@ path speaks about the subgraph's visited set, and that is the smaller one. -/
 
 /-! ### Edge deletion
 
-`Graph.deleteEdges` is Mathlib's. These are the four transfer lemmas every deletion argument
-below reduces to. -/
+`Graph.deleteEdges` is Mathlib's. These are the transfer lemmas every deletion argument below
+reduces to. -/
 
 /-- Deleting edges never removes a vertex, so a walk in the deletion is a walk. -/
 theorem IsWalk.of_deleteEdges (h : (G.deleteEdges F).IsWalk u W v) : G.IsWalk u W v :=

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -20,9 +20,9 @@ curve and meet in exactly those two points. This is the converse of
 
 The whole argument is carried by the loop's **parameters**; the circle never appears. Pull the
 two points back to parameters `s` and `t` short of the finish — `parameter_before_finish`,
-which replaces a parameter at the finish by the start, the only use the closing condition gets
-— and order them, say `s < t`. Then the two pieces are what the loop makes of the parameters
-*between* `s` and `t` and of the parameters *outside* them:
+which uses the closing condition to replace a parameter at the finish by the start — and order them,
+say `s < t`. Then the two pieces are what the loop makes of the parameters *between* `s` and `t` and
+of the parameters *outside* them:
 
 * the middle piece `f '' Icc s t` is a subarc, produced by `Subarc.lean`'s
   `isArcBetween_subarc`, whose injectivity hypothesis is confined to the traversed interval
@@ -71,8 +71,7 @@ theorem injective_before_finish (hf : IsLoop f) {u v : ℝ} (hu : u ∈ I) (hv :
   hf.injOn ⟨hu.1, hu.2.lt_of_ne hu1⟩ ⟨hv.1, hv.2.lt_of_ne hv1⟩ h
 
 /-- **Every point of the curve has a parameter short of the finish.** A parameter at the finish
-is replaced by the start, which carries the same point. This is the only use the closing
-condition gets. -/
+is replaced by the start, which carries the same point. This uses the closing condition. -/
 theorem parameter_before_finish (hf : IsLoop f) {p : Plane} (hp : p ∈ f '' I) :
     ∃ u ∈ I, u ≠ 1 ∧ f u = p := by
   obtain ⟨u, hu, rfl⟩ := hp
@@ -276,8 +275,8 @@ theorem pieces_meet_at_ends (hf : IsLoop f) (hs : s ∈ I) (ht : t ∈ I) (hs1 :
 /-- **Two parameters short of the finish cut the loop's image into two arcs between the points
 they carry, which cover it and meet in exactly those two points.**
 
-The pieces are named by the parameters, not chosen: the first is the middle interval's image,
-the second the outside's. -/
+The proof takes the middle interval's image for the first piece and the outside's for the second;
+the statement itself only asserts that two such arcs exist. -/
 theorem two_arcs_at_parameters (hf : IsLoop f) (hs : s ∈ I) (ht : t ∈ I) (hs1 : s ≠ 1)
     (ht1 : t ≠ 1) (hst : s < t) :
     ∃ A B, IsArcBetween A (f s) (f t) ∧ IsArcBetween B (f t) (f s) ∧

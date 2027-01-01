@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -22,7 +22,7 @@ inherits from the record is the same for two realizations of one record —
 
 Per the blueprint's citation index this lemma has no internal prerequisites: the whole point of
 the design is that the combinatorial content of the cellulation machinery is separated from all
-of the geometry, so this can be built while the Jordan curve theorem is still unproved.
+of the geometry, so nothing here uses the Jordan curve theorem.
 
 ## What is defined here, and how faithful it is
 
@@ -34,8 +34,8 @@ set `faces`, and the three collections are disjoint. What is deliberately **not*
 the parent maps (they belong to a refinement — a pair of stages — not to a stage), and any
 compatibility between `sub` and the realizations (that is assertion (ix) of
 `lem:cellulation-invariants`, and the blueprint is explicit that `≼_abs` "enters as a raw
-datum"). No reflexivity or transitivity of `sub` is assumed; the one lemma that needs
-transitivity takes it as a hypothesis.
+datum"). No reflexivity or transitivity of `sub` is assumed; the two lemmas that need transitivity
+take it as a hypothesis.
 
 `CellStructure.Realization` is one of the two geometric realizations. The repository's plane
 graphs have `V(G) : Set Plane` — vertices *are* points — so the drawn skeleton cannot literally
@@ -76,13 +76,15 @@ from one combinatorial hypothesis.
 * `Schoenflies.CellStructure.Realization.star` — the closed star `St(σ) = ⋃_{σ ≼ τ} closure τ`.
 * `Schoenflies.CellStructure.SkeletonHomeo` — the skeleton homeomorphism of
   `def:matched-pair`.
-* `Schoenflies.CellStructure.combinatorial_invariance` — `lem:combinatorial-invariance`,
-  assembled from:
-  * (a) `Realization.graph_eq_map`, `Realization.edgeSet_graph_congr`,
-    `Realization.isTwoConnected_congr`, `SkeletonHomeo.image_outerSet`;
+* `Schoenflies.CellStructure.combinatorial_invariance` — `lem:combinatorial-invariance`, assembled
+  from:
+  * (a) `Realization.edgeSet_graph_congr`, `Realization.isTwoConnected_congr`,
+    `SkeletonHomeo.image_outerSet`;
   * (b) `SkeletonHomeo.image_nonboundary`, `SkeletonHomeo.isConnected_nonboundary_iff`;
-  * (c) `Realization.star_mono`, `Realization.star_transfer`,
-    `Realization.star_subset_of_sub`, `outerEdge_face_corresponds`.
+  * (c) `Realization.star_mono`, `Realization.star_transfer`.
+* `Realization.star_subset_of_sub`, for a transitive subcell relation, and
+  `outerEdge_face_corresponds`, under `OuterEdgeUniqueFace` — two further facts of part (c), which
+  are separate theorems and not in the conclusion of `combinatorial_invariance`.
 * `Graph.isTwoConnected_map_iff`, `Graph.connected_map_iff` — connectivity is invariant under
   an injective relabelling of the vertices; the transport that the pushforward representation
   of a realization needs.
@@ -525,9 +527,9 @@ homeomorphism between them:
 * (c) an inclusion of supercell sets — a statement of the common abstract structure — gives
   the corresponding star containment in both realizations.
 
-The subcell relation, the parent maps and the collection of supercells of a cell do not
-appear in the conclusion because under this representation they are not two objects to be
-compared: they are fields of the single `S` that both realizations are realizations *of*. -/
+The subcell relation and the supercells of a cell are not compared in the conclusion, because under
+this representation they belong to the single `S` that both realizations are realizations *of*.
+Parent maps belong to a refinement, not to `S`, and are not treated here. -/
 theorem combinatorial_invariance {R₁ R₂ : S.Realization} (g : SkeletonHomeo R₁ R₂) :
     (E(R₁.graph) = E(R₂.graph) ∧
       (R₁.graph.IsTwoConnected ↔ R₂.graph.IsTwoConnected) ∧

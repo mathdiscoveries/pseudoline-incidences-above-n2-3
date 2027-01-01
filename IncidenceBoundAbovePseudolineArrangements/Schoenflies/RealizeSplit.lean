@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -63,10 +63,8 @@ but their two ends — because `SplitData` did not imply it: its field `paths_di
 the two paths a common *edge* but said nothing about a common interior *vertex*, and with a
 common interior vertex the two realized paths meet in a third point, so the `IsCutPair` clause
 of `IsCrosscutSplit` is false. That gap has since been closed at the source: `SplitData` now
-carries `paths_meet` and derives `paths_disjoint` from it. What follows is the record of a
-condition that
-producer of the `SplitData` chooses them (as the two arcs of one boundary cycle) and so can
-supply it. If a later wave prefers it as a field of `SplitData`, that is the right place for it.
+carries `paths_meet` and derives `paths_disjoint` from it. The producer of the `SplitData` chooses
+the two paths as the two arcs of one boundary cycle, and so can supply this field.
 
 ## The general lemmas this needed
 
@@ -389,10 +387,10 @@ def earSet (d : S.SplitData) (earPos : γ → Plane) (earDraw : γ → ℝ → P
 ear and a parametrization for each of its edges, drawing the ear as a polygonal crosscut of
 the realized open 2-cell `R.cell d.face`.
 
-Every clause is a statement about the ear's own drawing, and every one of them is what the
-finite-transfer module has in hand when it produces a crosscut from
-`Schoenflies.exists_crosscut_of_polyAccessible`: it starts from a simple polygonal arc `P`
-inside the face with its two ends on the boundary, and cuts `P` into the ear's edges. -/
+Every clause but `disjoint_skeleton` is a statement about the ear's own drawing, and every one of
+them is what the finite-transfer module has in hand when it produces a crosscut from
+`Schoenflies.exists_crosscut_of_polyAccessible`: it starts from a simple polygonal arc `P` inside
+the face with its two ends on the boundary, and cuts `P` into the ear's edges. -/
 structure EarCrosscut (d : S.SplitData) (R : S.Realization) (earPos : γ → Plane)
     (earDraw : γ → ℝ → Plane) : Prop where
   /-- The ear starts where the old 0-cell `d.source` sits. -/
@@ -451,8 +449,8 @@ theorem earPos_mem_cell_face {z : γ} (hz : z ∈ V(d.ear)) (hs : z ≠ d.source
   · exact hs (hE.injOn hz d.source_mem_ear (h.trans hE.pos_source.symm))
   · exact ht (hE.injOn hz d.target_mem_ear (h.trans hE.pos_target.symm))
 
-/-- **The drawn ear meets the old skeleton exactly in its two ends.** The interior of the ear
-is inside the open 2-cell, and an open 2-cell misses the drawn skeleton. -/
+/-- **The drawn ear meets the old skeleton at most in its two ends.** The interior of the ear is
+inside the open 2-cell, and an open 2-cell misses the drawn skeleton. -/
 theorem earSet_inter_skeletonSet :
     d.earSet earPos earDraw ∩ R.skeletonSet ⊆ {R.pos d.source, R.pos d.target} := by
   rintro x ⟨hx, hx'⟩
@@ -820,8 +818,8 @@ end EarCrosscut
 
 /-- **The realization of a 2-cell split.**
 
-The old realization `R`, a drawing of the ear as a polygonal crosscut of the old open 2-cell,
-and assertion (i) at the old stage produce a realization of `S.splitFace d`:
+The old realization `R` and a drawing of the ear as a polygonal crosscut of the old open 2-cell
+(`EarCrosscut`) produce a realization of `S.splitFace d`:
 
 * the ear's interior 0-cells go where the ear's drawing puts them, and its 1-cells to their
   open arcs;

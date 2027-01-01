@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -366,9 +366,10 @@ theorem overlayGraph_pointSet (pieces : List Piece) (points : List Plane) :
 /-! ### Finiteness
 
 Without this the whole face and outer-face machinery of `Schoenflies/Graph/Drawing.lean` and
-`Schoenflies/Graph/OuterFace.lean` is inapplicable to the overlay, since every statement there
-carries a `[G.Finite]` instance. Both sets come from one finite list, so it is immediate — but
-it has to be said, and the instance has to be found by typeclass search at the call site. -/
+`Schoenflies/Graph/OuterFace.lean` is inapplicable to the overlay, since the main statements there,
+such as the openness of faces, carry a `[G.Finite]` instance. Both sets come from one finite list,
+so it is immediate — but it has to be said, and the instance has to be found by typeclass search at
+the call site. -/
 
 theorem finite_endSet (edges : List Piece) : (endSet edges).Finite := by
   -- The end set is the image of a finite list under the two projections.
@@ -388,8 +389,8 @@ instance overlayGraph_finite (pieces : List Piece) (points : List Plane) :
 /-- **Lemma 3.7 (polygonal overlay).** Finitely many nondegenerate segments are the point set
 of a *finite* plane graph.
 
-The finiteness clause is not decoration. Every statement about faces and about the outer face
-carries a `[G.Finite]` instance, and an existential that produced only `IsDrawing` would hide
+The finiteness clause is not decoration. The main statements about faces and about the outer face
+carry a `[G.Finite]` instance, and an existential that produced only `IsDrawing` would hide
 the graph behind a binder with no way to recover the instance — so the overlay could not be
 fed to the face machinery at all. -/
 theorem polygonal_overlay (pieces : List Piece) (hnd : ∀ P ∈ pieces, P.Nondeg) :

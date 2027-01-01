@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -27,9 +27,9 @@ been, so "the outer face" is "the face through any point far enough out".
 
 * `exists_unbounded_face` — some face is unbounded.
 * `unbounded_face_unique` — any two unbounded faces coincide.
-* `beyondSquare_subset_face` — an unbounded face swallows the whole outside of any square
-  containing the drawing. This is the working form: it is how one proves a given point lies in
-  the outer face.
+* `beyondSquare_subset_face` — the face through any point outside a square containing the drawing
+  contains the whole outside of that square. This is the working form: it is how one proves a given
+  point lies in the outer face.
 -/
 
 open Metric Set Schoenflies unitInterval

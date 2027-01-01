@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -726,7 +726,8 @@ variable {drawing : β → ℝ → Plane} {s : Fin 3} {R : Set Plane}
 
 `Graph.IsHexCrosscut` of `Schoenflies/Graph/K33Planar.lean` is the same statement with
 `Schoenflies.ClosedPolygon` for `Schoenflies.PrePolygon`; the change is what removes the corner
-condition on the two cut points, which is the whole of the remaining gap. -/
+condition on the two cut points, which was the whole of the gap left by
+`Schoenflies/Graph/K33Closed.lean`. -/
 
 /-- **The six-cycle and one remaining edge, realized as a polygonal crosscut**, with the two cut
 points wherever the drawing put them. -/

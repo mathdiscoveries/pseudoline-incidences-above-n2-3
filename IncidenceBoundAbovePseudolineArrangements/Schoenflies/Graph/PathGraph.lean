@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -43,17 +43,17 @@ unioned back in.
 ## What the ear argument actually asks
 
 Always the same thing: **whatever vertex is deleted, every remaining vertex of the path still
-reaches one of the two ends** (`Graph.IsPathGraph.reaches_an_end`). The proof is uniform in
-the deleted vertex `c`, with no case split on whether `c` is an end, an interior vertex or
-off the path at all:
+reaches one of the two ends** (`Graph.IsPathGraph.reaches_an_end`). The only case split on the
+deleted vertex `c` is on whether it lies on the path; an end and an interior vertex are treated
+alike:
 
 * if `c` is on the path, cut there (`Graph.IsPath.split`); each remaining vertex lies on one
   of the two halves, and a half runs to its far end without meeting the cut, because the
   split's last clause says the far half never returns to the source;
 * if `c` is not on the path, cut at the vertex itself and reverse the near half.
 
-Both branches go through the same two lemmas, `Graph.IsPath.reaches_target_of_ne_source` and
-its mirror, so the interior case has no separate content.
+The first branch goes through `Graph.IsPath.reaches_target_of_ne_source` and its mirror, so the
+interior case has no separate content; the second uses `Graph.IsWalk.avoiding` directly.
 
 ## Blueprint
 
@@ -154,9 +154,10 @@ theorem IsPath.reaches_source_of_ne_target (h : G.IsPath u W v)
   h.reverse.reaches_target_of_ne_source (by rwa [h.isWalk.reverse_walkVertices]) hxv
 
 /-- **Deleting any vertex leaves every other vertex of a path able to reach an end.**
-Uniform in the deleted vertex `c`: if `c` is on the path the path is cut there and each
-remaining vertex sits on a half that runs to that half's far end; if `c` is off the path the
-path is cut at the vertex itself and its near half, reversed, runs to the source. -/
+The only case split on the deleted vertex `c` is on whether it lies on the path: if `c` is on the
+path the path is cut there and each remaining vertex sits on a half that runs to that half's far
+end; if `c` is off the path the path is cut at the vertex itself and its near half, reversed, runs
+to the source. -/
 theorem IsPath.reaches_an_end (h : G.IsPath u W v) (hx : x ∈ G.walkVertices u W)
     (hxc : x ≠ c) :
     (G.deleteVerts {c}).Reaches x u ∨ (G.deleteVerts {c}).Reaches x v := by
@@ -295,8 +296,9 @@ theorem IsPath.pathGraphOf (h : G.IsPath u W v) : (G.pathGraphOf u W).IsPath u W
   h.anti (pathGraphOf_le h.isWalk) mem_vertexSet_pathGraphOf_self
     fun _ he ↦ (pathGraphOf_edgeSet h.isWalk) ▸ he
 
-/-- **A path of `G` spans a path graph.** This is the construction the whole file exists
-for: the object every `Graph.IsPathGraph` hypothesis elsewhere is discharged by. -/
+/-- **A path of `G` spans a path graph.** This is the construction the whole file exists for: the
+object by which a `Graph.IsPathGraph` hypothesis is discharged when the path is found inside a
+bigger graph. -/
 theorem IsPath.isPathGraph_pathGraphOf (h : G.IsPath u W v) :
     (G.pathGraphOf u W).IsPathGraph u W v where
   isPath := h.pathGraphOf
@@ -308,7 +310,7 @@ theorem IsPath.isPathGraph_pathGraphOf (h : G.IsPath u W v) :
 A walk visits finitely many vertices and takes finitely many edges, so the graph it spans is
 finite with no hypothesis on the ambient graph. -/
 
-/-- A step of a walk adds exactly one vertex to the visited set. -/
+/-- A step of a walk adds its departure vertex, and nothing else, to the visited set. -/
 theorem walkVertices_cons (hl : G.IsLink e u w) :
     G.walkVertices u (e :: W) = insert u (G.walkVertices w W) := by
   ext x

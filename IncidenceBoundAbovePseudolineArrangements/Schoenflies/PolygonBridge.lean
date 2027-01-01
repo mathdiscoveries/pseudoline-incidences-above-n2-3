@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -81,8 +81,9 @@ the edge list split around the edge being crossed, which is `List.append_of_mem`
   `ClosedPolygon.parity_flip_carrier` — the two halves of Lemma 2.2, read off a
   `ClosedPolygon`. These are the statements Theorem 2.3 consumes.
 
-One general lemma is stated here that does not belong here: `Schoenflies.exists_of_mem_cover`,
-the destructor matching `Schoenflies.mem_cover`, whose home is `Schoenflies/Parity.lean`.
+One general lemma is stated here that does not belong here:
+`Schoenflies.ClosedPolygon.exists_of_mem_cover`, the destructor matching `Schoenflies.mem_cover`,
+whose home is `Schoenflies/Parity.lean`.
 -/
 
 open Metric Set
@@ -126,10 +127,10 @@ theorem segment_inter_shared {a b c : Plane} (h : det (b - a) (c - b) ≠ 0) :
 
 /-! ## Non-vacuity: a triangle is a closed polygon
 
-Nothing in the strip development ever built a `ClosedPolygon`, so `polygonal_collar` and every
-theorem beside it was formally a theorem about a structure with no known inhabitant. A triangle
-is the smallest witness, and no coordinates are needed: any three points with nonzero
-orientation determinant will do. -/
+Nothing in the strip development builds a `ClosedPolygon`, so without an example
+`ClosedPolygon.exists_two_sided_collar` and every theorem beside it would formally be a theorem
+about a structure with no known inhabitant. A triangle is the smallest witness, and no coordinates
+are needed: any three points with nonzero orientation determinant will do. -/
 
 section Triangle
 

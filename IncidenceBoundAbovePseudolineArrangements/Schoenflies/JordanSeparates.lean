@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -36,8 +36,9 @@ blueprint's detour.
 
 The blueprint argues inside the unbounded component: it supposes `L₄ \ {a, b}` to lie there,
 and concludes that it does not. Here the contradiction hypothesis is the statement being
-negated — that the whole complement is preconnected — which is weaker to assume and gives the
-same `K(3,3)`. Nothing about the unbounded component is needed, so nothing about it is proved;
+negated — that the whole complement is preconnected — which is a stronger assumption than the
+blueprint's and gives the same `K(3,3)`; its negation is all that is needed. Nothing about the
+unbounded component is needed, so nothing about it is proved;
 `exists_unique_unbounded_connectedComponentIn_compl` at the end is the separate cheap fact.
 
 *If* the complement were preconnected, a simple polygonal arc `R` inside it would join an
@@ -185,11 +186,11 @@ open Schoenflies
 
 /-- **Nine arcs assembled from three chains, two bridges of a fourth, and a ninth arc.**
 
-This is a packaging lemma: it repackages the `meet` clause of `Graph.IsArcK33` as the five
-containment facts that a `K(3,3)` subdivision found inside a plane configuration actually
-produces. The rows `0` and `1` of `P` are the two halves of three chains `Ch 0, Ch 1, Ch 2`
-running from `x 0` to `x 1`, each cut at the point `y j`; row `2` holds three further pieces,
-carried by sets `Sg j`, that all issue from `x 2`.
+This is a packaging lemma: it repackages the `meet` clause of `Graph.IsArcK33` as the seven
+containment facts that a `K(3,3)` subdivision found inside a plane configuration actually produces.
+The rows `0` and `1` of `P` are the two halves of three chains `Ch 0, Ch 1, Ch 2` running from `x 0`
+to `x 1`, each cut at the point `y j`; row `2` holds three further pieces, carried by sets `Sg j`,
+that all issue from `x 2`.
 
 The hypotheses are exactly what the separation proof below has to hand, and nothing about
 their geometry is used: only the listed intersections. -/
@@ -635,8 +636,9 @@ Cheap, and what `thm:jordan` needs to name the exterior: a compact set sits insi
 the outside of that square is connected and misses it, so the whole outside lies in one
 component of the complement — the only unbounded one. -/
 
-/-- **The unbounded component of the complement of a compact set.** It exists, it swallows the
-outside of any square containing the set, and it is the only unbounded component. -/
+/-- **The unbounded component of the complement of a compact set.** It exists, and it is the only
+unbounded component; the proof finds it as the component containing the outside of a square around
+the set. -/
 theorem exists_unique_unbounded_connectedComponentIn_compl {C : Set Plane} (hC : IsCompact C) :
     ∃ base ∈ Cᶜ, ¬ Bornology.IsBounded (connectedComponentIn Cᶜ base) ∧
       ∀ z ∈ Cᶜ, ¬ Bornology.IsBounded (connectedComponentIn Cᶜ z) →

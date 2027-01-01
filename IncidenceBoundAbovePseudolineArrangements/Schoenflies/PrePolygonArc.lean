@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -45,15 +45,15 @@ blueprint's Lemma 1.8); `Schoenflies.PrePolygon.insertLast` is the inverse move,
 reason `PrePolygon` is the right structure for a consumer that needs named points to be
 vertices. The vertex is inserted at the end of the list, interior to the last edge, so that the
 only edge that changes is the last one, which splits in two;
-`Schoenflies.PrePolygon.rotate` brings any edge there. Simplicity survives because the far end
-of the split edge lies on neither half.
+`Schoenflies.PrePolygon.rotate` brings any edge there. Simplicity survives because neither end of
+the split edge lies on the half at the other end, and the two halves meet only at the new vertex.
 
 ## Blueprint
 
 * `Schoenflies.PrePolygon.vertex_natCast_ne`, `…edge_meet_earlier` — the elementary simplicity
   facts, §1.
-* `Schoenflies.PrePolygon.chain`, `…mem_chain_iff`, `…isArcBetween_chain` — the union of the
-  first `k` edges, and that it is an arc.
+* `Schoenflies.PrePolygon.chain`, `…mem_chain_iff`, `…isArcBetween_chain` — the union of the first
+  `k + 1` edges, and that it is an arc when it leaves out at least one edge.
 * `Schoenflies.PrePolygon.arcPieces`, `…arcPieces_add`, `…arcPieces_full`,
   `…isChainFrom_arcPieces`, `…arcPieces_split_perm`, `…sameEdges_arcPieces_split`,
   `…parity_splitting` — the edge list of an arc, and Lemma 2.7 for it.
@@ -118,7 +118,7 @@ theorem edge_meet_earlier {j l : ℕ} (hjl : j < l) (hl : l + 1 < m + 3) {z : Pl
       ClosedPolygon.natCast_inj hl (by omega) (P.vertex_inj (hmem ▸ hmem2))
     omega
 
-/-! ## The chain of the first `k` edges, and that it is an arc -/
+/-! ## The chain of the first `k + 1` edges, and that it is an arc -/
 
 /-- The union of the edges leaving vertices `0, 1, …, k`. -/
 def chain (P : PrePolygon m) : ℕ → Set Plane
@@ -228,7 +228,7 @@ theorem isChainFrom_arcPieces (P : PrePolygon m) (a : ZMod (m + 3)) (k : ℕ) :
   rw [hmap, key]
   simp
 
-/-- **The two arcs from a vertex use every edge exactly once.** -/
+/-- **Running once round from any vertex uses every edge exactly once.** -/
 theorem arcPieces_full_perm (P : PrePolygon m) (a : ZMod (m + 3)) :
     (P.arcPieces a (m + 3)).Perm P.pieces := by
   have hlt : a.val < m + 3 := ZMod.val_lt a

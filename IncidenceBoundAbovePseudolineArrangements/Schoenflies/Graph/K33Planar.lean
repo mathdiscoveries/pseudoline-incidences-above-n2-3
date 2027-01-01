@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -17,11 +17,12 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.AlternatingC
 
 `Schoenflies/Graph/K33.lean` built the whole configuration: the six-cycle of a drawn `K(3,3)`
 is a Jordan curve, each of the three remaining edges is a crosscut of it, two of the three lie
-on the same side, their endpoints alternate, and any two of them are disjoint. This module
-wires those five facts to `Schoenflies.alternating_crosscuts` and derives the contradiction; it
-then does the blueprint's reduction of `cor:k33-subdivision` to `lem:k33`.
+on the same side, their endpoints alternate, and any two of them are disjoint. This module wires
+those five facts to `Schoenflies.IsPolygonalCrosscut.alternating_inter_nonempty_of_same_side` and
+derives the contradiction; it then does the blueprint's reduction of `cor:k33-subdivision` to
+`lem:k33`.
 
-**One hypothesis is assumed and not proved: `Graph.IsHexRealization`. See "The gap" below.**
+**One hypothesis is assumed and not proved here: `Graph.IsHexRealization`. See "The gap" below.**
 The remaining results use only the hypotheses in their statements.
 
 ## Blueprint
@@ -40,9 +41,9 @@ The remaining results use only the hypotheses in their statements.
   edges: `cor:alternating-crosscuts` makes them meet, `chords_disjoint` says they do not.
 * `Graph.IsK33Config.false_of_hexCrosscuts`, `…false_of_hexRealizations` — `lem:k33` for a
   drawing that is already polygonal.
-* `Graph.IsK33Config.not_isDrawing` — `lem:k33`: a graph carrying a copy of `K(3,3)` has no
-  plane drawing at all. `lem:polygonal-redrawing` reduces the general drawing to a polygonal
-  one, which is the only place polygonality is used.
+* `Graph.IsK33Config.not_isDrawing` — `lem:k33`: given the realization hypothesis, a finite graph
+  carrying a copy of `K(3,3)` has no plane drawing at all. `lem:polygonal-redrawing` reduces the
+  general drawing to a polygonal one, which is the only place polygonality is used.
 * `Graph.IsArcK33`, `Graph.k33Graph`, `Graph.IsArcK33.arcDrawing`, `…isDrawing`,
   `…isK33Config`, `…false_of_realization` — `cor:k33-subdivision`, first half: nine arcs in the
   plane meeting only where a `K(3,3)` forces them to already *are* a plane drawing of `K(3,3)`,
@@ -52,20 +53,19 @@ The remaining results use only the hypotheses in their statements.
 
 ## The gap: realizing the six-cycle as a `ClosedPolygon`
 
-Every statement of `Schoenflies/PolygonalJordan.lean`, `Schoenflies/PolygonalCrosscut.lean` and
-`Schoenflies/AlternatingCrosscuts.lean` is about a `Schoenflies.ClosedPolygon m` — a cyclic
-*vertex list* with `vertex_inj`, `edges_meet` and `corner`. The six-cycle of a polygonally
-drawn `K(3,3)` is a polygonal Jordan curve as a **point set**, and nothing in the development
-turns a point set into a `ClosedPolygon`: there is no declaration anywhere whose conclusion is
-`∃ m (C : ClosedPolygon m), C.carrier = _`. The only closed polygons that exist are the
-hand-built `Schoenflies.triangle` and `Schoenflies.unitTriangle`.
+The main theorems of `Schoenflies/PolygonalJordan.lean`, `Schoenflies/PolygonalCrosscut.lean` and
+`Schoenflies/AlternatingCrosscuts.lean` are about a `Schoenflies.ClosedPolygon m` — a cyclic *vertex
+list* with `vertex_inj`, `edges_meet` and `corner`. The six-cycle of a polygonally drawn `K(3,3)` is
+a polygonal Jordan curve as a **point set**, and this module does not import a theorem that turns a
+point set into a `ClosedPolygon`. `Schoenflies.exists_closedPolygon` in
+`Schoenflies/Realization.lean` is that theorem.
 
-`IsHexRealization` is exactly that missing step, stated for the one curve this argument needs
-it for and pared down to its combinatorial core: four closed polygons and four equations
-identifying their carriers and edge lists with the drawing. No topological side condition
-survives in it — the reference point of Theorem 2.8 and the three "meets" clauses are proved
-here from the drawing. It is *not proved here*, and every theorem below that mentions it is
-therefore requires that realization as a hypothesis.
+`IsHexRealization` is that step, stated for the one curve this argument needs it for and pared down
+to its combinatorial core: three closed polygons, four equations identifying the carrier, the arcs
+and the remaining edge with the drawing, and two clauses on the edge lists of the spliced curves. No
+topological side condition survives in it — the reference point of Theorem 2.8 and the two "meets"
+clauses are proved here from the drawing. It is *not proved here*, and every theorem below that
+mentions it takes that realization as a hypothesis.
 
 **Why the realization is allowed to change the drawing.** `IsHexRealization` asks for
 `C.arc a k = arcA e s`, which pins the two ends of that arc — the vertices `x s` and
@@ -101,8 +101,9 @@ two ends `x s` and `y (s+1)` of the remaining edge indexed by `s` — into the t
 `arcA e s` and `arcB e s`; `K` is the remaining edge, and `J₁`, `J₂` the two closed polygons it
 forms with the two arcs.
 
-This is the *only* thing the argument below assumes, and it is exactly what a bridge from
-polygonal Jordan curves to `Schoenflies.ClosedPolygon` would supply. -/
+The contradiction below takes this as its hypothesis. For a plane drawing it is proved below
+(`Graph.IsK33Config.isHexCrosscut`) from the combinatorial realization `Graph.IsHexRealization`, the
+one thing this module assumes. -/
 def IsHexCrosscut (drawing : β → ℝ → Plane) (e : Fin 3 → Fin 3 → β) (s : Fin 3) : Prop :=
   ∃ (m m₁ m₂ : ℕ) (C : ClosedPolygon m) (J₁ : ClosedPolygon m₁) (J₂ : ClosedPolygon m₂)
     (K : List Piece) (a : ZMod (m + 3)) (k : ℕ) (yref : Plane),
@@ -222,11 +223,12 @@ end IsK33Config
 
 /-! ### What must still be assumed: the combinatorial realization
 
-Everything above is proved. What is not is that the six-cycle, its two arcs, and the two closed
-curves the remaining edge forms with them are *closed polygons at all* — that a polygonal Jordan
-curve given as a point set carries a cyclic vertex list. `IsHexRealization` says exactly that,
-and nothing more: no reference point, no meeting condition, only the four `ClosedPolygon`s and
-the four equations identifying their carriers and edge lists with the drawing. -/
+Everything above is proved. What this module does not prove is that the six-cycle and the two closed
+curves the remaining edge forms with its two arcs carry cyclic vertex lists, with the two ends of
+the remaining edge among the vertices of the six-cycle. `IsHexRealization` says that, and nothing
+topological: no reference point, no meeting condition, only the three `ClosedPolygon`s, the four
+equations identifying the carrier, the arcs and the remaining edge with the drawing, and the two
+clauses on the edge lists of `J₁` and `J₂`. -/
 
 /-- **The six-cycle and one remaining edge, realized combinatorially.** The six-cycle is a
 `Schoenflies.ClosedPolygon` `C` whose two arcs from the cut at `a`, `a + k` are the two halves

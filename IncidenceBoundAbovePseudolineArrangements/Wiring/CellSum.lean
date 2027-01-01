@@ -123,7 +123,8 @@ theorem exists_angles {k : ℕ} (hk : 0 < k)
   rw [h4]
   linarith
 
-/-- On every cell the kernel sum is at most four times the weighted number of pairs. -/
+/-- On every cell, for every ρ > 0, the kernel sum is at most four times the weighted number of
+ordered pairs with slopes closer than ρ, plus 8/ρ times the weighted slope area. -/
 theorem kernel_sum_le {k : ℕ}
     {w : ℕ → ℝ} (hw : ∀ s, 0 ≤ w s) (θ : Fin (k + 1) → ℂ) (hu : ∀ i, ‖θ i‖ = 1) {ρ : ℝ} (hρ : 0 < ρ) :
     ∑ p, ∑ q, W.pairSum k w p q * κ (θ p) (θ q)

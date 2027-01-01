@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -64,11 +64,10 @@ open Plane
 
 variable {S T : Set Plane} {x y z : Plane}
 
-/-! ### Two list lemmas about `poly`
+/-! ### A list lemma about `poly`
 
-`PolyPath.lean` has `poly_concat`, which extends a vertex list by a single vertex. Transitivity
-and symmetry of polygonal connectedness need the two-list versions; both are general facts about
-`poly` and belong beside `poly_concat` rather than here. -/
+Transitivity and symmetry of polygonal connectedness need two list lemmas: `poly_append`, which is
+in `PolyPath.lean`, and `poly_reverse` below. -/
 
 /-- Reversing a vertex list does not move its carrier. -/
 theorem poly_reverse : ∀ vs : List Plane, poly vs.reverse = poly vs

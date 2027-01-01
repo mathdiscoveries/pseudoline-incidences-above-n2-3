@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -52,7 +52,8 @@ arc enters only in `exists_face_of_notMem_arc`, where `c j = α(j/N)`.
 
 ## What is assumed
 
-Three hypotheses, all named in the statements that carry them.
+One hypothesis, named in the statements that carry it: `SquaresTwoConnected`, proved as
+`Schoenflies.squaresTwoConnected` in `Schoenflies/SquareCycle.lean`.
 
 * `SquaresTwoConnected` — **the part of a polygonal overlay lying on the boundary of one of its
   squares is 2-connected.**  That part is the subdivided boundary cycle of an axis-parallel
@@ -61,11 +62,8 @@ Three hypotheses, all named in the statements that carry them.
   what a discharger must build is the cyclic order of the cut points along the four sides, for
   which `Schoenflies/SegmentOrder.lean` is the tool.  Nothing about the arc, the chain or the
   outer face enters the statement.
-* `Graph.CrosscutExists` and `Graph.CrosscutEncloses` — the two halves of the descent step of
-  `lem:outer-chain`, quoted from `Schoenflies/OuterChain.lean` unchanged.  Because the chain is
-  built from choices made inside the proof of `exists_face_of_notMem_arc`, they appear there in
-  ∀-form: `CrosscutExists` conditioned on `Graph.IsPlaneChain` (which is how a discharger will
-  state it) and `CrosscutEncloses` for every point.
+* `lem:outer-chain` is used in its closed form `Graph.IsPlaneChain.outer_chain'`, so no crosscut
+  hypothesis is assumed.
 
 ## Blueprint
 
@@ -279,9 +277,9 @@ theorem exists_two_vertices_squareGraph (hnd : ∀ P ∈ pieces, P.Nondeg)
 
 /-! ## Part 3: the chain of square boundaries
 
-Everything here is about a family of centres `c : ℕ → Plane` and one radius `r`; the arc enters
-only in Part 5, where `c j = α (j / N)`.  Separating the two keeps the single-ambient-graph
-bookkeeping free of parametrisation arithmetic. -/
+Everything here is about a family of centres `c : ℕ → Plane` and one radius `r`; the arc enters only
+in Part 7, where `c j = α (j / N)`. Separating the two keeps the single-ambient-graph bookkeeping
+free of parametrisation arithmetic. -/
 
 /-- **The one list of source segments**: the four sides of the square of `ℓ^∞`-radius `r`
 about each of the centres `c 0, …, c N`.
@@ -363,8 +361,9 @@ theorem exists_mem_frontier_of_mem_pointSet_familyChain {z : Plane}
   obtain ⟨p, hp, hp', hzp⟩ := Graph.IsPlaneChain.mem_pointSet_block hz
   exact ⟨p, hp, hp', pointSet_squareGraph_subset hzp⟩
 
-/-- **Assumed**: the part of a polygonal overlay lying on the boundary of one of its squares is
-2-connected.
+/-- **A hypothesis in this file, proved as `Schoenflies.squaresTwoConnected` in
+`Schoenflies/SquareCycle.lean`**: the part of a polygonal overlay lying on the boundary of one of
+its squares is 2-connected.
 
 It is the subdivided boundary of an axis-parallel square — four sides, cut at finitely many
 points, each cut point a vertex — so it is a cycle, and `Graph.IsLongCycle.isTwoConnected`
@@ -544,9 +543,9 @@ theorem outerOnPairs_familyChain {n : ℕ} {R : ℝ} {x : Plane}
     · exact key (p + 1) (by omega) le_rfl hz
   · exact fun hmem => absurd (hx p hp) (not_lt.2 hmem)
 
-/-- **`lem:outer-chain`, applied to the chain of squares.**  Stated with the two halves of the
-descent step exactly as `Schoenflies/OuterChain.lean` defines them and for *this* chain, so that
-a discharger's terms substitute here with nothing to adapt. -/
+/-- **`lem:outer-chain`, applied to the chain of squares**: a point in the outer face of every
+consecutive pair of links is in the outer face of the whole chain. This is
+`Graph.IsPlaneChain.outer_chain'` for this chain. -/
 theorem outer_face_familyChain {n : ℕ} {x : Plane}
     (hchain : Graph.IsPlaneChain (familyChain c N m r) segmentDrawing (familyOverlay c N r) n)
     (hout : Graph.OuterOnPairs (familyChain c N m r) segmentDrawing n x) :
@@ -593,9 +592,9 @@ theorem exists_block_index {j m n : ℕ} (hj : j ≤ (n + 1) * m) :
 
 /-! ## Part 7: `thm:arc-complement`
 
-The blueprint's proof, in its own order.  The two hypotheses `hce` and `hcen` are the two halves
-of the descent step of `lem:outer-chain`, quoted verbatim from `Schoenflies/OuterChain.lean`;
-`h2c` is the 2-connectivity of one subdivided square, discussed at `SquaresTwoConnected`. -/
+The blueprint's proof, in its own order.  The only hypothesis carried is `h2c`, the 2-connectivity
+of one subdivided square, discussed at `SquaresTwoConnected`; `lem:outer-chain` is used in its
+closed form `Graph.IsPlaneChain.outer_chain'`. -/
 
 /-- **The heart of `thm:arc-complement`**: two points off a simple arc lie in a common open
 connected set missing the arc — the outer face of the chain of small squares along the arc. -/

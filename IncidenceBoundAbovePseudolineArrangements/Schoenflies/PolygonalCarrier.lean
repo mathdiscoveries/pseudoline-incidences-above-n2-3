@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -30,8 +30,8 @@ is used nowhere; the ball of the classical proof appears only in
 Brick B6 of `lem:polygonal-redrawing` (H6): polygonal connectivity one level up.
 
 * `PolyReaches` — "joined by a polygonal path inside `C`", as an inductive relation.
-  **Note for the integrator:** `Schoenflies/LocallyPolygonal.lean` is being written
-  concurrently and defines a relation of the same meaning; the two want unifying.
+  `Schoenflies/LocallyPolygonal.lean` defines a relation `PolyConnIn` of the same meaning;
+  `polyConnIn_iff_polyReaches` in `Schoenflies/PolyLocal.lean` proves that the two agree.
 * `IsLocallyPolyConnected` — the hypothesis replacing openness.
 * `PolyReaches.of_isPreconnected` — Lemma 1.1 (polygonal connectedness) over a carrier.
 * `exists_poly_of_isPreconnected'` — the old `exists_poly_of_isPreconnected` re-derived from

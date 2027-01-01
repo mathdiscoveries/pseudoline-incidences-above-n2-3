@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -37,11 +37,12 @@ definition**, and none is used at a call site. The existence proof does sort, an
 piece with no analogue on `main`: read as a *ternary cyclic order*, `Plane.arcCCW` obeys
 rotation (`Plane.mem_arcCCW_rotate`), asymmetry (`Plane.notMem_arcCCW_swap`,
 `Plane.notMem_arcCCW_asymm`), two transitivity laws (`Plane.arcCCW_trans`,
-`Plane.arcCCW_trans'`) and — for genuine directions — totality (`Plane.mem_arcCCW_total`). All
-of them are pure sign-of-`det` facts, and the two transitivity laws are one instance each of the
-Grassmann identity `Plane.det_mul_det_add`; none of them needs a nondegeneracy hypothesis. Cut
-at any direction outside `D` and the cyclic order becomes a linear order; the greatest and the
-least element of `D` in it bound the sector containing the cut (`Plane.exists_isSectorPair`).
+`Plane.arcCCW_trans'`) and — for genuine directions — totality (`Plane.mem_arcCCW_total`). All of
+them are pure sign-of-`det` facts, and the two transitivity laws are one instance each of the
+Grassmann identity `Plane.det_mul_det_add`. Only totality needs a nondegeneracy hypothesis: `u ≠ 0`,
+and the two directions distinct from each other and from the direction of `u`. Cut at any direction
+outside `D` and the cyclic order becomes a linear order; the greatest and the least element of `D`
+in it bound the sector containing the cut (`Plane.exists_isSectorPair`).
 
 ## 2. The branches
 
@@ -71,10 +72,11 @@ that clause and `Graph.IsDrawing.exists_isLocalDisk` produces it.
 
 `lem:polygonal-side-accessibility` wants, at once: the finitely many sectors, that each is
 connected and misses the skeleton, one that meets the prescribed face, and a short straight
-segment from `x` into it. `Graph.exists_access_sector` hands over all four about one named
-sector, so nothing has to be composed at the call site. The straight segment needs no
-shortening: a sector is star-shaped about its apex
-(`Schoenflies.openSegment_subset_cone_arcCCW`), so `(x, y)` lies in the very sector `y` is in.
+segment from `x` into it. `Graph.exists_access_sector` takes the finiteness of the local directions
+as a hypothesis and hands over the other three about one named sector, so nothing else has to be
+composed at the call site. The straight segment needs no shortening: a sector is star-shaped about
+its apex (`Schoenflies.openSegment_subset_cone_arcCCW`), so `(x, y)` lies in the very sector `y` is
+in.
 
 ## The two-branch hypothesis
 
@@ -683,8 +685,7 @@ theorem openSegment_subset_cone_arcCCW {d w : Plane}
 
 /-- **The punctured local disk is the union of the sectors between consecutive local
 directions.** The last clause of `lem:local-skeleton-structure`. The hypothesis is that `x` has
-at least two local branches; with fewer, `B(x,r) \ S` is connected and is not an arc sector
-(see the module note). -/
+at least two local branches; with fewer, `B(x,r) \ S` is not of this form (see the module note). -/
 theorem IsLocalRadius.ball_diff_eq_iUnion_cone (h : IsLocalRadius S x r)
     (hfin : (localDirs S x).Finite)
     (h2 : ∃ a ∈ localDirs S x, ∃ b ∈ localDirs S x, a ≠ b) :
@@ -723,7 +724,8 @@ theorem cone_disjoint_of_isSectorPair {d w d' w' : Plane}
 /-- **Each sector is a connected component of the punctured disk.** The sectors are open,
 connected, pairwise disjoint and cover, so each is exactly the component of any of its points.
 This is what makes "the sector `y` lies in" and "the component of `y`" the same set, and hence
-`Graph.exists_access_region` and `Graph.exists_access_sector` two readings of one theorem. -/
+`Graph.IsDrawing.exists_access_region` and `Graph.exists_access_sector` two readings of one theorem.
+-/
 theorem IsLocalRadius.connectedComponentIn_eq_cone (h : IsLocalRadius S x r)
     (hfin : (localDirs S x).Finite)
     (h2 : ∃ a ∈ localDirs S x, ∃ b ∈ localDirs S x, a ≠ b) {d w : Plane}
@@ -1089,8 +1091,9 @@ theorem IsDrawing.localDirs_ncard_le [G.Finite] (h : IsDrawing G drawing)
 
 `lem:polygonal-side-accessibility` needs four things at once: the finitely many sectors, that
 each is connected and misses the skeleton, one that meets the prescribed face, and a short
-straight segment from `x` into it. `IsDrawing.exists_access_sector` delivers all four about a
-single named sector, so that the consumer never has to compose three lemmas. -/
+straight segment from `x` into it. `Graph.exists_access_sector` takes the finiteness of the local
+directions as a hypothesis and delivers the other three about a single named sector, so that the
+consumer never has to compose three lemmas. -/
 
 /-- **The access sector** (`lem:polygonal-side-accessibility`, the local step). A point `y` of
 the exterior inside a local disk about `x` lies in one of the sectors between consecutive local
@@ -1130,9 +1133,8 @@ theorem exists_access_sector {y : Plane}
 /-- **The access region, with no hypothesis on the number of branches.** The connected component
 of `y` in the punctured disk has every property `lem:polygonal-side-accessibility` asks of the
 sector: it is open, connected, misses the graph, lies in `y`'s face, and contains the straight
-segment from `x` to `y`. When `x` has at least two local branches it *is* a sector, by
-`Graph.exists_access_sector`; with fewer it is the whole punctured disk, which is not an arc
-sector, and this is the form to use. -/
+segment from `x` to `y`. When `x` has at least two local branches `Graph.exists_access_sector` gives
+a sector; with fewer that theorem does not apply, and this is the form to use. -/
 theorem IsDrawing.exists_access_region [G.Finite] (h : IsDrawing G drawing) {y : Plane}
     (hr : IsLocalRadius (pointSet G drawing) x r) (hy : y ∈ ball x r)
     (hyE : y ∈ exterior G drawing) :

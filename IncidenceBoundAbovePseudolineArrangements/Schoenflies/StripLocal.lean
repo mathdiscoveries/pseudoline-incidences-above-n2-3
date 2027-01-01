@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -23,11 +23,11 @@ are the two local sides of the curve in the following precise sense".
 Two statements come out of it, and they are the two the polygonal Jordan curve theorem consumes.
 
 * `Schoenflies.StripData.local_two_sided` and its packaging
-  `Schoenflies.StripData.exists_reference_points`: a small enough disk about a point of the
-  *relative interior* of an edge meets the polygon exactly in that edge, and the rest of the disk
-  is the two open half-disks, one in each side. This is what supplies the two reference points
-  `z_L`, `z_R` of the parity argument, together with the fact that they are separated by a single
-  crossing of the curve.
+  `Schoenflies.StripData.exists_reference_points`: a small enough disk about a point of the *middle
+  stretch* of an edge, at distance at least `2 * lam` from both its ends, meets the polygon only in
+  that edge, and the rest of the disk is the two open half-disks, one in each side. This is what
+  supplies the two reference points `z_L`, `z_R` of the parity argument, together with the fact that
+  they are separated by a single crossing of the curve.
 * `Schoenflies.StripData.carrier_subset_closure_sideL` and `…_sideR`: every point of the polygon
   is in the closure of both sides. With `StripData.sideL_disjoint_carrier` this says the polygon
   is contained in the boundary of each side, which is what turns "there are exactly two regions"
@@ -53,7 +53,8 @@ which stays in the sector because an arc of directions is a cone (`Plane.smul_me
 ## Blueprint
 
 * `Schoenflies.StripData.local_two_sided`, `Schoenflies.StripData.exists_reference_points` —
-  Lemma 1.8, the local two-sidedness assertion, along the relative interior of an edge.
+  Lemma 1.8, the local two-sidedness assertion, at points of an edge at distance at least `2 * lam`
+  from both its ends.
 * `Schoenflies.StripData.carrier_subset_closure_sideL`, `…_sideR` — the consequence of it used
   for "both regions have boundary `C`".
 * `Schoenflies.ClosedPolygon.exists_two_sided_collar` — Lemma 1.8 (a) with those two clauses
@@ -259,8 +260,8 @@ theorem local_two_sided {c η : ℝ} (h1 : 2 * D.lam ≤ c) (h2 : c ≤ P.len i 
 
 /-- **The two reference points of the parity argument.** On every edge there is a disk that meets
 the polygon only in that edge and contains a point of each side, on the two sides of the edge's
-line. A horizontal segment joining the two crosses the polygon exactly once, which is what makes
-the two reference points have opposite parity. -/
+line. The segment joining the two stays in the disk and crosses the line of the edge once (not part
+of this statement), which is what makes the two reference points have opposite parity. -/
 theorem exists_reference_points (i : ZMod (m + 3)) :
     ∃ (p : Plane) (η : ℝ), 0 < η ∧ p ∈ P.edge i ∧ ball p η ∩ P.carrier ⊆ P.edge i ∧
       (∃ zL ∈ ball p η, zL ∈ D.sideL ∧ 0 < coordAcross (P.vertex i) (P.tang i) zL) ∧
@@ -431,7 +432,7 @@ theorem ClosedPolygon.exists_two_sided_collar (P : ClosedPolygon m) {U : Set Pla
     D.nbhd_diff_carrier, D.carrier_subset_closure_sideL, D.carrier_subset_closure_sideR⟩
 
 /-!
-## What is still missing from Lemma 1.8
+## What this module leaves out of Lemma 1.8
 
 Two things.
 
@@ -444,10 +445,9 @@ Two things.
   For a ball of radius `η ≤ R` this is true and the proof is the one in
   `Plane.isConnected_arcCCW_ball`, since `ball (P.vertex i) η ∩ sectorL i = cone (P.vertex i) A η`
   for the same arc `A`. Nothing in the polygonal Jordan curve theorem needs it.
-* Lemma 1.8 (b), the case of a polygonal *arc* with a compact subarc of its interior. The blocks
-  and sectors here are built from a cyclic vertex family; the arc case needs the same
-  construction along a linear chain, with the two end cross-sections and no cap. None of it is
-  formalised.
+* Lemma 1.8 (b), the case of a polygonal *arc* with a compact subarc of its interior, is not in this
+  module; it is proved in `Schoenflies/ArcCollars.lean` and `Schoenflies/PolyArcRealize.lean`
+  (`hasArcCollars_of_isPolygonal`).
 -/
 
 end Schoenflies

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -52,8 +52,8 @@ one unbounded, and each has the polygon as its frontier. Moreover the crossing p
   `π_C = 0` outside, for **every** admissible ray direction, not just for one chosen at the start.
 * `Schoenflies.ClosedPolygon.polygonal_jordan` — the same theorem with `IsSeparating` unfolded,
   for a reader who wants the statement without the definition.
-* `Schoenflies.isSeparating_unitTriangle` — non-vacuity: the whole chain applies to the one
-  polygon the development constructs.
+* `Schoenflies.isSeparating_unitTriangle` — non-vacuity: the whole chain applies to a concrete
+  polygon, the unit triangle.
 
 ## Two facts restated
 
@@ -621,7 +621,7 @@ end ClosedPolygon
 
 /-- **Non-vacuity.** The triangle with vertices `(0,0)`, `(1,0)`, `(0,1)` separates the plane.
 
-`Schoenflies.unitTriangle` is the one `ClosedPolygon` the development exhibits, and this is the
+`Schoenflies.unitTriangle` is a concrete `ClosedPolygon`, and this is the
 check that the whole chain applies to it: the collar constants `exists_stripData`, the collar
 itself, the crossing parity, and the separation above. Without it every statement in this file
 would formally be a statement about a structure with no known inhabitant. -/

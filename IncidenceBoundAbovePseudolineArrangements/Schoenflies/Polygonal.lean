@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the auto-bound variable `I` of `injOn_lineMap` bound explicitly (`autoImplicit` is off in this package).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the auto-bound variable `I` of `injOn_lineMap` bound explicitly (`autoImplicit` is off in this package). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -14,8 +14,10 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.Curve
 /-!
 # Polygonal sets, and segments as arcs
 
-`IsPolygonal` is the blueprint's set-level predicate: a finite union of line segments, which
-here is exactly the carrier of some vertex list.
+`IsPolygonal` is the set-level predicate used here: a set is the carrier of some vertex list, a
+chain of segments each starting where the last one ends. For an arc or a curve this is the
+blueprint's finite union of line segments; a disconnected finite union of segments is not
+`IsPolygonal`.
 
 The theorem the plane-graph layer needs from this module is `isArcBetween_segment`: a
 *nondegenerate* segment is an arc between its endpoints. It is what makes the drawing
@@ -32,8 +34,8 @@ open Metric Set
 
 namespace Schoenflies
 
-/-- A set is polygonal when it is the carrier of a finite vertex list, that is, a finite union
-of line segments. -/
+/-- A set is polygonal when it is the carrier of a finite vertex list, that is, the union of the
+segments between consecutive vertices. -/
 def IsPolygonal (A : Set Plane) : Prop := ∃ vs : List Plane, A = poly vs
 
 theorem IsPolygonal.isCompact {A : Set Plane} (h : IsPolygonal A) : IsCompact A := by
@@ -47,8 +49,8 @@ theorem IsPolygonal.isCompact {A : Set Plane} (h : IsPolygonal A) : IsCompact A 
 theorem isPolygonal_segment (a b : Plane) : IsPolygonal (segment ℝ a b) :=
   ⟨[a, b], (poly_pair a b).symm⟩
 
-/-- `lineMap a b` is injective on the unit interval exactly when the segment is
-nondegenerate: two parameters differ by a multiple of `b - a`. Exposed separately because the
+/-- `lineMap a b` is injective on any set of parameters when the segment is nondegenerate: two
+parameters differ by a multiple of `b - a`. Exposed separately because the
 plane-graph drawing condition asks for the parametrization, not just its image. -/
 theorem injOn_lineMap {I : Set ℝ} {a b : Plane} (hab : a ≠ b) :
     Set.InjOn (AffineMap.lineMap a b : ℝ → Plane) I := by

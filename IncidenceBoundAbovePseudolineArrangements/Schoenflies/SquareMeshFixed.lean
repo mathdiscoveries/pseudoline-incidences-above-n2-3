@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -16,7 +16,8 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.Graph.Ear
 
 `Schoenflies/SquareMesh.lean` and `Schoenflies/SquareMeshConnected.lean` deliver
 `prop:anchored-square-mesh` between them. An adversarial audit of the second found three real
-gaps; this module closes what can be closed and states, as explicit hypotheses, what cannot.
+gaps; this module closes what it can and states, as the explicit hypothesis `SubdividesToPath`, the
+one fact it does not prove; `Schoenflies/SquareMeshClosed.lean` proves it.
 
 ## Gap 3 — the dropped subdivision step
 
@@ -63,40 +64,35 @@ cut points obtained from `exists_cut_points` **by choice**. Its edges are the pi
 subdivision nobody can enumerate, so no clause about *its* combinatorics follows from the grid
 results, which are about a different graph.
 
-One general fact about `overlayGraph` is missing, and it is stated here as the explicit
-hypothesis `SubdividesToPath`: *the overlay edges lying inside a source segment are exactly the
-edges of a path of the overlay from one end of that segment to the other.* That is a statement
-about `Schoenflies.overlayGraph` and `Schoenflies.subdivide` alone — believed, and
-dischargeable, since the pieces of the subdivision of a segment have pairwise disjoint interiors
-and cover it, so the distance from one end orders them into a chain. It is not a restatement of
+One general fact about `overlayGraph` is taken here as the explicit hypothesis `SubdividesToPath`:
+*the overlay edges lying inside a source segment are exactly the edges of a path of the overlay from
+one end of that segment to the other.* It is proved in `Schoenflies/SquareMeshClosed.lean`
+(`subdividesToPath_of_overlay`, `meshSubdividesToPath`). It is not a restatement of
 any goal here: the whole content below is the *assembly*, which the hypothesis does not contain.
 
 From it:
 
-* `meshGraph_outer_cycle` / `squareMesh_outer_cycle_of_subdividesToPath` — clause 3 **as a
-  cycle**, for the mesh
-  itself. The four sides of the outer ring are four overlay paths; three concatenations
-  (`Graph.IsPath.append_of_disjoint`) glue them into one path once round `S`, and the first step
-  of the *reversed* fourth side is peeled off to close the cycle. The result is a
-  `Graph.IsLongCycle` of the mesh whose edges occupy exactly `modelCurve`.
+* `meshGraph_outer_cycle` / `squareMesh_outer_cycle_of_subdividesToPath` — the outer cycle **as a
+  cycle of the graph**, for the mesh itself. The four sides of the outer ring are four overlay
+  paths; three concatenations (`Graph.IsPath.append_of_disjoint`) glue them into one path once round
+  `S`, and the first step of the *reversed* fourth side is peeled off to close the cycle. The result
+  is a `Graph.IsLongCycle` of the mesh whose edges occupy exactly `modelCurve`.
 * `squareMesh_outer_cycleGraph_isTwoConnected_of_subdividesToPath` — hence the outer ring is a
   2-connected subgraph
   of the mesh, which is the first step of the blueprint's assembly of clause 5.
 
-**Full 2-connectivity of `squareMesh` is NOT proved here, and is not assumed either.** What
-remains is the rest of that assembly: the inner rings as cycles (the same argument, with
-`ringPieces r` in place of `ringPieces 1`), the crossing points `r • z` as vertices (which needs
-the `MeetsAreCut` clause of `meshPoints`), and then each spoke segment between consecutive rings
-attached as an ear — for which one also needs the two arcs of an already-built cycle between two
-of its vertices. None of that is short.
+**Full 2-connectivity of `squareMesh` is NOT proved here, and is not assumed either.** The rest of
+that assembly, the inner rings as cycles and the spokes as ears, is in
+`Schoenflies/SquareMeshClosed.lean` (`squareMesh_isTwoConnected`).
 
 The degeneracy the audit asked about is settled, with a proof rather than an assertion:
 `not_isTwoConnected_squareMesh_of_fresh_nil`. With no fresh point the mesh is
 `meshCount δ ≥ 2` disjoint concentric frames and is not even connected, so clause 5 is **false**
 as stated for `squareMesh δ [] anchors`. With exactly one fresh point it is connected but every
-interior vertex of the single spoke is a cut vertex; that case is discussed in the section
-docstring and not formalised. Every statement of clause 5 for the mesh must therefore carry a
-hypothesis giving two distinct fresh points.
+interior vertex of the single spoke is a cut vertex; that case is not formalised in this module;
+`Schoenflies/LocalGrid.lean` proves that the mesh is then not 2-connected
+(`not_isTwoConnected_squareMesh_of_fresh_subsingleton`). Every statement of clause 5 for the mesh
+must therefore carry a hypothesis giving two distinct fresh points.
 
 ## Blueprint
 
@@ -104,17 +100,17 @@ hypothesis giving two distinct fresh points.
   `pieceListGraph_splitAllAt_isTwoConnected`, `pieceListGraph_subdivide_isTwoConnected`.
 * `prop:anchored-square-mesh`, clause 5 for the inner grid, **after** subdivision —
   `gridGraph_subdivide_isTwoConnected`.
-* `prop:anchored-square-mesh`, clause 3 for the inner grid at the right radius —
+* `prop:anchored-square-mesh`, the outer cycle of the inner grid at the right radius —
   `edgesCover_gridBoundary_ringSet`, `gridGraph_inner_cycle`.
 * `prop:anchored-square-mesh`, clauses 3 and 4, the obstruction to a grid on all of `Q` —
   `gridGraph_full_square_aligned_ends`.
-* `prop:anchored-square-mesh`, clause 3 as a cycle, for the mesh — `SubdividesToPath`,
-  `meshGraph_outer_cycle`, `squareMesh_outer_cycle_of_subdividesToPath`.
+* `prop:anchored-square-mesh`, the outer cycle as a cycle of the graph, for the mesh —
+  `SubdividesToPath`, `meshGraph_outer_cycle`, `squareMesh_outer_cycle_of_subdividesToPath`.
 * `prop:anchored-square-mesh`, clause 5, the first step for the mesh and the degenerate case —
   `squareMesh_outer_cycleGraph_isTwoConnected_of_subdividesToPath`,
   `not_isTwoConnected_squareMesh_of_fresh_nil`.
-* `lem:union-two-connected` is *not* used here; the assembly that would use it is the part left
-  open.
+* `lem:union-two-connected` is *not* used here; the assembly that uses it is in
+  `Schoenflies/SquareMeshClosed.lean`.
 -/
 
 open Metric Set
@@ -624,10 +620,11 @@ corner of the outer ring has sup norm `1`, the corner of the innermost ring has 
 **With exactly one fresh point `z` the mesh is connected but still not 2-connected**: the spoke
 at `z` is the only thing joining the rings, so each of its interior vertices — the crossing
 points `(k/N) • z` for `0 < k < N` — is a cut vertex, separating the rings inside it from the
-rings outside. That case is *not* formalised here; it needs the crossing points to be vertices,
-which needs the `MeetsAreCut` clause of the mesh's cut points, and then a separation argument.
-It is recorded so that no consumer states clause 5 for `squareMesh` without a hypothesis
-guaranteeing two distinct fresh points. -/
+rings outside. That case is *not* formalised here but in `Schoenflies/LocalGrid.lean`
+(`not_isTwoConnected_squareMesh_of_fresh_subsingleton`); the proof there deletes `z` itself and uses
+that no remaining edge joins a vertex of sup norm `1` to one of smaller sup norm. It is recorded so
+that no consumer states clause 5 for `squareMesh` without a hypothesis guaranteeing two distinct
+fresh points. -/
 
 /-- An end of a source segment of the mesh is a vertex of the mesh graph. -/
 theorem end_mem_vertexSet_meshGraph {N : ℕ} {fresh anchors : List Plane} {R : Piece}
@@ -732,11 +729,11 @@ namespace Schoenflies
 
 /-! ### The subdivision hypothesis
 
-The one general fact about `overlayGraph` that `Schoenflies/SquareMeshConnected.lean` names as
-missing, stated as a `Prop` so that the axiom audit stays a real guarantee and the defect shows
-up at the consumer. It is *believed*: the pieces of the subdivision of a nondegenerate segment
-have pairwise disjoint interiors and cover it, so the distance from `P.1` orders them into a
-chain running from `P.1` to `P.2`. Nothing about the mesh appears in it. -/
+The one general fact about `overlayGraph` this module takes as a hypothesis, proved as
+`subdividesToPath_of_overlay` in `Schoenflies/SquareMeshClosed.lean`, stated as a `Prop`. The reason
+it holds: the pieces of the subdivision of a nondegenerate segment have pairwise disjoint interiors
+and cover it, so the distance from `P.1` orders them into a chain running from `P.1` to `P.2`.
+Nothing about the mesh appears in it. -/
 
 /-- **The overlay subdivides each source segment into a path.** For each nondegenerate source
 segment `P` there is an ordering `W` of *exactly* the overlay edges lying inside `P` which is a
@@ -846,8 +843,8 @@ Peeling is why the fourth side is reversed: `Graph.IsPath` is built at the *sour
 first step is the one that can be split off, and the first step of the reversed side is the
 last edge of the side. -/
 
-/-- **`prop:anchored-square-mesh`, clause 3 as a cycle, for the mesh graph itself.** The edges
-of the mesh lying on `S` form a cycle of the mesh graph, and they occupy exactly `S`.
+/-- **`prop:anchored-square-mesh`, the outer cycle, for the mesh graph itself.** The edges of the
+mesh lying on `S` form a cycle of the mesh graph, and they occupy exactly `S`.
 
 `Schoenflies.cover_outerEdges` proves only the point-set half of this, and
 `SquareMeshConnected.gridGraph_outer_cycle` proves the cycle for a *different* graph. This is
@@ -1038,7 +1035,7 @@ theorem meshGraph_outer_cycle {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
       · exact Graph.mem_edgesCover (List.mem_cons_of_mem _
           (List.mem_append_right _ (List.mem_reverse.2 hQ'))) hzQ
 
-/-- **`prop:anchored-square-mesh`, clause 3 as a cycle, for `squareMesh`.** -/
+/-- **`prop:anchored-square-mesh`, the outer cycle, for `squareMesh`.** -/
 theorem squareMesh_outer_cycle_of_subdividesToPath {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve)
     (δ : ℝ) (anchors : List Plane)
@@ -1053,9 +1050,9 @@ theorem squareMesh_outer_cycle_of_subdividesToPath {fresh : List Plane}
 
 /-- **The outer ring of the mesh is a 2-connected subgraph of the mesh.** The first step of the
 blueprint's assembly of clause 5, for `squareMesh` itself: the cycle carrying `S` is 2-connected
-by `lem:face-cycles`'s `Graph.IsLongCycle.isTwoConnected`. What is still missing is the rest of
-the assembly — the inner rings as cycles, and the spokes attached as ears at their crossings
-with each ring. -/
+by `lem:face-cycles`'s `Graph.IsLongCycle.isTwoConnected`. The rest of the assembly — the inner
+rings as cycles, and the spokes attached as ears at their crossings with each ring — is in
+`Schoenflies/SquareMeshClosed.lean`. -/
 theorem squareMesh_outer_cycleGraph_isTwoConnected_of_subdividesToPath {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) (anchors : List Plane)
     (hsub : SubdividesToPath (meshSegments (meshCount δ) fresh)

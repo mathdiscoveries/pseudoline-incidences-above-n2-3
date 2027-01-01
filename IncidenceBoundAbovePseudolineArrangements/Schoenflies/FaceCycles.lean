@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -19,9 +19,10 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.Subarc
 `lem:face-cycles` — *every face of a finite 2-connected polygonal plane graph has a cycle as
 its boundary and is one of the two complementary regions of that cycle* — is proved by growing
 the graph from a cycle by ears (`Graph.IsTwoConnected.ear_decomposition`) and applying
-`thm:polygonal-crosscut` at each step. This file supplies everything in that proof that is not
-the crosscut application itself. **The lemma is not proved here**; see "What is missing" below,
-which says exactly what is in the way.
+`thm:polygonal-crosscut` at each step. This file supplies the base cycle, its 2-connectivity and the
+topology of adding an ear. That the faces of the base cycle are its two regions, the cutting and
+splicing of cycles, and the crosscut application are in `Schoenflies/FaceCyclesProof.lean`. **The
+lemma is not proved here**; see "What is not here" below, which says where it is proved.
 
 ## The base cycle
 
@@ -74,18 +75,18 @@ or the ear is a single edge the subgraph already had and the enlarged graph *is*
 so the step has nothing to prove. The better fix is for the integrator to add the clause to
 `relative_grows_by_ear` and to `ear_decomposition`; that would make this lemma unnecessary.
 
-## What is missing
+## What is not here
 
-The crosscut application, and therefore `lem:face-cycles` itself. `thm:polygonal-crosscut` is
-available as `Schoenflies.IsPolygonalCrosscut` and `Schoenflies.polygonal_crosscut`, whose
-hypotheses are stated for `Schoenflies.ClosedPolygon`s: an explicit cyclic vertex list with
-`vertex_inj`, `edges_meet` and `corner` (no two consecutive edges collinear). The realisation
-of a graph cycle arrives here as a **set** — `Graph.edgesCover drawing (e :: D)` — which
-`Graph.IsDrawing.cycle_isJordanCurve` knows to be a Jordan curve and `Graph.polygonal_redrawing`
-knows to be polygonal. Turning such a set into a `ClosedPolygon` (enumerate its vertices
-cyclically, delete the redundant collinear ones, and derive `vertex_inj` and `edges_meet` from
-simplicity) is a construction `main` does not have, and the same construction is needed again
-for the two curves `Aᵢ ∪ P` that the crosscut produces. Nothing below pretends to it, and no
+This module does not contain the crosscut application or `lem:face-cycles` itself; they are in
+`Schoenflies/FaceCyclesProof.lean` and `Schoenflies/FaceCyclesLand.lean` (`Graph.face_cycles'`).
+`thm:polygonal-crosscut` is available as `Schoenflies.IsPolygonalCrosscut` and
+`Schoenflies.polygonal_crosscut`, whose hypotheses are stated for `Schoenflies.ClosedPolygon`s: an
+explicit cyclic vertex list with `vertex_inj`, `edges_meet` and `corner` (no two consecutive edges
+collinear). The realisation of a graph cycle arrives here as a **set** —
+`Graph.edgesCover drawing (e :: D)` — which `Graph.IsDrawing.cycle_isJordanCurve` knows to be a
+Jordan curve and, when every edge is drawn as a polygonal arc,
+`Graph.IsDrawing.isPolygonal_edgesCover` knows to be polygonal. Turning such a set into a
+`ClosedPolygon` is `Schoenflies.exists_closedPolygon` in `Schoenflies/Realization.lean`. No
 statement below is weaker than its blueprint counterpart.
 
 ## Namespace

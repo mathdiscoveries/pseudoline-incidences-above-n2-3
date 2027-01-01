@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -22,7 +22,8 @@ duplicated subsegment is named once (`lem:polygonal-overlay`).
 
 ## Blueprint
 
-* `polygonal_overlay` — Lemma 3.7 (polygonal overlay).
+* `exists_cut_points`, `subdivide_separated` — the separating half of Lemma 3.7 (polygonal overlay);
+  the lemma itself is `polygonal_overlay` in `Schoenflies/OverlayGraph.lean`.
 -/
 
 open Metric Set

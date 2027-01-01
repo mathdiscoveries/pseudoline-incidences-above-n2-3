@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -27,12 +27,12 @@ polygon by supplying the two remaining global facts.
   position inside the block, and `two_lam_lt_R` keeps it inside the sector, since
   `3 lam / 2 + rho / 2 < 2 lam < R`.
 
-  The chaining is then a finite induction along `chainL`, and it does **not** need the
-  wrap-around: connectedness of a union of connected sets only needs *some* spanning tree of
-  the overlap graph, and the linear chain `0, 1, …, m + 2` is one. The blueprint's "the labels
-  return consistently after one circuit" is a statement about the *labelling*, not about
-  connectedness, and it is `Strip.sideL_disjoint_sideR`, already proved: it is what makes
-  `sideL` and `sideR` two sets rather than one.
+  The chaining is then a finite induction, `isConnected_iUnion_zmod`, applied to the pieces
+  `pieceL i`, and it does **not** need the wrap-around: connectedness of a union of connected sets
+  only needs *some* spanning tree of the overlap graph, and the linear chain `0, 1, …, m + 2` is
+  one. The blueprint's "the labels return consistently after one circuit" is a statement about the
+  *labelling*, not about connectedness, and it is `Strip.sideL_disjoint_sideR`, already proved: it
+  is what makes `sideL` and `sideR` two sets rather than one.
 
 * **The collar is a neighbourhood, and removing the curve leaves exactly the two sides.**
   `StripData.nbhd_diff_carrier` is immediate from the two disjointness results of `Strip.lean`.
@@ -431,8 +431,8 @@ theorem ball_diff_carrier_subset :
   · exact Or.inr ⟨harc, hy⟩
   · exact Or.inl ⟨harc, hy⟩
 
-/-- **A tube minus the curve is its two blocks.** The only points of a tube on the curve are
-those on the core of its own edge. -/
+/-- **A tube minus the curve is contained in its two blocks.** The only points of a tube on the
+curve are those on the core of its own edge. -/
 theorem tube_diff_carrier_subset : D.tube i \ P.carrier ⊆ D.blockL i ∪ D.blockR i := by
   rintro y ⟨⟨h1, h2, h3, h4⟩, hyc⟩
   rcases lt_trichotomy (coordAcross (P.vertex i) (P.tang i) y) 0 with h | h | h

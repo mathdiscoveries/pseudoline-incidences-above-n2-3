@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -35,9 +35,10 @@ in the disk as soon as `s ≤ r`, and hence in `D`.
 * `Schoenflies.exists_countable_dense_stronglyAccessible` — Proposition 8.5 (countable dense
   strong-access set).
 
-Lemma 8.3 (density of strongly accessible points) is not formalized here: its proof runs
-through `C = ∂D`, i.e. through the Jordan curve theorem, which is not yet available. Its role
-is played by Proposition 8.5, which is stated with `C ⊆ closure D` as a hypothesis.
+Lemma 8.3 (density of strongly accessible points) is not in this module: its proof runs through
+`C = ∂D`, i.e. through the Jordan curve theorem, and it is proved as `Schoenflies.tangent_dense` in
+`Schoenflies/Inversion.lean`. Here its role is played by Proposition 8.5, which is stated with
+`C ⊆ closure D` as a hypothesis.
 -/
 
 open Metric Set

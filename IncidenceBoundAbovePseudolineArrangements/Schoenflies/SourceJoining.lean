@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -353,8 +353,8 @@ theorem inner_pointSet :
     _ = _root_.Graph.pointSet (Q.joinedCrosscutOverlay J p s epsilon extra joins)
         segmentDrawing := _root_.Graph.pointSet_relabelEdges u.name_inj
 
-/-- The joined inner overlay remains plane when every joining segment lies in the open source
-domain. -/
+/-- The mixed graph, the wild outer graph together with the joined inner overlay, remains plane when
+every joining segment lies in the open source domain. -/
 theorem graph_isDrawing (hs : 0 < s) (hJ : J.Nondeg)
     (hJgeom : SourceCrosscutGeometry P J)
     (hwindow : Plane.closedSquare p s ⊆ srcDom \ srcOuter)
@@ -1053,10 +1053,11 @@ theorem RefinedCrosscutOverlayData.exists_joinedLocalGridSourceExtensionData
       exact subset_union_left)
   }⟩
 
-/-- Complete the boundary-touching local-grid attachment starting only from a bounded source
-face and a grid edge whose relative interior lies on a line through that face.  The preliminary
-matched subdivision preserves the old source carrier, so connectedness of the original
-nonboundary source graph is exactly the connectedness needed by the polygonal joining step. -/
+/-- Complete the boundary-touching local-grid attachment from a bounded source face and a grid edge
+whose relative interior lies in that face, when the open source domain is open and preconnected and
+contains the closed window, and the old nonboundary source carrier is connected. The preliminary
+matched subdivision preserves the old source carrier, so connectedness of the original nonboundary
+source graph is exactly the connectedness needed by the polygonal joining step. -/
 theorem GeneratedPair.exists_joinedLocalGridSourceExtensionData
     [Infinite γ] {F : γ} {A : Piece} {p : Plane} {s epsilon : ℝ}
     (hF : F ∈ P.str.faces) (hFbdd : Bornology.IsBounded (P.src.cell F))

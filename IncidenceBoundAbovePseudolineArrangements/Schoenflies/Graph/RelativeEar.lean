@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -54,11 +54,12 @@ loopless: a loop added to a 2-connected graph leaves it 2-connected, and no ear 
 
 ## The termination measure
 
-Edges, not vertices: `(E(G) \ E(B)).ncard`, which is finite because `G` is. Every ear
-contributes at least one edge that `B` did not have — in the relative form *every* edge of the
-ear is new, since each has an end outside `V(B)` — so the measure strictly drops, and the
-process stops exactly when `B = G`. The stopping step is `Graph.eq_of_le_of_subset_subset`: a
-subgraph with all the vertices and all the edges is the graph.
+Edges, not vertices: `(E(G) \ E(B)).ncard`, which is finite because `G` is. Every ear contributes at
+least one edge that `B` did not have — in the relative form *every* edge of the ear is new, because
+each has an end outside `V(B)` or, when no vertex is missing, because the ear is a single missing
+edge — so the measure strictly drops, and the process stops exactly when `B = G`. The stopping step
+is `Graph.eq_of_le_of_subset_subset`: a subgraph with all the vertices and all the edges is the
+graph.
 
 Note that the measure never needs to see a vertex. It is tempting to stop when `E(B) = E(G)`
 and argue that a connected `G` has no isolated vertex; that is true but needs the degree

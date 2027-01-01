@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -113,7 +113,7 @@ theorem supDist_lt_of_mem_segment {c p x : Plane} (hpc : 0 < supDist p c)
   rw [hval]
   nlinarith
 
-/-- A radial segment stays inside its square. -/
+/-- The open square lies in the closed square with the same centre and radius. -/
 theorem openSquare_subset_closedSquare (c : Plane) (r : ℝ) :
     openSquare c r ⊆ closedSquare c r := fun x hx => show supDist x c ≤ r from le_of_lt hx
 

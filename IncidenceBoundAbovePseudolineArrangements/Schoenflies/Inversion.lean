@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -72,7 +72,7 @@ point of `C` to such a point is strongly accessible and no further from `p` than
 distance we started with. It is stated here for either region, since nothing in the argument
 distinguishes them.
 
-Everything below inherits the standing hypothesis of `thm:jordan` on `main`,
+Everything below inherits the standing hypothesis of `thm:jordan` in `Schoenflies/Jordan.lean`,
 
     harc : ∀ A : Set Plane, IsArc A → IsConnected Aᶜ
 
@@ -452,9 +452,9 @@ theorem mem_inside_invert_image (harc : ∀ A : Set Plane, IsArc A → IsConnect
 
 /-! ### Homeomorphisms between subsets of the plane
 
-`prop:exterior-extension` is a composition of four restricted homeomorphisms, so it needs a
-name for "`f` restricts to a homeomorphism of `S` onto `T`". `Schoenflies.IsHomeoOn` is that
-name, written the way `Schoenflies.Plane.IsSquareMover` writes the same thing: unbundled, with
+`prop:exterior-extension` is a composition of three restricted homeomorphisms, `I_b ∘ Φ ∘ I_a`, so
+it needs a name for "`f` restricts to a homeomorphism of `S` onto `T`". `Schoenflies.IsHomeoOn` is
+that name, written the way `Schoenflies.Plane.IsSquareMover` writes the same thing: unbundled, with
 the inverse named, so that composing two of them composes two honest functions `Plane → Plane`
 instead of producing a subtype-valued `Homeomorph` that must be unwrapped at every use.
 
@@ -543,11 +543,10 @@ theorem isHomeoOn_invert {S : Set Plane} (ha : a ∉ S) :
 
 /-! ### The closed-exterior extension
 
-`prop:exterior-extension`, assuming `prop:pointed-extension`. That is the blueprint's own
-citation, and it is the one statement of the endgame that is not yet available: it rests on
-`thm:closed-interior-extension` (open) together with `lem:square-point-mover`
-(`Schoenflies.Plane.exists_squareMover`, on `main`) and `lem:jordan-circle`
-(`Schoenflies.IsJordanCurve.homeomorph`, on `main`).
+`prop:exterior-extension`, assuming `prop:pointed-extension`. That is the blueprint's own citation.
+It is a hypothesis here only because it is proved downstream: `Schoenflies.pointed_extension` in
+`Schoenflies/Endgame.lean` derives it from `SquareExtension`, which
+`Schoenflies/JordanSchoenflies.lean` proves.
 
 Everything that inversion contributes is here; discharging
 `Schoenflies.PointedInteriorExtension` finishes the exterior half of `thm:main`. -/

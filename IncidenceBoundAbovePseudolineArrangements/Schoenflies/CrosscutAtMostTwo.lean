@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -52,19 +52,20 @@ polygonality and the endpoint hypotheses enter only through the collar.
 ## The collar is a hypothesis: `Schoenflies/Strip.lean` is stated for a closed curve
 
 The local input the argument needs is blueprint Lemma 1.8 (b) — a two-sided collar of a compact
-subarc of `P ∖ ∂P`. `Schoenflies/Strip.lean`, `Schoenflies/StripLocal.lean` and
-`Schoenflies/Compose.lean` build the collar of a `ClosedPolygon`, a *closed* curve, and the note
-at the end of `StripLocal.lean` says in as many words that the arc case "is not formalised".
-There is no way to get it from the closed case: the two tracks of a closed collar are connected
-because they run all the way round the curve, and intersecting them with `D` destroys exactly
-that.
+subarc of `P ∖ ∂P`. `Schoenflies/Strip.lean`, `Schoenflies/StripConnected.lean`,
+`Schoenflies/StripConstants.lean` and `Schoenflies/StripLocal.lean` build the collar of a
+`ClosedPolygon`, a *closed* curve. The arc case is a separate construction, in
+`Schoenflies/ArcCollars.lean` and `Schoenflies/PolyArcRealize.lean`. It does not follow from the
+closed case: the two tracks of a closed collar are connected because they run all the way round the
+curve, and intersecting them with `D` destroys exactly that.
 
-So `HasArcCollars D P` is an explicit hypothesis of every theorem below. It is blueprint
-Lemma 1.8 (b) with the prescribed open set taken to be `D`, together with the "local sides"
-clause of that lemma in the form `StripLocal.lean` already proves in the closed case
-(`StripData.carrier_subset_closure_sideL`): every point of the subarc is in the closure of both
-tracks. `ArcCollar` is the bundled datum, so a discharger returns a construction rather than an
-existential.
+So `HasArcCollars D P` is an explicit hypothesis of `crosscut_at_most_two` and
+`crosscut_components_exhaust` below; it is proved for a simple polygonal arc in
+`Schoenflies/PolyArcRealize.lean`. It is blueprint Lemma 1.8 (b) with the prescribed open set taken
+to be `D`, together with the "local sides" clause of that lemma in the form `StripLocal.lean`
+already proves in the closed case (`StripData.carrier_subset_closure_sideL`): every point of the
+subarc is in the closure of both tracks. `ArcCollar` is the bundled datum, so a discharger returns a
+construction rather than an existential.
 
 ## Blueprint
 
@@ -310,7 +311,7 @@ them — that is, `D ∖ P` has at most two components.
 makes `HasArcCollars` discharge­able; this proof does not use it, since all the geometry is
 inside the collar.
 
-The reference points are the two reference points of the collar of the middle third of the arc:
+The reference points are the two reference points of the collar of the middle half of the arc:
 `K₀ = f '' [1/4, 3/4]` for a parametrisation `f` of `P`. Any other nondegenerate compact subarc
 would do, and `ArcCollar.nbhd_diff_subset_components` is stated so that a consumer that has a
 collar of its own can use *its* reference points instead. -/
@@ -399,9 +400,8 @@ The collar of a *straight* crosscut is a rectangle, and the free-standing frame 
 `HasArcCollars` is discharged outright in the simplest crosscut configuration, and
 `segment_crosscut_at_most_two` below is a hypothesis-free instance of the lemma.
 
-This is the shape a general discharger has to reproduce along a chain of edges: it is exactly
-the blueprint's edge block, and what is missing is the vertex disks between consecutive blocks
-and the end cross-sections. -/
+The general case repeats this along a chain of edges, with vertex disks between consecutive blocks;
+it is in `Schoenflies/ArcCollars.lean` and `Schoenflies/PolyArcRealize.lean`. -/
 
 namespace Plane
 

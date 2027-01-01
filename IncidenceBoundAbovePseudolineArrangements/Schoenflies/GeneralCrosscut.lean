@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -37,13 +37,15 @@ blueprint writes `Int(A ∪ P)`. The labelling lemma is `IsCrosscut.closure_side
 
     closure (inside (A₁ ∪ P)) ∩ C = A₁.
 
-Each statement is proved for `A₁` only; `IsCutPair.symm` swaps the two arcs, so
-`h.foo hjordan hcut.symm` is the `A₂` instance of `h.foo hjordan hcut`. That is why no lemma
-below mentions `A₂` in its conclusion.
+Each statement about a single side is proved for `A₁` only; `IsCutPair.symm` swaps the two arcs, so
+`h.foo hjordan hcut.symm` is the `A₂` instance of `h.foo hjordan hcut`. Only the statements about
+both sides at once, such as `side_ne` and `disjoint_sides`, mention `A₂` in their conclusions.
 
 ## What is assumed
 
-Two hypotheses are threaded through, both of which are being discharged elsewhere right now:
+Two hypotheses are threaded through; both are proved in later modules (`jordan_curve_theorem` in
+`Schoenflies/JordanClosed.lean`, `hasArcCollars_of_isPolygonal` in
+`Schoenflies/PolyArcRealize.lean`):
 
 * `hjordan : ∀ S : Set Plane, IsJordanCurve S → IsSeparating S` — `thm:jordan`. Only the
   separation clause is used; the boundary clause is part of `Schoenflies.IsSeparating`, so no

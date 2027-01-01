@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -44,11 +44,11 @@ inductive `Schoenflies.GeneratedStructure`, and proves the assertions of
   (iii), (v), (vi), together with the abstract form of (viii) and the bookkeeping facts about
   `≼_abs` that the blueprint uses silently.
 * `Schoenflies.GeneratedStructure.trans` — refinement sequences compose.
-* `Schoenflies.CellStructure.Realization.IsCellDecomposition` — assertion (i) for one
-  realization, and from it, with no further geometry:
-  `.frontier_property` (assertion (ii)), `.sub_iff_subset_closure` and
-  `Schoenflies.CellStructure.subset_closure_congr` (assertion (ix)), and `.face_eq`
-  (assertion (viii)).
+* `Schoenflies.CellStructure.Realization.IsCellDecomposition` — assertion (i) for one realization,
+  and from it, with no further geometry: `.frontier_property` (assertion (ii)),
+  `.sub_iff_subset_closure` and `Schoenflies.CellStructure.subset_closure_congr` (assertion (ix)).
+  `.face_eq` (assertion (viii)) needs in addition that the lower 2-cell is open, which assertion
+  (vii) supplies.
 * `Schoenflies.CellStructure.SubdivData.IsRefinement` and
   `Schoenflies.CellStructure.SubdivData.IsRefinement.isCellDecomposition` — the induction step
   of assertion (i) over the *first* constructor: a realization of the subdivided structure that
@@ -57,12 +57,10 @@ inductive `Schoenflies.GeneratedStructure`, and proves the assertions of
   `Schoenflies.general_crosscut`, in the shape assertion (i) consumes.
 
 **Not here.** The induction step of (i) over the *second* constructor, and assertion (vii) in
-either. `crosscut_cell_partition` is the geometric input the split step needs; what is missing
-is the `SplitData` analogue of `IsRefinement` — a relation between a realization of
-`S.splitFace d` and one of `S`, saying that the ear is drawn as a crosscut of the realized open
-2-cell — and the identification of the abstract boundary walk of a 2-cell with the Jordan curve
-of assertion (vii). Assertions (ii), (viii) and (ix) are stated here against `(i)` as a
-hypothesis, so later constructors can use the resulting theorem directly.
+either. `crosscut_cell_partition` is the geometric input the split step needs; the `SplitData`
+analogue of `IsRefinement`, and assertion (vii) for both constructors, are in
+`Schoenflies/CellulationInvariants.lean`. Assertions (ii), (viii) and (ix) are stated here against
+`(i)` as a hypothesis, so later constructors can use the resulting theorem directly.
 
 Two general graph facts are proved here for want of a home: `Schoenflies.subdivGraph` (with
 `Schoenflies.subdivGraph_mono` and `Schoenflies.subdivGraph_eq_self`) and
@@ -71,7 +69,8 @@ on `main` states it.
 
 ## Design
 
-**The base case is a parameter.** `prop:initial-pair` is being built elsewhere, so
+**The base case is a parameter.** `prop:initial-pair` is proved in later modules
+(`Schoenflies/InitialPairFixed.lean`, `Schoenflies/InitialGenerated.lean`), so
 `GeneratedStructure S₀ S` is relative to an arbitrary base `S₀`, and every invariant theorem
 reads "the invariants of `S₀` propagate to `S`". That is both cleaner and independent of the
 initial pair's schedule: the consumer supplies `S₀` and the base case, and gets the invariant
@@ -81,9 +80,10 @@ at every stage.
 `Realization.nonboundary`, let alone its connectedness: an intermediate stage really can have
 disconnected open nonboundary part, and every statement here is proved without that hypothesis.
 
-**`≼_abs` stays a raw datum.** `CellStructure.sub` is not made a preorder. The reflexivity and
-transitivity facts that the blueprint uses are fields of `CombInvariants`, established for the
-base and propagated, never assumed of an arbitrary `CellStructure`.
+**`≼_abs` stays a raw datum.** `CellStructure.sub` is not made a preorder. Reflexivity on cells is a
+field of `CombInvariants`, established for the base and propagated; transitivity is not a field, and
+is derived from assertion (i) in `Realization.IsCellDecomposition.sub_trans`. Neither is assumed of
+an arbitrary `CellStructure`.
 
 **Fidelity note on reflexivity.** The blueprint's two update lists (tex, operations 1 and 2)
 do not mention the reflexive pairs of the *new* cells, while the base relation is declared to
@@ -824,7 +824,7 @@ end CellStructure
 operations.
 
 The base is a *parameter*. The blueprint's base is the initial matched cellulation of
-`prop:initial-pair`, which is being built elsewhere; parameterising over it makes every theorem
+`prop:initial-pair`, which is proved in later modules; parameterising over it makes every theorem
 below read "the invariants propagate", with the base case supplied by the producer of `S₀`.
 
 `rem:intermediate-disconnection` is honoured by omission: the realizations of a generated
@@ -1449,11 +1449,12 @@ theorem sub_parent_comp {S : CellStructure γ} (hS : S.CombInvariants) (d₁ : S
 
 /-! ### The geometric assertions
 
-Assertion (i) is the only geometric input the rest need: (ii), (viii) and (ix) follow from it
-formally, with no further topology beyond "a nonempty open set contained in a closure meets the
-set". That is why they are stated here for an arbitrary realization satisfying (i), rather than
-by induction: the induction is entirely in (i) and (vii), and those are the standing gap of this
-module. -/
+Assertion (i) is the only geometric input that (ii) and (ix) need; (viii) needs in addition that the
+lower 2-cell is open, which (vii) supplies. They follow formally, with no further topology beyond "a
+nonempty open set contained in a closure meets the set". That is why they are stated here for an
+arbitrary realization satisfying (i), rather than by induction: the induction is entirely in (i) and
+(vii); this module proves (i) for edge subdivision, and `Schoenflies/CellulationInvariants.lean`
+does the rest. -/
 
 namespace Realization
 
@@ -1772,8 +1773,8 @@ end CellStructure
 /-! ### The geometric content of one 2-cell split
 
 `thm:general-crosscut` is what the induction step of assertions (i) and (vii) applies at each
-split. The two hypotheses it still carries on `main` — `thm:jordan` and `HasArcCollars` — are
-threaded through verbatim; both are being discharged elsewhere. -/
+split. The two hypotheses it carries — `thm:jordan` and `HasArcCollars` — are threaded through
+verbatim; both are proved in later modules. -/
 
 variable {C P A₁ A₂ : Set Plane} {p q : Plane}
 

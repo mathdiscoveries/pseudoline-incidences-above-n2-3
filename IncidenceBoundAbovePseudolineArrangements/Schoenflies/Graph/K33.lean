@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -20,10 +20,10 @@ a Jordan curve; each remaining edge lies wholly on one side of it; two of the th
 same side, and their endpoints alternate on the six-cycle, contrary to
 `cor:alternating-crosscuts`.
 
-**Everything in that proof except the last two citations is established here.** What is left is
-the polygonal Jordan curve theorem — which supplies "the two sides" — and the alternating
-crosscut corollary itself; neither exists yet, so `lem:k33` is not stated. See the note at the
-end of this docstring for exactly how the last step will read.
+**Everything in that proof except the last two citations is established here.** The polygonal Jordan
+curve theorem, which supplies "the two sides", and the alternating crosscut corollary are in later
+modules, and `lem:k33` is proved in `Schoenflies/Graph/K33Land.lean`
+(`Graph.IsK33Config.not_exists_isDrawing`).
 
 ## `K(3,3)` is a configuration, not a graph
 
@@ -177,8 +177,8 @@ theorem mem_hexList_iff {f : β} : f ∈ hexList e ↔ ∃ p ∈ hexPairs, f = e
 
 namespace IsK33Config
 
-/-- The detour of the six-cycle is a path. Each freshness clause says that the vertex a step
-departs from is none of the six vertices the rest of the detour meets. -/
+/-- The detour of the six-cycle is a path. Each freshness clause says that the vertex a step departs
+from is none of the vertices the rest of the detour meets. -/
 theorem hexDetour_isPath (h : IsK33Config G x y e) : G.IsPath (x 0) (hexDetour e) (y 0) := by
   have h5 : G.IsPath (x 1) [e 1 0] (y 0) := .single (h.isLink 1 0) (h.x_ne_y 1 0)
   have h4 : G.IsPath (y 1) [e 1 1, e 1 0] (y 0) := by
@@ -231,7 +231,7 @@ theorem chord_notMem_hexList (h : IsK33Config G x y e) (s : Fin 3) : e s (s + 1)
     decide
   exact key s p hp (h.eq_of_e_eq heq)
 
-/-- Two distinct remaining edges carry distinct names, and share no end. -/
+/-- Two distinct remaining edges carry distinct names. -/
 theorem chord_ne (h : IsK33Config G x y e) (hst : s ≠ t) : e s (s + 1) ≠ e t (t + 1) :=
   h.e_ne (fun hc ↦ hst hc.1)
 

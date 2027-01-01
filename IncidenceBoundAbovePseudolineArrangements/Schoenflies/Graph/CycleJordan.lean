@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -33,12 +33,12 @@ them is chosen by the gluing theorem; no parametrisation is ever named.
 
 ## Where the geometry enters
 
-Exactly once, in `Graph.IsDrawing.first_edge_meets_rest`: a common point of the first edge's
-arc and the rest of the path is a vertex incident with both edges
-(`Graph.IsDrawing.arcs_meet_at_vertex`), hence one of the two ends of the first edge, and the
-path's own freshness clause — the vertex a step departs from is not one the rest visits —
-forbids it being the source. Taking the same edge again is refused by the *same* clause, so a
-separate "the edges of a path are distinct" lemma is not needed.
+For a path, exactly once, in `Graph.IsDrawing.first_edge_meets_rest`. (Closing a cycle uses the same
+condition once more, in `Graph.IsDrawing.detour_meets_edge`.) A common point of the first edge's arc
+and the rest of the path is a vertex incident with both edges (`Graph.IsDrawing.edge_inter`), hence
+one of the two ends of the first edge, and the path's own freshness clause — the vertex a step
+departs from is not one the rest visits — forbids it being the source. Taking the same edge again is
+refused by the *same* clause, so a separate "the edges of a path are distinct" lemma is not needed.
 
 ## Loops
 
@@ -52,8 +52,8 @@ realisation is a single arc and not a Jordan curve.
 
 * `Graph.edgesCover` — what a *list* of edges occupies. `Graph.pointSet` is the vertices
   together with this, taken over all the edges of the graph.
-* `Graph.IsDrawing.path_isArcBetween` — the realisation of a path is an arc between its two
-  ends.
+* `Graph.IsDrawing.path_isArcBetween` — the realisation of a path with at least one edge is an arc
+  between its two ends.
 * `Graph.IsDrawing.cycle_isJordanCurve` — §"Plane graphs and the utility graph": "in a plane
   graph the realization of a cycle is a Jordan curve: its edges are simple arcs with pairwise
   disjoint interiors, and consecutive edges meet exactly at their shared vertices, so the edge
@@ -128,11 +128,11 @@ The induction carries the *existence* of an arc, not a parametrisation. Its one 
 step is `Graph.IsDrawing.first_edge_meets_rest`. -/
 
 /-- **The first edge's arc meets the rest of the path only at the waypoint.** Two cases, and
-neither is geometric beyond the workhorse `Graph.IsDrawing.arcs_meet_at_vertex`: if the rest
-takes the same edge again, the source is one of its ends; if it takes a different one, a
-common point is a vertex incident with both, so it is the source or the waypoint. Either way a
-point that was the source would put the source among the vertices the rest visits, which is
-what the path's freshness clause forbids. -/
+neither is geometric beyond the drawing clause `Graph.IsDrawing.edge_inter`: if the rest takes the
+same edge again, the source is one of its ends; if it takes a different one, a common point is a
+vertex incident with both, so it is the source or the waypoint. Either way a point that was the
+source would put the source among the vertices the rest visits, which is what the path's freshness
+clause forbids. -/
 theorem IsDrawing.first_edge_meets_rest (h : IsDrawing G drawing) (hl : G.IsLink e u w)
     (hW : ∀ f ∈ W, f ∈ E(G)) (hfresh : u ∉ G.walkVertices w W)
     (hze : z ∈ edgeArc drawing e) (hzW : z ∈ edgesCover drawing W) : z = w := by

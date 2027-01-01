@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -21,11 +21,11 @@ This module carries the whole tail of the manuscript — `prop:square-reduction`
 `thm:closed-interior-extension`, `prop:pointed-extension`, `prop:exterior-extension` and
 `thm:main` — parametrically over the square-extension interface.
 
-Every theorem below takes `Schoenflies.SquareExtension` as an explicit hypothesis and assumes
-nothing else. In particular the standing hypothesis `harc` that older modules thread is
-discharged here at the call site, from `Schoenflies.arc_complement` in
-`Schoenflies/JordanClosed.lean`; it no longer appears in any signature. The implication proved
-by this module is
+Every theorem below that carries one of these statements takes `Schoenflies.SquareExtension` as an
+explicit hypothesis and assumes no other result. The supporting lemmas do not need it. In particular
+the standing hypothesis `harc` that older modules thread is discharged here at the call site, from
+`Schoenflies.arc_complement` in `Schoenflies/JordanClosed.lean`; it no longer appears in any
+signature. The implication proved by this module is
 
     SquareExtension  ⟹  thm:main.
 
@@ -238,9 +238,10 @@ theorem Plane.IsSquareMover.isHomeoOn {c : Plane} {r : ℝ} {M N : Plane → Pla
 
 /-! ### `thm:square-extension`, assumed
 
-This is the one statement the module assumes, and the only thing standing between the library
-and `thm:main`. It is the last big theorem of the manuscript; its proof occupies the whole of
-Part II §§"Strongly accessible boundary points"–"Continuity at the Jordan curve". -/
+This is the one statement the module assumes; it is proved as `Schoenflies.squareExtension` in
+`Schoenflies/JordanSchoenflies.lean`. It is the last big theorem of the manuscript; its proof
+occupies the whole of Part II §§"Strongly accessible boundary points"–"Continuity at the Jordan
+curve". -/
 
 /-- **`thm:square-extension` (square extension)**, as a hypothesis: for every Jordan curve `C`
 and every homeomorphism `u : C → S` there is a homeomorphism `C ∪ Int(C) → Q` extending `u`.

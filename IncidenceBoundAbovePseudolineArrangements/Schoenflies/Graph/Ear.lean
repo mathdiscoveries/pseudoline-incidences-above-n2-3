@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -72,12 +72,12 @@ single step, and a consumer that counts edges iterates it.
 
 ## Looplessness
 
-`Graph.IsTwoConnected.ear_exists` is the one statement here that has to assume the graph has
-no loop, and the hypothesis is not bureaucracy: adding a loop to a 2-connected graph leaves it
-2-connected, so a 2-connected subgraph missing only a loop grows by no ear at all, and the
-conclusion — a path between *distinct* vertices — is false. It is used only in the degenerate
-branch where every vertex is already present and the missing object is an edge. A plane
-consumer discharges it from its drawing.
+`Graph.IsTwoConnected.ear_exists`, and `Graph.IsTwoConnected.grows_by_ear` which is built on it,
+have to assume that the graph has no loop, and the hypothesis is not bureaucracy: adding a loop to a
+2-connected graph leaves it 2-connected, so a 2-connected subgraph missing only a loop grows by no
+ear at all, and the conclusion — a path between *distinct* vertices — is false. It is used only in
+the degenerate branch where every vertex is already present and the missing object is an edge. A
+plane consumer discharges it from its drawing.
 
 ## Blueprint
 
@@ -103,10 +103,8 @@ variable {α β : Type*} {G H K P : Graph α β} {a b c s t u v x y z : α} {e f
 
 /-! ### The union of two subgraphs
 
-`Graph.union` and the two inclusions *into* it live in `Schoenflies/Graph/TwoConnected.lean`;
-this is the inclusion *out of* it, which the ear construction needs in order to know that the
-enlarged subgraph is still a subgraph. It is general and belongs beside the other two — the
-integrator should hoist it. -/
+`Graph.union`, the two inclusions *into* it and the inclusion *out of* it (`Graph.union_le`) all
+live in `Schoenflies/Graph/TwoConnected.lean`. -/
 
 /-! ### Rerouting one edge -/
 
@@ -355,10 +353,11 @@ theorem IsTwoConnected.ear_exists (hG : G.IsTwoConnected) (hK : K.IsTwoConnected
     exact ⟨p, q, [g], g, .single hpq hne, hne, hout p hpq.left_mem, hout q hpq.right_mem,
       List.mem_cons_self, hgK⟩
 
-/-- **H5: a 2-connected subgraph of a 2-connected graph grows to it by adding ears.** One
-step: the subgraph gains an ear and at least one edge, and is still a 2-connected subgraph of
-the big graph. Iterating on the number of missing edges is the caller's business — the
-blueprint's "finiteness terminates the process". -/
+/-- **H5: a 2-connected subgraph of a 2-connected graph grows to it by adding ears.** One step, for
+`G` without loops: there is a 2-connected `B` with `K ≤ B ≤ G` and at least one edge not in `K`. The
+proof takes `K` with an ear glued on, but the statement does not record that. Iterating on the
+number of missing edges is the caller's business — the blueprint's "finiteness terminates the
+process". -/
 theorem IsTwoConnected.grows_by_ear (hG : G.IsTwoConnected) (hK : K.IsTwoConnected)
     (hKG : K ≤ G) (hnl : ∀ ⦃g x⦄, ¬ G.IsLoopAt g x)
     (hproper : (∃ x ∈ V(G), x ∉ V(K)) ∨ (∃ g ∈ E(G), g ∉ E(K))) :

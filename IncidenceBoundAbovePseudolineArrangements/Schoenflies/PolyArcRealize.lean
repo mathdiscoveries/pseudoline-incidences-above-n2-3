@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -60,8 +60,9 @@ to leave `a` in a direction along which the arc does not run; knowing that there
 direction — that `P` is locally one segment at `a` — is a consequence of the realization, not an
 input to it. A *straight* segment from `b` to `a` will not do either: an arc can perfectly well
 cross the chord joining its endpoints. And avoiding `P` in the large needs `ℝ² ∖ P` connected,
-which is `thm:arc-complement`, stated there with an explicit hypothesis. Route (A) below needs
-none of this.
+which is `thm:arc-complement`, proved as `Schoenflies.arc_complement` in
+`Schoenflies/JordanClosed.lean`, a module that imports this one. The route taken here needs none of
+this.
 
 ## Padding the vertex list
 

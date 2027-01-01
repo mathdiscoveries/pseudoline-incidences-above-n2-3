@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -15,9 +15,9 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.Graph.TwoCon
 # A cycle, as two paths sharing their ends, is 2-connected
 
 `lem:union-two-connected` says a union of two 2-connected graphs sharing two vertices is
-2-connected. Its companion is the base case: a *cycle* — two internally disjoint paths with the
-same two ends — is 2-connected, and neither path is 2-connected on its own, so the union lemma
-cannot deliver it.
+2-connected. Its companion is the base case: a *cycle* with at least three vertices — two internally
+disjoint paths with the same two distinct ends — is 2-connected, and neither path is 2-connected on
+its own, so the union lemma cannot deliver it.
 
 Stated for an ambient graph `K` that the two paths cover, rather than for `Graph.union`, so
 that a geometric consumer never has to prove a graph equality — which is the form in which the
@@ -42,8 +42,8 @@ namespace Graph
 
 variable {α β : Type*} {K P Q : Graph α β} {u v c : α} {W₁ W₂ : List β}
 
-/-- **A graph covered by two paths with the same two ends, meeting only there, is
-2-connected.**
+/-- **A graph on at least three vertices, covered by two paths with the same two distinct ends that
+meet only there, is 2-connected.**
 
 Stated for an ambient graph `K` that the two paths cover, rather than for `Graph.union`, so
 that a geometric consumer never has to prove a graph equality.

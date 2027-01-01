@@ -2,7 +2,8 @@
 """Standalone checks for the pseudoline incidence bound I >= c(1-S)n^2-o(n^2).
 
 EXACT  = rational / symbolic arithmetic; these are the finite computations
-         used in proof.md.
+         marked [exact] in proof.md, each with the numerical comparison
+         printed there.
 TEST   = bounded finite or floating-point tests; they prove nothing in general.
 Exits 0 only if every check passes.
 """
@@ -59,6 +60,10 @@ def constants():
     check('EXACT Fourier: g_m < 0 for m = 2..6',
           all(g(m) < 0 for m in range(2, 7)),
           [round(float(g(m)), 6) for m in range(1, 7)])
+    shown = ((2, '-0.18692', 5), (3, '-0.05825', 5), (4, '-0.02309', 5),
+             (5, '-0.01905', 5), (6, '-0.000147', 6))
+    check('EXACT Fourier: g_2..g_6 round to the printed values',
+          all(abs(g(m) - Q(x)) <= Q(1, 2 * 10**d) for m, x, d in shown))
     check('EXACT Fourier: g_m < 0 for m = 7..200 (all terms <= 0)',
           all(g(m) < 0 for m in range(7, 201)))
     # quadrature cross-check of the coefficient formula
@@ -116,7 +121,7 @@ def local_exact():
                -sp.Rational(20412, 15625), sp.Rational(21672, 15625)]
     ok, m = bernstein_positive(coeffs(q, y), Q(-1), Q(1))
     check('EXACT r=2: E = (1+cos phi) Q(cos phi), Q as printed, Q>0',
-          rem == 0 and ok and coeffs(q, y) == [frac(v) for v in printed]
+          rem == 0 and ok and m == 2 and coeffs(q, y) == [frac(v) for v in printed]
           and sp.Poly(q, y).count_roots(-1, 1) == 0, 'boxes=%d' % m)
 
     # r = 3 : e1 = p, e2 = conj p = b, e3 = 1; s = |p|^2, t = Re p^3
@@ -133,11 +138,27 @@ def local_exact():
             out += co * s**min(i, j) * ch[abs(i - j)]
         return sp.expand(out)
 
-    E3 = -3 * A
+    E3, sq = -3 * A, {}
     for k in range(1, 7):
         cj = P[k].subs({p: b, b: p}, simultaneous=True)
-        E3 += c_[k - 1] * in_st(P[k] * cj)
+        sq[k] = in_st(P[k] * cj)
+        E3 += c_[k - 1] * sq[k]
     E3 = sp.expand(E3)
+    shown = {
+        1: s,
+        2: s**2 + 4 * s - 4 * t,
+        4: (s**4 + 12 * s**3 - 28 * s**2 + 16 * s + 8 * t**2
+            + t * (16 - 8 * s - 8 * s**2)),
+        5: (s**5 + 15 * s**4 - 15 * s**3 - 25 * s**2 + 25 * s
+            + t**2 * (20 * s - 20)
+            + t * (-10 * s**3 - 40 * s**2 + 100 * s - 50)),
+        6: (s**6 + 18 * s**5 + 9 * s**4 - 158 * s**3 + 198 * s**2 - 72 * s
+            + 9 - 16 * t**3 + t**2 * (36 * s**2 - 36)
+            + t * (-12 * s**4 - 84 * s**3 + 216 * s**2 - 132 * s + 24)),
+    }
+    check('EXACT r=3: |P_k|^2 for k=1,2,4,5,6 as printed, and c_3 = 0',
+          C[2] == 0 and all(sp.expand(sq[k] - e) == 0
+                            for k, e in shown.items()))
     top = sp.Rational(11, 25)
     check('EXACT r=3: |P1| >= 11/25 suffices',
           c_[0] * top**2 >= 3 * A)
@@ -145,8 +166,11 @@ def local_exact():
     c2p = sp.Poly(c2, s)
     d2 = 2 * c2.subs(s, top**2) + 6 * abs(c3) * top**3
     check('EXACT r=3: E(s,t) concave in t for |t|<=s^{3/2}, s<=(11/25)^2',
-          sp.degree(E3, t) == 3 and c3.is_number and d2 < 0
-          and all(v >= 0 for v in c2p.all_coeffs()[:-1]), float(d2))
+          sp.degree(E3, t) == 3 and c3 == -16 * c_[5] and d2 < 0
+          and c2p.degree() == 2
+          and all(v > 0 for v in c2p.all_coeffs()[:-1]), float(d2))
+    check('EXACT r=3: curvature bound = -1.27995809550336 < -1.27',
+          frac(d2) == Q('-1.27995809550336') and frac(d2) < Q(-127, 100))
     H = sp.expand(E3.subs({s: x**2, t: x**3}))
     y0 = (x - 1) / 2
     H2 = sum(ck * (1 + 2 * sp.chebyshevt(k, y0))**2
@@ -157,7 +181,7 @@ def local_exact():
     lo = min(float(H.subs(x, sp.Rational(i, 1000)))
              for i in range(-440, 441))
     check('EXACT r=3: H > 0 on [-11/25, 11/25] (Bernstein and Sturm)',
-          ok and sp.Poly(H, x).count_roots(-top, top) == 0,
+          ok and m == 3 and sp.Poly(H, x).count_roots(-top, top) == 0,
           'boxes=%d, grid minimum %.6g' % (m, lo))
 
     # Newton identities used for r = 4, 5
@@ -189,6 +213,8 @@ def local_exact():
     br = C[0] - 4 * a - (4 - 4 * k2) * a * 6 - (1 - k2) * a * Q(13, 100)
     check('EXACT r=4: bracket > 0', br > 0 and 4 * k2 - 2 == Q(124, 1000),
           float(br))
+    check('EXACT r=4: bracket = 0.03251089 > 0.0325',
+          br == Q('0.03251089') and br > Q(325, 10000))
     R, W = Q(13, 50), Q(3, 4)
     check('EXACT r=5: |P1| >= 13/50 or |P2| >= 7/5 suffices',
           C[0] * R**2 >= a and C[1] * Q(49, 25) >= a)
@@ -212,14 +238,34 @@ def excess(th):  # th: (..., r)
     return tot - AF * (6 - r)
 
 
+def excess_grid(r, N):
+    """excess at (0, 2 pi i_2/N, ..., 2 pi i_r/N) for all i_2, ..., i_r."""
+    root = np.exp(2j * np.pi * np.arange(N) / N)
+    zk = {k: root[k * np.arange(N) % N] for k in range(1, 7) if CF[k - 1]}
+    out = np.empty((N,) * (r - 1))
+    for i in range(N):  # slice by slice, to keep the arrays small
+        tot = 0.
+        for k, z in zk.items():
+            P = 1 + z[i]
+            for _ in range(r - 2):
+                P = np.add.outer(P, z)
+            tot = tot + CF[k - 1] * (P.real**2 + P.imag**2)
+        out[i] = tot - AF * (6 - r)
+    return out
+
+
 def local_tests():
+    rng, err = np.random.default_rng(4), 0
     for r, N in ((2, 7200), (3, 720), (4, 96), (5, 40)):
-        g = 2 * np.pi * np.arange(N) / N
-        gr = np.meshgrid(*([g] * (r - 1)), indexing='ij')
-        th = np.stack([np.zeros(gr[0].size)] + [v.ravel() for v in gr], -1)
-        m = excess(th).min()
+        val = excess_grid(r, N)
+        m = val.min()
         check('TEST  (4) on angles 2 pi i/%d, r=%d' % (N, r), m > -1e-12,
-              '%d points, min %.3g' % (len(th), m))
+              '%d points, min %.3g' % (val.size, m))
+        i = rng.integers(0, N, (2000, r))
+        i[:, 0] = 0
+        err = max(err, abs(val[tuple(i[:, 1:].T)]
+                           - excess(2 * np.pi * i / N)).max())
+    check('TEST  grid values agree with direct evaluation', err < 1e-10, err)
     # local descent from random and near-regular starts
     rng = np.random.default_rng(1)
     for r in range(2, 6):

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -589,7 +589,7 @@ theorem cell₂_eq_inside (hy : y ∈ outside C.carrier) :
 
 /-- **Theorem 2.8(a).** If the crosscut runs inside `C` — that is, if the reference point `y`
 lies in `Ext(C)` — then `Int(C) ∖ P` is exactly the union of the two bounded regions of `J₁` and
-`J₂`, and those two are disjoint. -/
+`J₂`. (That those two are disjoint is `cells_disjoint`.) -/
 theorem inside_diff_eq (hy : y ∈ outside C.carrier) :
     inside C.carrier \ cover K = inside J₁.carrier ∪ inside J₂.carrier := by
   rw [← C.isSeparating_carrier.farRegion_eq_inside hy, ← h.cell₁_eq_inside hy,
@@ -625,7 +625,8 @@ other region and `Vᵢ = farRegion Jᵢ.carrier y` for the region of `ℝ² ∖ 
 
 * `Ω ∖ P` is the disjoint union of `V₁` and `V₂`, which are its two connected components;
 * their frontiers are `J₁` and `J₂`, and the closure of `Vᵢ` meets `C` exactly in the arc `Aᵢ`;
-* `ℝ² ∖ (C ∪ P)` has exactly three regions, `V₁`, `V₂` and the region of `y`.
+* every region of `ℝ² ∖ (C ∪ P)` is one of `V₁`, `V₂` and the region of `y`. (That each of these
+  three is a region is `near_isComponent` and `cell_isComponent_compl₁`, `…₂`.)
 
 Case (a) of the blueprint is `IsPolygonalCrosscut.inside_diff_eq`, which rewrites `Ω` as
 `Int(C)` and `Vᵢ` as `Int(Jᵢ)`; case (b) is `IsPolygonalCrosscut.outside_diff_eq`. -/

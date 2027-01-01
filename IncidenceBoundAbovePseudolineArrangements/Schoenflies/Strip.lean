@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the auto-bound variables `t'`, `s'` of `off_injective` bound explicitly (`autoImplicit` is off in this package).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the auto-bound variables `t'`, `s'` of `off_injective` bound explicitly (`autoImplicit` is off in this package). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -40,11 +40,12 @@ The blueprint says "the blocks may be chosen so that consecutive edge and vertex
 in the prescribed small rectangles around the radial segments, while the closures of all
 nonadjacent blocks are disjoint" without naming the constants. `Schoenflies.StripData` names
 them: a cone radius `R`, a trim `lam` by which each edge block stops short of its endpoints, and
-a half-width `rho`. They should be chosen in this order (this is the recipe the unproved
-`exists_stripData` has to follow):
+a half-width `rho`. They should be chosen in this order (this is the recipe `exists_stripData`
+follows in `Schoenflies/StripConstants.lean`):
 
 1. `R` from the vertex separations, from the distance of each vertex to the nonincident edges
-   (with a factor `2` of slack, spent in `dist_core_vertex`), and from the prescribed open set;
+   (with a factor `2` of slack, spent in `block_notMem_ball_vertex`), and from the prescribed open
+   set;
 2. `lam := R / 5`, which makes `2 * lam < R` (the cones reach past the ends of the blocks they
    must overlap) and `4 * lam < ‖edge‖` (the blocks are nonempty);
 3. `rho` from the distance of each trimmed edge to the other edges, and from the *germ
@@ -73,12 +74,15 @@ and were split out only because they were built concurrently:
 * `Schoenflies/StripConnected.lean` — that each side is connected, and
   `nbhd \ carrier = sideL ∪ sideR`.
 
-`Schoenflies.polygonal_collar` in `Schoenflies/Compose.lean` is the three composed into the
-blueprint's Lemma 1.8 (a). `ClosedPolygon.collar` below is a *definition*, not the theorem.
+`Schoenflies.ClosedPolygon.exists_two_sided_collar` in `Schoenflies/StripLocal.lean` is the three
+composed into the blueprint's Lemma 1.8 (a). `StripData.nbhd` below is the *definition* of the
+collar; the theorem about it is `StripData.collar` in `Schoenflies/StripConnected.lean`.
 
-What is still missing from Lemma 1.8 as a whole: the **local two-sidedness** clause (every
-sufficiently small disk about a point of the curve meets the complement in exactly two
-components, one in each side), and part **(b)**, the arc case.
+The **local two-sidedness** clause (every sufficiently small disk about a point of the curve meets
+the complement in exactly two components, one in each side) is proved in
+`Schoenflies/StripLocal.lean` at points of an edge at distance at least `2 * lam` from both its
+ends, and not near a vertex. Part **(b)**, the arc case, is in `Schoenflies/ArcCollars.lean` and
+`Schoenflies/PolyArcRealize.lean`.
 -/
 
 open Metric Set
@@ -635,7 +639,7 @@ end ClosedPolygon
 nonadjacent closures are disjoint", with every constant named. The three numbers are a cone
 radius `R`, a trim `lam` and a half-width `rho`; the separation hypotheses are exactly the
 instances of Lemma 1.4 (b) that the construction consumes, and `germ` is the vertex-matching
-threshold. Producing them is the unproved `exists_stripData`; see the Status section. -/
+threshold. They are produced by `exists_stripData` in `Schoenflies/StripConstants.lean`. -/
 
 /-- The constants of the collar of a simple closed polygon. -/
 structure StripData (P : ClosedPolygon m) where
@@ -656,7 +660,7 @@ structure StripData (P : ClosedPolygon m) where
   /-- Distinct vertices are `2R` apart, so distinct sectors are disjoint. -/
   sep_vertex : ∀ i j, i ≠ j → 2 * R ≤ dist (P.vertex i) (P.vertex j)
   /-- A vertex is `2R` away from every nonincident edge. The factor `2` is the slack that a
-  block of half-width `rho ≤ R` needs in `notMem_sectorL_of_far`. -/
+  block of half-width `rho ≤ R` needs in `block_notMem_ball_vertex`. -/
   sep_vertex_edge : ∀ i j, j ≠ i - 1 → j ≠ i → ∀ y ∈ P.edge j, 2 * R ≤ dist (P.vertex i) y
   /-- The trimmed edge `i` is `2 * rho` away from every other edge. -/
   sep_trim_edge : ∀ i j, j ≠ i → ∀ c ∈ Set.Icc lam (P.len i - lam), ∀ y ∈ P.edge j,

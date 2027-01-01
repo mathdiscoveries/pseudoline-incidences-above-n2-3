@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -48,19 +48,16 @@ each) produces.
 
 ## What is proved, and what is not
 
-The clauses about faces, anchors, edges reaching `S` and connectedness of `|T| ∖ S` are proved
-in full. Two gaps, both stated plainly:
+The clauses about faces, anchors, edges reaching `S` and connectedness of `|T| ∖ S` are proved in
+full. Two clauses are not proved in this module:
 
 * **The outer cycle is proved only as a point set.** `squareMesh_cover_outerEdges` says the
-  edges whose segments lie on `S` occupy exactly `S`. That these edges form a **cycle** of the
-  graph is *not* proved: it needs the fresh points, the anchors and the four corners put in
-  cyclic order along `S`, which is precisely the ordering this construction was designed to
-  avoid. A later module wanting the outer cycle must build it.
-* **2-connectivity is not proved at all.** It is not present as a hypothesis either — a
-  hypothesis restating the goal would be worthless. The route is the blueprint's: the innermost
-  ring is a cycle, and each annulus between consecutive rings is added one rectangle at a time
-  by `Graph.IsTwoConnected.union`, each added cycle sharing at least two vertices with what is
-  already there. Nothing in this module obstructs it.
+  edges whose segments lie on `S` occupy exactly `S`. That these edges form a **cycle** of the graph
+  is not proved here; it is `Schoenflies.squareMesh_isLongCycle_outerCycle` with
+  `Schoenflies.squareMesh_outerCycle_edgesCover` in `Schoenflies/SquareMeshClosed.lean`.
+* **2-connectivity is not proved in this module.** It is `Schoenflies.squareMesh_isTwoConnected` in
+  `Schoenflies/SquareMeshClosed.lean`, under `FreshDense fresh δ` and `δ < 4`; it fails when `fresh`
+  has fewer than two distinct points.
 
 Connectedness of `|T| ∖ S` needs at least one fresh point (`hz₀ : z₀ ∈ fresh`): with no spokes
 the rings are disjoint frames.
@@ -543,7 +540,7 @@ theorem anchor_mem_vertexSet {N : ℕ} (hN : 2 ≤ N) {fresh anchors : List Plan
     (outer_ringPieces_mem hN hR) hpR
   exact ⟨orientPiece Q, mem_overlayPieces.2 ⟨Q, hQ, rfl⟩, (orientPiece_ends Q p).2 hend⟩
 
-/-! ### Clause 3: the outer edges occupy exactly `S`
+/-! ### The outer edges occupy exactly `S`
 
 The blueprint asks for `S` to be the union of the edge arcs of a *cycle*. What is proved here
 is the point-set half: the edges whose arcs lie on `S` occupy exactly `S`. See the module
@@ -566,7 +563,7 @@ theorem cover_outerEdges {N : ℕ} (hN : 2 ≤ N) (fresh anchors : List Plane) :
     exact hsub.trans (ringPieces_seg_subset zero_le_one hR)
   · rwa [orientPiece_seg]
 
-/-! ### Clause 4: the edges that reach `S` from inside
+/-! ### Clauses 3 and 4: the edges that reach `S` from inside
 
 An edge of the mesh that meets `S` without lying on it is a subsegment of a spoke, and it
 touches `S` at that spoke's fresh point only. -/
@@ -777,8 +774,9 @@ theorem spokePiece_seg_subset_cover {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane
   rw [cover_meshSegments hN]
   exact fun x hx => mem_union_right _ (mem_iUnion₂.2 ⟨z, hz, hx⟩)
 
-/-- **The radial estimate.** A connected set missing the mesh stays inside the open square and
-has diameter at most `δ/2 + √2/N`. -/
+/-- **The radial estimate.** A connected set missing the mesh and containing a point of the open
+square stays inside the open square and, when the fresh points are `δ`-dense and `2√2 ≤ δN`, has
+diameter at most `δ/2 + √2/N`. -/
 theorem radial_diam_bound {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane} {δ : ℝ}
     (hNδ : 2 * Real.sqrt 2 ≤ δ * N) (hdense : FreshDense fresh δ)
     {F : Set Plane} (hconn : IsPreconnected F)
@@ -959,7 +957,7 @@ theorem meshGraph_face_small {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
   refine lt_of_le_of_lt (Metric.diam_le_of_forall_dist_le (by positivity) hdist) ?_
   linarith
 
-/-! ### Clause 5: the mesh minus `S` is connected
+/-! ### Clause 6: the mesh minus `S` is connected
 
 The inner rings and the spokes-minus-their-outer-endpoint are each connected, every inner ring
 meets every spoke, and every spoke meets the innermost ring. So a single point of the innermost
@@ -1007,7 +1005,7 @@ theorem isConnected_ringSet {r : ℝ} (hr : 0 ≤ r) : IsConnected (ringSet r) :
   exact (hseg (Plane.mk r r) (Plane.mk (-r) r)).union
     ⟨Plane.mk (-r) r, right_mem_segment ℝ _ _, Or.inl (left_mem_segment ℝ _ _)⟩ hBCD
 
-/-- **Clause 5.** The mesh with `S` removed is connected. -/
+/-- **Clause 6.** If there is at least one fresh point, the mesh with `S` removed is connected. -/
 theorem isConnected_cover_diff_modelCurve {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) {z₀ : Plane} (hz₀ : z₀ ∈ fresh) :
     IsConnected (cover (meshSegments N fresh) \ modelCurve) := by
@@ -1128,13 +1126,13 @@ theorem squareMesh_anchor_mem_vertexSet (δ : ℝ) {fresh anchors : List Plane} 
     (hp : p ∈ anchors) (hpS : p ∈ modelCurve) : p ∈ V(squareMesh δ fresh anchors) :=
   anchor_mem_vertexSet (two_le_meshCount δ) hp hpS
 
-/-- **Clause 3.** The edges lying on `S` occupy exactly `S`. -/
+/-- **The outer cycle, as a point set.** The edges lying on `S` occupy exactly `S`. -/
 theorem squareMesh_cover_outerEdges (δ : ℝ) (fresh anchors : List Plane) :
     ⋃ P ∈ outerEdges (meshCount δ) fresh anchors, P.seg = modelCurve :=
   cover_outerEdges (two_le_meshCount δ) fresh anchors
 
-/-- **Clause 4, first half.** An edge meeting `S` without lying on it meets it in a single
-fresh point, which is one of its endpoints. -/
+/-- **Clause 3.** An edge meeting `S` without lying on it meets it in a single fresh point, which is
+one of its endpoints. -/
 theorem squareMesh_inner_edge_at_fresh {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) {anchors : List Plane} {P : Piece}
     (hP : P ∈ E(squareMesh δ fresh anchors)) (hmeet : (P.seg ∩ modelCurve).Nonempty)
@@ -1143,7 +1141,7 @@ theorem squareMesh_inner_edge_at_fresh {fresh : List Plane}
       P.seg ⊆ (spokePiece (meshCount δ) z).seg :=
   meshGraph_inner_edge_at_fresh (two_le_meshCount δ) hfresh hP hmeet hnot
 
-/-- **Clause 4, second half.** Exactly one edge leaves `S` at each fresh point. -/
+/-- **Clause 4.** Exactly one edge leaves `S` at each fresh point. -/
 theorem squareMesh_unique_inner_edge {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) (anchors : List Plane) {z : Plane}
     (hz : z ∈ fresh) :
@@ -1151,7 +1149,7 @@ theorem squareMesh_unique_inner_edge {fresh : List Plane}
       ¬ P.seg ⊆ modelCurve :=
   unique_inner_edge_at_fresh (two_le_meshCount δ) hfresh anchors hz
 
-/-- **Clause 5.** The mesh minus `S` is connected. -/
+/-- **Clause 6.** If there is at least one fresh point, the mesh minus `S` is connected. -/
 theorem squareMesh_isConnected_diff {fresh : List Plane}
     (hfresh : ∀ z ∈ fresh, z ∈ modelCurve) (δ : ℝ) (anchors : List Plane) {z₀ : Plane}
     (hz₀ : z₀ ∈ fresh) :

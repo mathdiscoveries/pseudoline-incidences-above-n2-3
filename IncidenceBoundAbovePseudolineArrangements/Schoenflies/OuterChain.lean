@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -571,11 +571,13 @@ theorem disjoint_edgeSet (h : IsPlaneChain Γ drawing G n) {q : ℕ} (hp : p ≤
 
 end IsPlaneChain
 
-/-! ### The assumed step
+/-! ### The step taken as a hypothesis
 
-Everything in the blueprint's proof except this one paragraph is discharged below. -/
+Everything in the blueprint's proof except this one paragraph is proved in this module. -/
 
-/-- **The crosscut step of `lem:outer-chain`, assumed.**
+/-- **The crosscut step of `lem:outer-chain`**, a hypothesis of the theorems below. It is proved
+from the two halves described after it, by `Graph.IsPlaneChain.descent_of_crosscutOff` in
+`Schoenflies/CrosscutEncloses.lean`.
 
 Given a cycle `C` of the block `Γ i ∪ ⋯ ∪ Γ (i+m+2)` that encloses `x`, which has an edge of the
 last member `Γ (i+m+2)` outside `Γ (i+m+1)` *and* an edge of the earlier chain
@@ -610,12 +612,12 @@ def Descent (Γ : ℕ → Graph Plane β) (drawing : β → ℝ → Plane) (n : 
 
 /-! ### `Descent`, split into a combinatorial and a geometric half
 
-`Graph.Descent` is what the main theorem consumes, and `Graph.descent_of_crosscut` derives it
-from the two halves below, doing the splicing and the edge count in between. A module wishing to
-discharge `Descent` may therefore prove these two instead, which is the natural division of
-labour: `CrosscutExists` is a statement about walks in graphs with no geometry in it beyond the
-disjointness of nonconsecutive members, and `CrosscutEncloses` is a statement about **one**
-plane graph, **one** cycle and **one** crosscut, with no chain in it at all. -/
+`Graph.Descent` is what the main theorem consumes, and `Graph.IsPlaneChain.descent_of_crosscutOff`
+in `Schoenflies/CrosscutEncloses.lean` derives it from `CrosscutExists` below and
+`Graph.CrosscutEnclosesOff` there, doing the splicing and the edge count in between.
+`CrosscutExists` is a statement about walks in graphs with no geometry in it beyond the disjointness
+of nonconsecutive members, and `CrosscutEnclosesOff` is a statement about **one** plane graph,
+**one** cycle and **one** crosscut, with no chain in it at all. -/
 
 /-- **The combinatorial half of the descent step.** The blueprint's "choose points `a, b` in the
 relative interiors of these two edges … each of those two arcs must meet `Γ (j-1)` … choose such
@@ -648,7 +650,7 @@ square cycle with cut points `(0,0)` and `(1,1)`, let `R` be the two straight ed
 spliced curves, and `Schoenflies.mem_inside_iff` puts a point of a curve inside neither region.
 
 The repair costs the consumer nothing, because `Graph.OuterOnPairs` already places `x` off the
-whole chain: `Graph.IsPlaneChain.descent_of_crosscutOff` proves `Graph.Descent` below verbatim,
+whole chain: `Graph.IsPlaneChain.descent_of_crosscutOff` proves `Graph.Descent` above verbatim,
 supplying the missing clause from `hout`. This is what the standing rule about naming a missing
 result as an explicit hypothesis buys — the defect surfaced at the discharger, with a
 counterexample, instead of as a `sorry` nobody revisited. -/

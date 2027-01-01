@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -46,9 +46,9 @@ skeleton of `Γ`, the three cases of the union argument, and the component-joini
 `Schoenflies/SquareMeshFixed.lean` proves `pieceListGraph_subdivide_isTwoConnected`: the graph
 of a **raw** subdivided piece list is 2-connected. `Schoenflies/OverlayGraph.lean` builds the
 overlay as `overlayGraph pieces points`, whose edges are the subdivided pieces *oriented and
-deduplicated*. Nothing on `main` connects the two, so no overlay graph anywhere in the
-development was known to be 2-connected — including `Schoenflies.squareMesh`, whose clause 5
-is the subject of the first half of `LocalGrid.lean`.
+deduplicated*. Neither module connects the two, and 2-connectivity of an overlay graph needs that
+connection — also for `Schoenflies.squareMesh`, whose clause 5 is the subject of the first half of
+`LocalGrid.lean`.
 
 Orienting renames an edge `(a, b)` to `(b, a)` and deduplication drops repeats, so the two
 graphs are not equal and are not isomorphic by an identity on edges. But 2-connectivity does
@@ -58,8 +58,9 @@ not see edge *names*: it is a statement about which pairs of vertices are joined
 
 ## What is a hypothesis here, and why
 
-Three things the blueprint's proof uses are hypotheses of the assembled theorems rather than
-lemmas of this module, and all three are statements about `Γ`, never about the grid.
+Besides nondegeneracy and the common points, the assembled theorems take as hypotheses, rather than
+proving, the three things below and `hK` of `gridAttachGraph_isTwoConnected`: that the subdivided
+local grid is 2-connected, which `Schoenflies.localGrid_subdivide_isTwoConnected` supplies.
 
 * `hΓ` of `gridAttachGraph_isTwoConnected` — the skeleton of `Γ`, with the case's crosscut and
   the loop's joining arcs appended and everything subdivided at the crossing points, is still
@@ -72,15 +73,15 @@ lemmas of this module, and all three are statements about `Γ`, never about the 
   `pieceListGraph` and the union argument has to stay combinatorial.
 * `hcov` of `gridAttachGraph_isConnected_diff` — that finitely many representatives meet every
   component of `|L| ∖ C`. This is the blueprint's *"since there are only finitely many
-  components"*, and it is where the loop's termination lives. Nothing on `main` proves finiteness
+  components"*, and it is where the loop's termination lives. This module does not prove finiteness
   of a component count for a plane set.
 * the joining arcs themselves — supplied to `gridAttachGraph_isConnected_diff` as the family
   `Jarc`, with the four properties `lem:polygonal-connected` gives them
-  (`Schoenflies.exists_simple_poly_of_isPreconnected` in `Schoenflies/PolygonalCarrier.lean`
-  produces a polygonal path inside the open connected `D`, and `D ∩ C = ∅` gives `hJC`).
+  (`Schoenflies.exists_simple_poly_of_isPreconnected` in `Schoenflies/SimpleArc.lean` produces a
+  simple polygonal arc inside the open connected `D`, and `D ∩ C = ∅` gives `hJC`).
 
 
-Neither is a restatement of a goal of this module, and both are true.
+None of them is a restatement of a goal of this module.
 -/
 
 open Metric Set
@@ -419,10 +420,10 @@ theorem isConnected_union_joins {A : Set Plane} {r₀ : Plane} (hr₀ : r₀ ∈
 `thm:finite-transfer`(a) — reads the graph, its drawing and its 2-connectivity by name. So the
 graph is a `def` and every clause is a theorem about it. -/
 
-/-- Cut points for a family of segments, together with prescribed extra points that are to
-become vertices whatever else happens. Enlarging the list produced by `exists_cut_points` is
-harmless (`EndsAreCut.mono`, `MeetsAreCut.mono`) and is what makes the two common vertices of
-`lem:union-two-connected` available. -/
+/-- Cut points for a family of segments, together with prescribed extra points; those that lie on
+the segments become vertices whatever else happens. Enlarging the list produced by
+`exists_cut_points` is harmless (`EndsAreCut.mono`, `MeetsAreCut.mono`) and is what makes the two
+common vertices of `lem:union-two-connected` available. -/
 noncomputable def attachPoints (pieces : List Piece) (extra : List Plane) : List Plane :=
   extra ++ (exists_cut_points pieces).choose
 
@@ -438,8 +439,8 @@ theorem attachPoints_meetsAreCut (pieces : List Piece) (extra : List Plane) :
   (exists_cut_points pieces).choose_spec.2.mono (List.subset_append_right _ _)
 
 /-- **The overlay of `lem:polygonal-overlay`, with the convention of
-`rem:polygonal-overlay-convention`**: every intersection of the listed segments is a vertex, and
-so is every prescribed extra point. -/
+`rem:polygonal-overlay-convention`**: every intersection of the listed segments is a vertex, and so
+is every prescribed extra point that lies on one of them. -/
 noncomputable def attachGraph (pieces : List Piece) (extra : List Plane) : Graph Plane Piece :=
   overlayGraph pieces (attachPoints pieces extra)
 
@@ -474,8 +475,9 @@ The joining loop, transported from sets to the graph. What the graph occupies is
 `cover pieces` (`attachGraph_pointSet`), so the whole statement is about covers. -/
 
 /-- **`prop:local-grid-attachment` clause 1.** Adding to a family of segments the joining arcs
-of the loop makes what it occupies, minus `C`, connected. Each joining arc must miss `C` — the
-blueprint's *"because the joining arc lies in `D`"* — and that is the only thing asked of it. -/
+of the loop makes what it occupies, minus `C`, connected. Each joining arc must be connected,
+contain the hub `r₀` and its representative, and miss `C` — the last is the blueprint's *"because
+the joining arc lies in `D`"*; nothing else is asked of it. -/
 theorem isConnected_cover_diff_of_joins {l : List Piece} {C : Set Plane} {r₀ : Plane}
     {reps : List Plane} {J : Plane → List Piece} (hr₀ : r₀ ∈ cover l \ C)
     (hJconn : ∀ r ∈ reps, IsPreconnected (cover (J r)))

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -1116,7 +1116,8 @@ theorem outerSet_realize {d : S.SubdivData} {R : S.Realization}
     exact d.edgeArc_of_ne (d.ne_newEdge₁_of_mem_cells hfc)
       (d.ne_newEdge₂_of_mem_cells hfc)
 
-/-- An unchanged old edge is outer after subdivision only if it was outer before subdivision. -/
+/-- An unchanged old edge that is not outer after subdivision was not outer before it; equivalently,
+an unchanged outer edge stays outer. -/
 theorem old_notMem_outer {d : S.SubdivData} {f : γ}
     (hfe : f ≠ d.edge) (hnew : f ∉ E(d.outer)) :
     f ∉ E(S.outerGraph) := by

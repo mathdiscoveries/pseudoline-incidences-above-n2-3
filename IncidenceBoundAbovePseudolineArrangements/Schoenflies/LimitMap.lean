@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -21,23 +21,23 @@ exactly those properties — a sequence of matched cell structures with two real
 `Realization.Refines` instance between consecutive stages on each side sharing one parent map,
 nested skeleton homeomorphisms, and the two shrinking hypotheses of `prop:shrinking-stars` — and
 everything from the definition of `F` to `prop:interior-homeomorphism` is proved against it.
-Nothing below mentions a mesh, a grid, or a constructor. The still-open construction has to
-produce one `LimitTower`; none of the analysis waits for it.
+Nothing below mentions a mesh, a grid, or a constructor. The construction produces one `LimitTower`
+(`StageSequence.limitTower` in `Schoenflies/StageTower.lean`); none of the analysis depends on how.
 
 ## What is *not* a field
 
 Three things the task list expected to appear as hypotheses turned out to be derivable and are
 therefore proved here rather than assumed.
 
-* **`lem:outer-incidence`.** `docs/ROADMAP.md` records it as done in `CombinatorialInvariance.lean`
-  under `outerEdge_face_corresponds`; that is a different statement (assertion (vi) of
-  `lem:cellulation-invariants`, transported). The real `lem:outer-incidence` — `closure σ` meets
-  `C` iff some outer cell is a subcell of `σ` iff `closure σ'` meets `S` — is proved below as
+* **`lem:outer-incidence`.** `outerEdge_face_corresponds` in `CombinatorialInvariance.lean` is a
+  different statement (assertion (vi) of `lem:cellulation-invariants`, transported). The real
+  `lem:outer-incidence` — `closure σ` meets `C` iff some outer cell is a subcell of `σ` iff
+  `closure σ'` meets `S` — is proved below as
   `Realization.IsCellDecomposition.closure_cell_meets_outer_iff` and, for stars,
   `LimitTower.star_meets_bdry_iff`. The one geometric input it needs is
-  `Realization.outerSet_eq_iUnion_cell`: the realized outer cycle is exactly the union of the
-  open cells of the outer cells, which is a consequence of the two `Realization` clauses
-  `cell_vertex` and `cell_edge` and holds for any subcomplex.
+  `Realization.outerSet_eq_iUnion_cell`: the realized outer cycle is exactly the union of the open
+  cells of the outer cells, which is a consequence of the two `Realization` clauses `cell_vertex`
+  and `cell_edge` and holds for any subcomplex.
 * **Assertion (vii) of `lem:cellulation-invariants`** (every 2-cell boundary a Jordan curve with
   the open cell its bounded region). The limit argument was expected to need it, through
   assertion (viii). It does not: the only use is "a 2-cell is not a proper subcell of a 2-cell",
@@ -45,10 +45,10 @@ therefore proved here rather than assumed.
   There is therefore no field for (vii) and no dependency on it.
 * **`prop:target-skeleton-dense`.** The blueprint's surjectivity proof goes through the density
   of the target skeleton and a compactness argument in `C ∪ D`. That is not needed: the sets
-  `⋂ₙ St_{Γₙ}(car_{Γ'ₙ}(y))` — the *source* stars of the *target* carriers of `y` — are a nested
-  sequence of nonempty compacts, and any point of their intersection is already a preimage of
-  `y`. `prop:target-skeleton-dense` is proved anyway, because the boundary-continuity module
-  cites it, but it is not on the critical path to `prop:F-surjective`.
+  `St_{Γₙ}(car_{Γ'ₙ}(y))` — the *source* stars of the *target* carriers of `y` — are a nested
+  sequence of nonempty compacts, and any point of their intersection is already a preimage of `y`.
+  `prop:target-skeleton-dense` is proved anyway, for completeness. No other module here uses it, and
+  it is not on the critical path to `prop:F-surjective`.
 
 ## The two shrinking hypotheses are not symmetric
 
@@ -59,7 +59,8 @@ of the inverse hold on the open region (they need the pointwise bound at a point
 
 One hypothesis that the blueprint does not state is carried throughout: the closed domains are
 bounded. It is not optional — `Metric.diam` is `0` on an unbounded set, so without it the star
-diameter bounds are false rather than weak — and it is trivially true for a closed Jordan domain.
+diameter bounds could hold and say nothing about distances — and it is trivially true for a closed
+Jordan domain.
 
 ## Blueprint
 
@@ -88,12 +89,11 @@ All of the following live in `Schoenflies.CellStructure`.
 * `prop:inverse-continuous` — `LimitTower.continuousOn_inv`, on the explicit inverse
   `LimitTower.inv`.
 * `prop:interior-homeomorphism` — `LimitTower.isHomeoOn_F` and, with the skeleton clause,
-  `LimitTower.interior_homeomorphism`; in the `Schoenflies.IsHomeoOn` shape that `Endgame.lean`
-  and the boundary-continuity module consume.
+  `LimitTower.interior_homeomorphism`; in the `Schoenflies.IsHomeoOn` shape that
+  `Schoenflies.HasLimitHomeomorphism` (`BoundaryContinuity2.lean`) asks for.
 * `lem:cell-neighborhood` is used, not restated: it is
-  `Realization.IsCellDecomposition.sub_carrier_of_mem_cellNbhd` in `RefinementStars.lean`, and
-  the cross-realization form the limit map needs is
-  `LimitTower.tgtStar_subset_of_mem_cellNbhd`.
+  `Realization.IsCellDecomposition.sub_carrier_of_mem_cellNbhd` in `RefinementStars.lean`, and the
+  cross-realization form the limit map needs is `LimitTower.tgtStar_subset_of_mem_cellNbhd`.
 -/
 
 open Set Metric Bornology Filter
@@ -861,8 +861,8 @@ theorem tgt_carrier_F (hx : x ∈ L.region) (n : ℕ) :
 open scoped Classical in
 /-- **The inverse of `F`**, as an explicit function `Plane → Plane` rather than a bundled
 `Homeomorph`: a chosen preimage in `D`. Surjectivity makes the choice possible and injectivity
-makes it irrelevant. `Endgame.lean` consumes the pair `(F, inv)` in the `IsHomeoOn` shape, which
-needs the inverse named. -/
+makes it irrelevant. `Schoenflies.HasLimitHomeomorphism` (`BoundaryContinuity2.lean`) asks for the
+pair `(F, inv)` in the `IsHomeoOn` shape, which needs the inverse named. -/
 noncomputable def inv (L : LimitTower γ) (y : Plane) : Plane :=
   if h : ∃ x, x ∈ L.region ∧ L.F x = y then h.choose else 0
 
@@ -910,8 +910,8 @@ theorem continuousOn_inv (L : LimitTower γ) : ContinuousOn L.inv L.region' := b
     (dist_le_diam_of_mem (isBounded_srcStar n _) hmem (mem_srcStar_self hxr.1 n)) hn
 
 /-- **`prop:interior-homeomorphism`**: `F : Int(C) → Q°` is a homeomorphism, in the
-`Schoenflies.IsHomeoOn` shape — the map, its explicit inverse, and the four laws on the two
-sets — that `Endgame.lean` and the boundary-continuity module consume. -/
+`Schoenflies.IsHomeoOn` shape — the map, its explicit inverse, and the four laws on the two sets —
+that `Schoenflies.HasLimitHomeomorphism` (`BoundaryContinuity2.lean`) asks for. -/
 theorem isHomeoOn_F (L : LimitTower γ) : IsHomeoOn L.F L.inv L.region L.region' where
   mapsTo := fun _ hx => F_mem_region' hx
   mapsTo_inv := fun _ hy => inv_mem_region hy

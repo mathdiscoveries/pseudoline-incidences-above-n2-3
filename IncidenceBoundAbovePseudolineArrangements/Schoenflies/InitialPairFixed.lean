@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -80,7 +80,7 @@ lists it holds are closed walks of `initSkel` whose cells are exactly `faceCells
   `.target_closure_cell_inter'`, `.target_cell_isComponent`, `.target_cells_ne` —
   `thm:general-crosscut` on both sides, with its hypotheses supplied.
 * `Schoenflies.exists_initialData'`, `Schoenflies.initial_pair'` — `prop:initial-pair`, with the
-  anchor clause and the matched labelling in the statement.
+  anchor clause in the statement; `initial_pair'` also states the matched labelling.
 -/
 
 open Metric Set Topology unitInterval
@@ -90,8 +90,8 @@ namespace Schoenflies
 
 /-- **`thm:jordan` in the shape `thm:general-crosscut` consumes.** Every consumer below feeds
 this to a lemma whose separating hypothesis is universally quantified over curves.
-(`Schoenflies.isSeparating_of_isJordanCurve` is the *polygonal* statement of `Jordan.lean`, and
-is a different hypothesis; this is the general one, now a theorem.) -/
+(`Schoenflies.isSeparating_of_isJordanCurve` is the *polygonal* statement of `FaceCyclesLand.lean`,
+and is a different hypothesis; this is the general one, now a theorem.) -/
 theorem forall_isSeparating_of_isJordanCurve : ∀ S : Set Plane, IsJordanCurve S → IsSeparating S :=
   fun _ h => jordan_curve_theorem h
 

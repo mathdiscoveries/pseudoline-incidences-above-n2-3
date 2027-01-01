@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -64,7 +64,7 @@ that list, so lengthening it is free.
   Lemma 1.2 as the blueprint states it, for a finite union of polygonal sets.
 * `Schoenflies.exists_simple_poly_of_isPreconnected`,
   `Schoenflies.exists_simple_arc_of_isPreconnected` — Lemma 1.1 (polygonal connectedness), in
-  full: any two points of a region are joined in it by a *simple* polygonal arc.
+  full: any two distinct points of a region are joined in it by a *simple* polygonal arc.
 
 ## Two lemmas that belong elsewhere
 
@@ -522,8 +522,8 @@ theorem exists_simple_poly_of_isPreconnected (hΩ : IsOpen Ω) (hconn : IsPrecon
     exists_simple_poly_of_poly (isConnected_poly hus).2 hxy hxu hyu
   exact ⟨vs, hvs, h1, h2, h3.trans hsub, h4⟩
 
-/-- **Lemma 1.1**, in set form: a simple polygonal arc inside the region between any two of
-its points. -/
+/-- **Lemma 1.1**, in set form: a simple polygonal arc inside the region between any two distinct
+points of it. -/
 theorem exists_simple_arc_of_isPreconnected (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hx : x ∈ Ω) (hy : y ∈ Ω) (hxy : x ≠ y) :
     ∃ A ⊆ Ω, IsPolygonal A ∧ IsArcBetween A x y := by

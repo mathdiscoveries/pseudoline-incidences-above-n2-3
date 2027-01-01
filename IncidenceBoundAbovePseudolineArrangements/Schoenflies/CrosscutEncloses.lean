@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -19,15 +19,15 @@ The blueprint sentence this module discharges is one line of the proof of `lem:o
 > The path `R` lies on one side of `C` and is a crosscut there. By `thm:polygonal-crosscut`,
 > exactly one of the two cycles `R ∪ C₁`, `R ∪ C₂` encloses `x`.
 
-`Graph.CrosscutEncloses` of `Schoenflies/OuterChain.lean` is that sentence weakened to *at least*
-one, which is all the descent uses; the weakening is not undone here.
+`Graph.CrosscutEnclosesOff` below is that sentence weakened to *at least* one, for a point `x` off
+the drawing, which is all the descent uses; the weakening is not undone here.
 
 ## One theorem, no case split
 
-The blueprint — and the note in `Schoenflies/OuterChain.lean` — distinguishes the crosscut running
-inside `C` (settled by `Schoenflies.crosscutSplitsRegion`) from the crosscut running outside it
-(`Schoenflies.IsPolygonalCrosscut.inside_exactly_one`). **Neither case distinction is needed.**
-Both are consequences of Lemma 2.7, the parity identity
+The blueprint distinguishes the crosscut running inside `C` (settled by
+`Schoenflies.crosscutSplitsRegion`) from the crosscut running outside it
+(`Schoenflies.IsPolygonalCrosscut.inside_exactly_one`). **Neither case distinction is needed.** Both
+are consequences of Lemma 2.7, the parity identity
 
     π_{A₁ ∪ P} + π_{A₂ ∪ P} = π_J        at *every* point of the plane,
 
@@ -62,23 +62,22 @@ meet **exactly** at those ends. That removes the "the two arcs meet only at the 
 from every consumer's obligations, which matters here because `Graph.IsCycleCrosscut` does not
 record it (see below).
 
-## Two defects of the interface handed to this module — read before integrating
+## Two remarks on the interface
 
-**1. `Graph.CrosscutEncloses` as stated on `main` is false**, and the deliverable is
-`Graph.CrosscutEnclosesOff`, which is it plus one hypothesis: `x ∈ exterior H drawing`. Nothing in
-`Graph.CrosscutEncloses` prevents `x` from lying **on the crosscut's own drawing**: `x` is only
-assumed to be inside the cycle `C`, and a crosscut running inside `C` may pass through `x`. Then
-`x ∈ (A₁ ∪ P) ∩ (A₂ ∪ P)`, so `x` is inside neither spliced curve and the conclusion fails.
+**1. An earlier form of the interface, `CrosscutEncloses`, was false** and has been removed from
+`Schoenflies/OuterChain.lean`; the deliverable is `Graph.CrosscutEnclosesOff`, which is it plus one
+hypothesis: `x ∈ exterior H drawing`. Nothing in the earlier form prevented `x` from lying **on the
+crosscut's own drawing**: `x` was only assumed to be inside the cycle `C`, and a crosscut running
+inside `C` may pass through `x`. Then `x ∈ (A₁ ∪ P) ∩ (A₂ ∪ P)`, so `x` is inside neither spliced
+curve and the conclusion fails.
 
 **The repair costs the chain nothing.** `Graph.OuterOnPairs` already puts `x` off the whole chain
 (`Graph.IsPlaneChain.mem_exterior_chain`), and every block lies inside the chain
 (`Graph.pointSet_mono`), so the clause can be produced where it is needed instead of being carried.
-`Graph.IsPlaneChain.descent_of_crosscutOff` below therefore proves `Graph.Descent` **exactly as it
-stands on `main`**, and `Graph.IsPlaneChain.outer_chain_of_crosscutExists` is `lem:outer-chain` with
-`Graph.CrosscutEncloses` discharged outright. Nothing in `Schoenflies/OuterChain.lean` has to
-change; `Graph.CrosscutEncloses` should simply be deleted, together with
-`Graph.IsPlaneChain.descent_of_crosscut` and `Graph.IsPlaneChain.outer_chain_of_crosscut`, which the
-two theorems here replace.
+`Graph.IsPlaneChain.descent_of_crosscutOff` below therefore proves `Graph.Descent` exactly as
+`Schoenflies/OuterChain.lean` states it, and `Graph.IsPlaneChain.outer_chain_of_crosscutExists` is
+`lem:outer-chain` with `Graph.CrosscutEnclosesOff` proved. The false statement and the two theorems
+that used it are no longer in `Schoenflies/OuterChain.lean`; the two theorems here replace them.
 
 **2. `Graph.IsCycleCrosscut` does not record that the two arcs meet only at the two cut points**,
 although `Graph.IsCycleThrough.split_at` — the theorem that builds them — produces exactly that
@@ -97,10 +96,11 @@ have to add the field.
   `Graph.IsDrawing.mem_walkVertices_of_mem_edgesCover`; general, belongs in
   `Schoenflies/Graph/CycleJordan.lean`.
 * `Graph.CrosscutEnclosesOff`, `Graph.crosscutEnclosesOff` — the geometric half of the descent
-  step of `lem:outer-chain`: `Graph.CrosscutEncloses` with the missing hypothesis restored,
+  step of `lem:outer-chain`: the earlier form with the hypothesis `x ∈ exterior H drawing` added,
   **proved**.
-* `Graph.IsPlaneChain.descent_of_crosscutOff` — `Graph.Descent` from `Graph.CrosscutExists` alone;
-  a drop-in replacement for `Graph.IsPlaneChain.descent_of_crosscut`.
+* `Graph.IsPlaneChain.descent_of_crosscutOff` — `Graph.Descent` from `Graph.OuterOnPairs`,
+  `Graph.CrosscutExists` and `Graph.CrosscutEnclosesOff`; the last is proved here as
+  `Graph.crosscutEnclosesOff`.
 * `Graph.IsPlaneChain.outer_chain_of_crosscutExists` — **`lem:outer-chain`**, assuming only the
   combinatorial half `Graph.CrosscutExists`.
 -/
@@ -396,16 +396,14 @@ theorem IsDrawing.mem_edgesCover_of_mem_walkVertices (h : IsDrawing H drawing) {
 
 /-! ## The geometric half of the descent step
 
-`Graph.CrosscutEncloses` of `Schoenflies/OuterChain.lean`, plus the hypothesis it is missing. -/
+The earlier form described in the module docstring, plus the hypothesis it lacked. -/
 
-/-- **`Graph.CrosscutEncloses` with the clause it is missing**: `x` is off the drawing of `H`.
+/-- **The geometric half of the descent step**, for a point `x` off the drawing of `H`.
 
-Without it the statement is false — see the module docstring. `Graph.CrosscutEncloses` puts `x`
-inside the cycle `C` and nothing more, so a crosscut running inside `C` may pass through `x`; then
-`x` lies on both spliced curves and is inside neither. Everything else is
-`Graph.CrosscutEncloses` verbatim, so that the substitution into
-`Graph.IsPlaneChain.descent_of_crosscut` is mechanical once `Graph.Descent` carries the same
-clause. -/
+Without the clause `x ∈ exterior H drawing` the statement is false — see the module docstring. If
+`x` were only inside the cycle `C`, a crosscut running inside `C` could pass through `x`; then `x`
+would lie on both spliced curves and be inside neither. `Graph.IsPlaneChain.descent_of_crosscutOff`
+supplies this clause from `Graph.OuterOnPairs`. -/
 def CrosscutEnclosesOff (drawing : β → ℝ → Plane) (x : Plane) : Prop :=
   ∀ (H F : Graph Plane β), H.Finite → IsDrawing H drawing →
     (∀ g ∈ E(H), IsPolygonal (edgeArc drawing g)) → x ∈ exterior H drawing →
@@ -490,7 +488,7 @@ theorem crosscutEnclosesOff (drawing : β → ℝ → Plane) (x : Plane) :
     · rintro z (rfl | rfl)
       · exact ⟨hParc.left_mem, hcut z hcc.mem_left⟩
       · exact ⟨hParc.right_mem, hcut z hcc.mem_right⟩
-  -- **The clause `Graph.CrosscutEncloses` is missing**: `x` is off the crosscut, because it is off
+  -- **The clause that the earlier form lacked**: `x` is off the crosscut, because it is off
   -- the whole drawing.
   have hxP : x ∉ edgesCover drawing R := fun hxR =>
     hxext (edgesCover_subset_pointSet (fun g hg => hcc.isPath.edge_mem hg) hxR)
@@ -509,10 +507,10 @@ theorem crosscutEnclosesOff (drawing : β → ℝ → Plane) (x : Plane) :
 The extra hypothesis of `Graph.CrosscutEnclosesOff` does **not** have to be threaded through
 `Graph.Descent`: the chain hypothesis `Graph.OuterOnPairs` already puts `x` off the whole chain
 (`Graph.IsPlaneChain.mem_exterior_chain`), and every block of the chain lies inside it. So the
-repair costs the interface nothing at all — `Graph.Descent` is used here exactly as it stands on
-`main`, and the two theorems below are drop-in replacements for
-`Graph.IsPlaneChain.descent_of_crosscut` and `Graph.IsPlaneChain.outer_chain_of_crosscut` with
-`Graph.CrosscutEncloses` discharged. -/
+repair costs the interface nothing at all — `Graph.Descent` is used here exactly as
+`Schoenflies/OuterChain.lean` states it, and the two theorems below give `Graph.Descent` and
+`lem:outer-chain` with the geometric half `Graph.CrosscutEnclosesOff` discharged by
+`Graph.crosscutEnclosesOff`. -/
 
 namespace IsPlaneChain
 
@@ -520,8 +518,7 @@ variable {Γ : ℕ → Graph Plane β} {G : Graph Plane β} {n : ℕ} {x : Plane
 
 /-- **The descent step from its two halves**, with the geometric half taken in the corrected form
 `Graph.CrosscutEnclosesOff`. The missing clause "`x` is off the drawing of the block" is supplied
-from `Graph.OuterOnPairs`, so `Graph.Descent` is produced with its statement on `main` unchanged.
--/
+from `Graph.OuterOnPairs`, so `Graph.Descent` is produced with its statement unchanged. -/
 theorem descent_of_crosscutOff (h : IsPlaneChain Γ drawing G n)
     (hout : OuterOnPairs Γ drawing n x) (hce : CrosscutExists Γ drawing n x)
     (hcen : CrosscutEnclosesOff drawing x) : Descent Γ drawing n x := by
@@ -541,11 +538,11 @@ theorem descent_of_crosscutOff (h : IsPlaneChain Γ drawing G n)
       e u v a b D R D₁ D₂ hcyc hcc hin e₁ e₂ u₁ v₁ u₂ v₂ T₁ T₂ hc₁ hc₂ hp₁ hp₂)
 
 /-- **`lem:outer-chain` (outer face of a chain), with the geometric half of the descent step
-discharged.** Only `Graph.CrosscutExists` — the purely combinatorial construction of the crosscut
-— is still assumed.
+discharged.** Only `Graph.CrosscutExists` — the purely combinatorial construction of the crosscut —
+is assumed here; `Graph.IsPlaneChain.crosscutExists` in `Schoenflies/CrosscutExists.lean` proves it.
 
-This is `Graph.IsPlaneChain.outer_chain_of_crosscut` with the argument `hcen` supplied by
-`Graph.crosscutEnclosesOff`. -/
+This is `Graph.IsPlaneChain.outer_chain` with `Graph.Descent` supplied by `descent_of_crosscutOff`
+and `Graph.crosscutEnclosesOff`. -/
 theorem outer_chain_of_crosscutExists (h : IsPlaneChain Γ drawing G n)
     (hout : OuterOnPairs Γ drawing n x) (hce : CrosscutExists Γ drawing n x) :
     x ∈ exterior (chainUnion Γ 0 n) drawing ∧

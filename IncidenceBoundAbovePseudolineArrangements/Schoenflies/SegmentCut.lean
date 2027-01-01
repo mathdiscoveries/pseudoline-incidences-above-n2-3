@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -19,15 +19,14 @@ is permanent (`openSegment_left_subset`, `openSegment_right_subset` — each hal
 stays inside the whole's, so nothing later can put a removed point back into an interior).
 
 Everything here is an identity between convex combinations. The `⊇` half of the split is
-convexity; the `⊆` half rescales the parameter, and the only case analysis is on whether the
-far coefficient vanishes.
+convexity; the `⊆` half decides which half the point lies on and rescales the parameter there; the
+one degenerate case is a vanishing far coefficient, when the cut is at `a`.
 
 ## Blueprint
 
-* `segment_split` — cutting at a point of the segment loses nothing; underneath
-  `subdivide_covers`.
+* `segment_split` — cutting at a point of the segment loses nothing; underneath `subdivide_cover`.
 * `openSegment_left_subset`, `openSegment_right_subset` — a cut is permanent; underneath
-  `subdivide_inside`.
+  `subdivide_interior_subset`.
 -/
 
 open Set

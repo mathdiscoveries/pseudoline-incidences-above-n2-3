@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -1426,9 +1426,9 @@ theorem isSourceExtension (hs : 0 < s) (hJ : J.Nondeg)
     exact w.graph_edge_dichotomy hs hJ hJgeom hwindow hf
   isConnected := hconnected
 
-/-- The crosscut construction is a source extension once its concrete geometric attachment
-data are supplied; no separate graph-theoretic 2-connectivity or carrier-connectedness
-hypotheses remain. -/
+/-- The crosscut construction is a source extension once its concrete geometric attachment data are
+supplied. The only connectedness hypothesis left is that of the old source carrier off the outer
+curve; 2-connectivity and connectedness of the mixed graph are derived. -/
 theorem isSourceExtension_of_crosscut_grid_edge (hs : 0 < s) (hJ : J.Nondeg)
     (hJopen : J.seg ⊆ srcDom \ srcOuter)
     (hwindow : Plane.closedSquare p s ⊆ srcDom \ srcOuter)

@@ -27,8 +27,9 @@ step 5.
 
 This file fixes the statement (`IsLineAtInfinity`, `LineAtInfinityTheorem`), shows how a line
 at infinity extends the arrangement (`PseudolineArrangement.extend`), proves the statement for
-arrangements of straight lines (`linesOf_exists_lineAtInfinity`), and proves the local facts
-at a vertex that the general construction starts from:
+arrangements of straight lines `x + sᵢ y + tᵢ z = 0` with distinct slopes `sᵢ`
+(`linesOf_exists_lineAtInfinity`), and proves the local facts at a vertex that the general
+construction starts from:
 
 * `RP2` is Hausdorff, so pseudolines are closed and every point has a neighbourhood that meets
   only the pseudolines through it (`PseudolineArrangement.exists_isOpen_avoid`);
@@ -208,10 +209,10 @@ theorem IsLineAtInfinity.subsingleton {L : Set RP2} (h : IsLineAtInfinity A L) {
 
 end PseudolineArrangement
 
-/-! ## Arrangements of straight lines have a line at infinity -/
+/-! ## Straight lines with distinct slopes have a line at infinity -/
 
-/-- In an arrangement of straight lines, a line with a new slope that avoids the finitely many
-vertices is a line at infinity. -/
+/-- In an arrangement of straight lines `x + sᵢ y + tᵢ z = 0` with distinct slopes `sᵢ`, a line with
+a new slope that avoids the finitely many vertices is a line at infinity. -/
 theorem linesOf_exists_lineAtInfinity {n : ℕ} (s t : Fin n → ℝ) (hs : Function.Injective s) :
     ∃ L, IsLineAtInfinity (linesOf s t hs) L := by
   set A := linesOf s t hs

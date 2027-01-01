@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -47,7 +47,7 @@ holds whatever the two orientations are — `g` carries `R₁.pos d.left` to `R�
 imported from `ArcMonotone` is stated over `uIcc`, which is unordered, so the two halves match
 up without either orientation ever being named. The one place the orientations do surface is
 `SubdivData.targetParam_ends`, which records that the pair `(targetParam 0, targetParam 1)` is
-`(0, 1)` or `(1, 0)` — the input `ArcMonotone.param_mem_Ioo_of_ends` needs to know the new
+`(0, 1)` or `(1, 0)` — the input `ArcMatch.param_mem_Ioo_of_ends` needs to know the new
 target parameter is interior.
 
 ## Blueprint

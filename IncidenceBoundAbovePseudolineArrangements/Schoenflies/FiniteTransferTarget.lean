@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -35,9 +35,11 @@ polygonal-side accessibility.  At a fresh anchor, this module constructs the com
 closed nonboundary edges and discharges compactness, cell absorption, and coverage before
 applying `Schoenflies.polyAccessible_of_stronglyAccessible_in`.  `TargetBoundaryAnchored` and
 the compatibility of the evolving skeleton map now supply strong accessibility automatically.
-Consequently the only remaining input is `TargetEarFreshCombinatorics`: the prescribed ear
-order must say that a wild-boundary endpoint is absent from the current nonboundary carrier and
-incident with one unique current source face.
+The remaining inputs are then boundary anchoring (`NewTargetBoundaryAnchored`) and
+`TargetEarFreshCombinatorics`: the prescribed ear order must say that a wild-boundary endpoint is
+absent from the current nonboundary carrier and incident with one unique current source face. The
+second is proved below from `NoNewNonouterIncidenceAtBoundary` and an outer cycle on the base
+structure, which gives `finite_transfer_toward_source_of_relativeBoundaryGeometry`.
 
 ## Blueprint
 
@@ -55,9 +57,9 @@ incident with one unique current source face.
 * `Schoenflies.TargetBoundaryAnchored`, `Schoenflies.TargetEarFreshCombinatorics`,
   `Schoenflies.targetEarFreshInvariant_of_boundaryAnchored` — the fixed anchor geometry split
   cleanly from the remaining prescribed-ear combinatorics.
-* `Schoenflies.targetTransferOfEars`,
-  `Schoenflies.finite_transfer_toward_source_of_freshInvariant` — the relative-ear induction
-  and direction-(b) theorem assuming only that combinatorial invariant.
+* `Schoenflies.targetTransferOfEars`, `Schoenflies.finite_transfer_toward_source_of_freshInvariant`
+  — the relative-ear induction and direction-(b) theorem assuming `TargetEarFreshInvariant`: strong
+  accessibility and freshness of the boundary endpoints of every ear.
 -/
 
 open Set
@@ -1356,8 +1358,9 @@ theorem GeneratedPair.isCompact_sourceNonboundaryGraph
     IsCompact (pointSet T.sourceNonboundaryGraph T.src.drawing) :=
   (T.src.isDrawing.mono T.sourceNonboundaryGraph_le).isCompact_pointSet
 
-/-- Inside the open Jordan domain, avoiding the compact nonboundary-edge carrier is equivalent
-to avoiding the whole current skeleton; the remaining part of the latter is the outer curve. -/
+/-- A connected subset of the open Jordan domain that misses the compact nonboundary-edge carrier
+and meets a current source 2-cell lies inside that 2-cell. Inside the domain the rest of the
+skeleton is the outer curve, which the set misses. -/
 theorem GeneratedPair.source_cellsAbsorbIn_nonboundary
     (T : GeneratedPair S₀ srcOuter srcDom tgtOuter tgtDom) :
     CellsAbsorbIn (srcDom \ srcOuter)
@@ -1552,8 +1555,9 @@ theorem targetEarFreshCombinatorics_of_noNewNonouterIncidence_of_outerCycle [Inf
   targetEarFreshCombinatorics_of_noNewNonouterIncidence_of_outerIncidenceAtMostTwo
     P hH hnoNew fun _ h => h.outerIncidenceAtMostTwoEverywhere hcycle
 
-/-- The preceding reverse-ear combinatorics follows from the natural base invariant that the
-distinguished outer edges form one simple cycle. -/
+/-- The preceding reverse-ear combinatorics follows from uniqueness of the nonouter ambient edge at
+each boundary point, together with the base invariant that the distinguished outer edges form one
+simple cycle. -/
 theorem targetEarFreshCombinatorics_of_nonouterIncidenceUnique_of_outerCycle [Infinite γ]
     (P : GeneratedPair S₀ srcOuter srcDom tgtOuter tgtDom)
     {H : Graph Plane γ} {Hdraw : γ → ℝ → Plane}
@@ -1619,7 +1623,8 @@ theorem targetEarFreshInvariant_of_boundaryAnchored [Infinite γ]
 /-- Both source endpoints of every nontrivial target ear are polygonally accessible from the
 source face selected by that ear.  This is the geometric invariant direction (b) must maintain:
 off the wild curve it follows from polygonal-side accessibility, while a fresh wild-boundary
-endpoint is supplied by `polyAccessible_of_stronglyAccessible`. -/
+endpoint is supplied by `GeneratedPair.source_polyAccessible_of_fresh`, which applies
+`polyAccessible_of_stronglyAccessible_in`. -/
 def TargetEarEndpointAccessibility [Infinite γ]
     (P : GeneratedPair S₀ srcOuter srcDom tgtOuter tgtDom)
     (H : Graph Plane γ) (Hdraw : γ → ℝ → Plane) : Prop :=

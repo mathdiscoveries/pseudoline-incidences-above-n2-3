@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -47,9 +47,9 @@ single edge, and a path takes no edge twice.
 
 * `Graph.IsTree.three_leaves` — `lem:three-leaf-tree` ("a finite tree with exactly three
   leaves has exactly one vertex of degree at least three; that vertex has degree exactly
-  three, and every other vertex is a leaf or has degree two"), used at the H5 step of
-  `lem:two-components` to produce the three internally disjoint branches of each spanning
-  tree `T_i`.
+  three, and every other vertex is a leaf or has degree two"), which the blueprint uses at the H5
+  step of `lem:two-components` to produce the three internally disjoint branches of each spanning
+  tree `T_i`; the Lean proof of that step (`Schoenflies.exists_tripod`) does not use it.
 * `Graph.IsTree.edge_count` — the same lemma's "a finite tree with `n` vertices has exactly
   `n - 1` edges".
 * `Graph.IsTree.has_leaf`, `Graph.IsTree.delete_leaf` — its "a tree with an edge has a leaf,

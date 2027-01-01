@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0, and two vertex-set memberships of `deleteVerts` unfolded with `Graph.vertexSet_deleteVerts`, which a `module` file needs.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: `Set.restrict` renamed to `Set.domRestrict` for Mathlib v4.35.0, and two vertex-set memberships of `deleteVerts` unfolded with `Graph.vertexSet_deleteVerts`, which a `module` file needs. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -43,7 +43,9 @@ every interior point of the straight chord has sup norm `< 1`, hence lies in `Q�
 ## What is assumed
 
 Exactly two hypotheses are carried, and only by the theorems that need them. Neither is a
-restatement of anything proved here.
+restatement of anything proved here. Both are proved in other modules (`Schoenflies.arc_complement`
+and `Schoenflies.IsCrosscut.hasArcCollars`), and `Schoenflies/InitialPairFixed.lean` states the
+results without them.
 
 * `harc : ∀ A : Set Plane, IsArc A → IsConnected Aᶜ` — `thm:arc-complement`, the standing
   hypothesis of `thm:jordan` in this library. It is what produces `IsSeparating C`, hence the
@@ -82,11 +84,11 @@ restatement of anything proved here.
   `InitialData.skeletonHomeo_eq_u`, the parameter-matching homeomorphism `P → [u(a), u(b)]` on
   the crosscut by `InitialData.skeletonHomeo_cross`).
 * `Schoenflies.InitialData.isCrosscut`, `.isCutPair`, `.source_cells_cover`,
-  `.source_cell_isComponent`, `.source_closure_cell_inter` and their target counterparts —
-  `thm:general-crosscut` applied on each side: the two abstract 2-cells are realized by the two
-  sides of the crosscut, each labelled by the arc equal to the intersection of its closure
-  with the outer cycle.
-* `Schoenflies.InitialData.exists_initialData`, `Schoenflies.initial_pair` —
+  `.source_cell_isComponent`, `.source_closure_cell_inter` and their target counterparts (that of
+  `.source_cell_isComponent` is in `Schoenflies/InitialPairFixed.lean`) — `thm:general-crosscut`
+  applied on each side: the two abstract 2-cells are realized by the two sides of the crosscut, each
+  labelled by the arc equal to the intersection of its closure with the outer cycle.
+* `Schoenflies.exists_initialData`, `Schoenflies.initial_pair` —
   `prop:initial-pair`.
 -/
 
@@ -197,10 +199,10 @@ The six vertices are indexed **cyclically** by `Fin 6`, in the order they occur 
     vert 0 = u⁻¹(1,1)   vert 1 = a   vert 2 = u⁻¹(-1,1)
     vert 3 = u⁻¹(-1,-1) vert 4 = b   vert 5 = u⁻¹(1,-1)
 
-so that `a` lies in the corner arc between corners `0` and `1` and `b` in the corner arc
-between corners `2` and `3` — the nonadjacency of `prop:initial-pair`, here visible as
-`vert 1` and `vert 4` being antipodal in `Fin 6`. `edge i` runs from `vert i` to `vert (i+1)`,
-and `chord` from `vert 1` to `vert 4`.
+so that `a` lies in the corner arc between `vert 0` and `vert 2` and `b` in the corner arc between
+`vert 3` and `vert 5` — the nonadjacency of `prop:initial-pair`, here visible as `vert 1` and
+`vert 4` being antipodal in `Fin 6`. `edge i` runs from `vert i` to `vert (i+1)`, and `chord` from
+`vert 1` to `vert 4`.
 
 The two boundary edge-paths from `a` to `b` are therefore `B₁ = [edge 1, edge 2, edge 3]`
 (through the corners `2, 3`) and `B₂ = [edge 4, edge 5, edge 0]` (through the corners `5, 0`);
@@ -716,8 +718,8 @@ theorem arcOf_true_isArcBetween : IsArcBetween (H.arcOf true) (H.pos 4) (H.pos 1
     rcases h₁ with rfl | rfl <;> rcases h₂ with h | h <;>
       exact absurd h (H.pos_ne (by decide))
 
-/-- **The two boundary arcs meet exactly at `a` and `b`.** Nine pairs of outer edges; six of
-them have no vertex in common at all and contribute nothing. -/
+/-- **The two boundary arcs meet exactly at `a` and `b`.** Nine pairs of outer edges; seven of them
+have no vertex in common at all and contribute nothing. -/
 theorem arcOf_inter : H.arcOf false ∩ H.arcOf true = ({H.pos 1, H.pos 4} : Set Plane) := by
   refine Subset.antisymm ?_ ?_
   · rintro z ⟨hz, hz'⟩
@@ -919,9 +921,9 @@ place the nonadjacency hypothesis is used**: opposite sides, so the straight cho
 `[(α,1), (β,-1)]` has every point other than its ends of sup norm `< 1`, hence in the open
 square and off `S`.
 
-All seven edges are straight, so each is pinned by one coordinate and swept by the other, and
-the fifteen pairwise intersections are interval arithmetic. `hPiece` and `vPiece` are those two
-shapes. -/
+All seven edges are straight. Each of the six outer ones is pinned by one coordinate and swept by
+the other, so their fifteen pairwise intersections are interval arithmetic; `hPiece` and `vPiece`
+are those two shapes. The chord is handled by the sup norm bound above. -/
 
 namespace Plane
 
@@ -1645,8 +1647,8 @@ theorem source_cells_ne (harc : ∀ A : Set Plane, IsArc A → IsConnected Aᶜ)
 
 /-! #### The target side -/
 
-/-- The open square is the bounded region of the model curve: it is open, convex and bounded,
-and its frontier is contained in `S`. -/
+/-- The open square lies in the bounded region of the model curve: it is open, convex and bounded,
+and its frontier is contained in `S`. (Equality is `Schoenflies.inside_modelCurve`.) -/
 theorem openSquare_subset_inside_modelCurve : Plane.openSquare 0 1 ⊆ inside modelCurve := by
   have hbdd : Bornology.IsBounded (Plane.openSquare 0 1) := by
     refine (Metric.isBounded_closedBall (x := (0 : Plane)) (r := 2)).subset fun x hx => ?_
@@ -1812,12 +1814,12 @@ theorem exists_mem_inter_of_dense {C A U W : Set Plane} (hAC : A ⊆ C) (hdense 
 
 variable {C : Set Plane}
 
-/-- **`prop:initial-pair`.** Every Jordan curve carries an initial matched pair: a common
-abstract cell structure with an admissible realization in `C ∪ D` — `C` subdivided at the
-`u`-preimages of the four corners and at two strongly accessible points `a, b` of nonadjacent
-corner arcs, together with a polygonal crosscut of `D` from `a` to `b` — and an admissible
-realization in `Q`, namely `S` correspondingly subdivided together with the straight chord
-`[u(a), u(b)]`.
+/-- **`prop:initial-pair`.** Every Jordan curve carries an initial matched pair: a common abstract
+cell structure with an admissible realization in `C ∪ D` — `C` subdivided at the `u`-preimages of
+the four corners and at two points `a, b` of nonadjacent corner arcs (strongly accessible in the
+proof, which the statement does not record), together with a polygonal crosscut of `D` from `a` to
+`b` — and an admissible realization in `Q`, namely `S` correspondingly subdivided together with the
+straight chord `[u(a), u(b)]`.
 
 `harc` is `thm:arc-complement`, the standing hypothesis of `thm:jordan` in this library. -/
 theorem exists_initialData (harc : ∀ A : Set Plane, IsArc A → IsConnected Aᶜ)
@@ -1885,15 +1887,17 @@ theorem exists_initialData (harc : ∀ A : Set Plane, IsArc A → IsConnected A�
 
 
 /-- **`prop:initial-pair`, assembled.** There is a matched pair whose source realization is `C`
-subdivided at the `u`-preimages of the four corners of `Q` and at two further points `a, b` of
-the countable dense strongly accessible set lying in two nonadjacent corner arcs, together with
-one polygonal crosscut of `D` from `a` to `b`, and whose target realization is `S`
-correspondingly subdivided together with the straight chord `[u(a), u(b)]`.
+subdivided at the `u`-preimages of the four corners of `Q` and at two further points `a, b` lying in
+two nonadjacent corner arcs (chosen strongly accessible in the proof, which this statement does not
+record; see `Schoenflies.initial_pair'`), together with one polygonal crosscut of `D` from `a` to
+`b`, and whose target realization is `S` correspondingly subdivided together with the straight chord
+`[u(a), u(b)]`.
 
 Both realizations realize the one `Schoenflies.initialStructure`, so clause 1 of
 `def:matched-pair` is definitional; clause 2 is the last conjunct; clause 3 is
-`InitialData.skeletonHomeo` together with `InitialData.skeletonHomeo_cross`. Admissibility
-(`def:admissible-graph`) is the first six conjuncts.
+`InitialData.skeletonHomeo` together with `InitialData.skeletonHomeo_cross`. The first seven
+conjuncts are clauses of admissibility (`def:admissible-graph`); the full statement on both sides is
+`InitialData.generatedPair_src_isAdmissible` and `InitialData.generatedPair_tgt_isAdmissible`.
 
 Everything here is available separately, as a function of the `InitialData` produced: this
 bundle exists so that the blueprint statement appears once, in one place. `def:generated-

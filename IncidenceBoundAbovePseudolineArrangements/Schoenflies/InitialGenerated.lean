@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -33,18 +33,18 @@ side. The same is true of weak admissibility (`Schoenflies.HexData.isWeaklyAdmis
 
 The four clauses go as follows.
 
-* `nonempty` — the seven 0-cells are points; the seven open 1-cells are arcs minus their two
-  endpoints (`IsArcBetween.nonempty_diff`); the two 2-cells are the two sides of the crosscut,
-  nonempty by `thm:general-crosscut`.
+* `nonempty` — the six 0-cells are points; the seven open 1-cells are arcs minus their two endpoints
+  (`IsArcBetween.nonempty_diff`); the two 2-cells are the two sides of the crosscut, nonempty by
+  `thm:general-crosscut`.
 * `disjoint` — fifteen cells, but only five kinds of pair. Two vertices are distinct points;
   a vertex misses every open edge it is not an end of (`HexData.mem_outer_iff`,
   `.mem_chord_iff`), and is an end of the ones it does meet; two open edges are disjoint by the
   two meeting conditions of `HexData`; every 1- or 0-cell lies on the skeleton and every 2-cell
   is inside the curve and off the crosscut; and the two 2-cells are the two sides of one
   crosscut.
-* `iUnion_eq` — the 0-cells and open 1-cells reassemble the skeleton `C ∪ P`
-  (`HexData.iUnion_cellSet`), and the two 2-cells exhaust `D ∖ P`
-  (`thm:general-crosscut`), so together they are `C ∪ D`.
+* `iUnion_eq` — all the open cells together make up the skeleton `C ∪ P` and the two open 2-cells
+  (`HexData.iUnion_cellSet`), and the two 2-cells exhaust `D ∖ P` (`thm:general-crosscut`), so
+  together they are `C ∪ D`.
 * `closure_eq` — a finite case check against `Schoenflies.initSub`, the base value of `≼_abs`
   that the blueprint fixes. The four `initSub_iff_*` lemmas below read it off, and then the only
   topology needed is `closure (A ∖ {p, q}) = A` for an arc (`IsArcBetween.closure_diff`) and the
@@ -364,7 +364,7 @@ theorem mem_cellSet_chord_or {z : Plane} (hz : z ∈ H.chordSet) :
     exacts [Or.inr (Or.inl h), Or.inr (Or.inr h)]
   · exact Or.inl ⟨hz, h⟩
 
-/-- **The 0-cells and the open 1-cells reassemble the skeleton `C ∪ P`.** -/
+/-- **All the open cells together make up the skeleton `C ∪ P` and the two open 2-cells.** -/
 theorem iUnion_cellSet (H : HexData) :
     (⋃ c : InitialCell, H.cellSet c) =
       (H.outerArcs ∪ H.chordSet) ∪ (H.cellSet (.face false) ∪ H.cellSet (.face true)) := by
@@ -692,7 +692,8 @@ polygonal and has its interior in the open domain because it is a crosscut.
 
 `rem:intermediate-disconnection` waives connectedness of the open nonboundary part at
 intermediate stages only. The initial pair does satisfy it — `HexData.isConnected_nonboundary` —
-and `InitialData.generatedPair_isAdmissible` records the strong form. -/
+and `InitialData.generatedPair_src_isAdmissible` and `InitialData.generatedPair_tgt_isAdmissible`
+record the strong form. -/
 theorem isWeaklyAdmissible (H : HexData)
     (hcross : IsCrosscut H.outerArcs H.chordSet (H.pos 1) (H.pos 4)) :
     H.realization.IsWeaklyAdmissible H.outerArcs (H.outerArcs ∪ inside H.outerArcs) where

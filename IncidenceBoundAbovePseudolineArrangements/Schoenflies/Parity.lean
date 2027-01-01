@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -63,7 +63,7 @@ zero over the list". `edgesOf` builds a closed chain from a cyclic vertex list, 
   `parity_eq_of_mem_connectedComponentIn` — the first half of Lemma 2.2 (crossing parity):
   `π_C` is locally constant off the polygon, hence constant on each component of the
   complement.
-* `parity_flip` — the second half of Lemma 4.4: the two local sides of an edge have opposite
+* `parity_flip` — the second half of Lemma 2.2: the two local sides of an edge have opposite
   parity.
 * `parity_eq_zero_of_lt` — `π_C = 0` beyond the polygon in the ray direction; the value on
   the unbounded region.
@@ -563,8 +563,8 @@ omit hu in
 theorem fwd_across (q : Plane) (s : ℝ) : fwd u (q + s • Plane.perp u) = fwd u q := by
   rw [fwd_add_smul, fwd_perp]; ring
 
-/-- The segment from `q` in the ray direction is exactly the points at the same height with
-`fwd` in between. -/
+/-- A point at the same height as `q`, with `fwd` in between, lies on the segment from `q` in the
+ray direction. -/
 theorem mem_segment_along {q y : Plane} {s : ℝ} (hs : 0 ≤ s) (h1 : hgt u y = hgt u q)
     (h2 : fwd u q ≤ fwd u y) (h3 : fwd u y ≤ fwd u q + s) :
     y ∈ segment ℝ q (q + s • u) := by
@@ -581,8 +581,8 @@ theorem mem_segment_along {q y : Plane} {s : ℝ} (hs : 0 ≤ s) (h1 : hgt u y =
     exact eq_of_coords hu (by rw [fwd_add_smul, fwd_self hu]; ring)
       (by rw [hgt_add_smul, hgt_self, h1]; ring)
 
-/-- The segment from `q` across the ray direction is exactly the points with the same `fwd`
-and height in between. -/
+/-- A point with the same `fwd` as `q`, and height in between, lies on the segment from `q` across
+the ray direction. -/
 theorem mem_segment_across {q y : Plane} {s : ℝ} (hs : 0 ≤ s) (h1 : fwd u y = fwd u q)
     (h2 : hgt u q ≤ hgt u y) (h3 : hgt u y ≤ hgt u q + s) :
     y ∈ segment ℝ q (q + s • Plane.perp u) := by

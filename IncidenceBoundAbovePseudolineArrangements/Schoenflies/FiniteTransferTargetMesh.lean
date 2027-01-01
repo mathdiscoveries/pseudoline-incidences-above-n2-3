@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -18,15 +18,15 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.SquareMeshCl
 direction (b): every nonouter target edge ending on the model curve must end at the image of a
 strongly accessible source anchor.
 
-The anchored square mesh was built to have exactly this property.  Its clause 4,
-`Schoenflies.squareMesh_inner_edge_at_fresh`, says that every mesh edge which meets the model
-curve without lying in it meets the curve at one of the prescribed fresh points.  Thus, if the
-fresh list consists of target images of strongly accessible source anchors, the whole boundary
-condition follows with no ear-order argument.
+The anchored square mesh was built to have exactly this property. Its clause 3,
+`Schoenflies.squareMesh_inner_edge_at_fresh`, says that every mesh edge which meets the model curve
+without lying in it meets the curve at one of the prescribed fresh points. Thus, if the fresh list
+consists of target images of strongly accessible source anchors, the whole boundary condition
+follows with no ear-order argument.
 
 ## Blueprint
 
-* `Schoenflies.targetBoundaryAnchored_squareMesh` — anchored-square-mesh clause 4 discharges the
+* `Schoenflies.targetBoundaryAnchored_squareMesh` — anchored-square-mesh clause 3 discharges the
   strong-accessibility input of reverse finite transfer.
 * `Schoenflies.targetEarFreshCombinatorics_squareMesh_of_outerIncidenceAtMostTwo` — mesh
   uniqueness and the local two-branch property of the generated outer cycle discharge the
@@ -53,8 +53,8 @@ open Graph
 variable {S₀ : CellStructure Piece} {srcOuter srcDom tgtDom : Set Plane}
 
 /-- At a point of the model curve, two nonouter square-mesh edges cannot both be incident.
-Clause 4 first recognizes the point as fresh from either edge, then its uniqueness half
-identifies the two pieces. -/
+Clause 3 first recognizes the point as fresh from either edge, then clause 4 identifies the two
+pieces. -/
 theorem squareMesh_nonouter_incident_eq
     {fresh anchors : List Plane} (hfresh : ∀ z ∈ fresh, z ∈ modelCurve)
     (delta : ℝ) {z : Plane} (hz : z ∈ modelCurve) {P Q : Piece}
@@ -444,8 +444,10 @@ theorem finite_transfer_toward_source_squareMesh_of_outerCycle
     (targetEarFreshCombinatorics_squareMesh_of_outerCycle P hfresh delta hH hcycle)
 
 /-- Reverse finite transfer for a square mesh whose finitely many `Piece` edge labels have been
-injectively renamed into the abstract cell-name type.  This is the integration form used by the
-`InitialCell`-named initial pair. -/
+injectively renamed into the abstract cell-name type. This form applies to any infinite cell-name
+type, `InitialCell` included; the stage construction uses the overlay version,
+`TargetSegmentCover.finite_transfer_toward_source_relabelledMeshOverlay_of_outerCycle` in
+`Schoenflies/TargetOverlay.lean`. -/
 theorem finite_transfer_toward_source_relabelledSquareMesh_of_outerCycle
     {γ : Type*} [Infinite γ] {Sbase : CellStructure γ}
     (P : GeneratedPair Sbase srcOuter srcDom modelCurve tgtDom)

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -84,11 +84,12 @@ version and belongs beside `Schoenflies.exists_simple_poly_of_union` in
   step: a connected finite polygonal union meeting `C` in exactly two points carries a simple
   polygonal crosscut between them.
 
-`lem:skeleton-crosscuts` has two further halves that are **not** here, because the objects they
-speak about are not yet in Lean: the construction of the connected union `Y = e_a ∪ |Λ| ∪ e_b`
-from a finite stage of the skeleton, and the transport of the crosscut through the finite
-skeleton homeomorphism. Both need the stage/anchor machinery of §"Continuity at the Jordan
-curve"; the extraction between them is what this module supplies.
+`lem:skeleton-crosscuts` has two further halves that are not in this module: the construction of the
+connected union `Y = e_a ∪ |Λ| ∪ e_b` from a finite stage of the skeleton is in
+`Schoenflies/BoundaryContinuity.lean` (`Graph.IsStageOn.exists_crosscut`), and the transport of the
+crosscut through the finite skeleton homeomorphism is in `Schoenflies/BoundaryAnchors.lean`. Both
+need the stage/anchor machinery of §"Continuity at the Jordan curve"; the extraction between them is
+what this module supplies.
 -/
 
 open Metric Set
@@ -137,9 +138,10 @@ theorem StronglyAccessible.polyAccessible (h : StronglyAccessible Ω a) : PolyAc
 /-- **The constructor a consumer holding an arc should use.** A chain that starts at `a`, ends
 somewhere else, and has all of its other points in `Ω` is an access arc.
 
-This is the converse direction of `lem:accessible-endpoints`: the arc that lemma produces makes
-both of its endpoints accessible again, which is what an induction that extends a partial
-construction one crosscut at a time needs. -/
+The far end must itself lie in `Ω`. An arc from `lem:accessible-endpoints` whose other endpoint is
+off `Ω` must therefore first be cut at an interior point; each part then makes its own endpoint
+accessible again, which is what an induction that extends a partial construction one crosscut at a
+time needs. -/
 theorem polyAccessible_of_poly {vs : List Plane} (h : vs ≠ []) (hhead : vs.head h = a)
     (hlast : vs.getLast h ≠ a) (hsub : poly vs \ {a} ⊆ Ω) : PolyAccessible Ω a :=
   ⟨vs, h, hhead, hsub ⟨getLast_mem_poly h, hlast⟩, hsub⟩

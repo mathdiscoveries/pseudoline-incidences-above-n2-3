@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the variable `D'` of two theorems, auto-bound upstream, is bound explicitly.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the variable `D'` of two theorems, auto-bound upstream, is bound explicitly. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -79,9 +79,9 @@ transport, and the substance of (c) is its consequence, `Refines.carrier_congr`.
   `Schoenflies.CellStructure.SplitData.refines` are the only declarations that mention a
   constructor at all.
 
-`Schoenflies.CellStructure.refines_of_elementary` is the shared bridge: both elementary
-operations replace a single cell `c` by a set `N` of fresh cells and send `N` to `c`, so one
-lemma serves both.
+`Schoenflies.CellStructure.refines_of_elementary` is stated for the shape both elementary operations
+share: a single cell `c` is replaced by a set `N` of fresh cells, and `N` is sent to `c`.
+`SplitData.refines` is deduced from it; `SubdivData.IsRefinement.refines` is proved directly.
 -/
 
 open Set Metric Bornology
@@ -212,7 +212,7 @@ end IsCellDecomposition
 /-! ### Refinement
 
 The abstract relation "`R'` refines `R` with parent map `par`". It is deliberately not tied to
-either elementary operation: the limit argument uses only these three clauses. -/
+either elementary operation: the limit argument uses only these four clauses. -/
 
 /-- **`R'` refines `R` along the parent map `par`.**
 
@@ -655,8 +655,9 @@ namespace SplitData
 variable {d : S.SplitData}
 
 /-- **A 2-cell split is a refinement.** The geometric input is assertion (i) at the refined stage
-together with "the split leaves the other cells where they were"; both are supplied by the
-consumer, since the split analogue of `SubdivData.IsRefinement` is not yet on `main`. -/
+together with "the split leaves the other cells where they were"; both are hypotheses here; the
+split analogue of `SubdivData.IsRefinement`, `SplitData.IsRefinement`, is in
+`Schoenflies/CellulationInvariants.lean`. -/
 theorem refines (hS : S.CombInvariants) {R : S.Realization}
     {R' : (S.splitFace d).Realization} {D : Set Plane} (h : R.IsCellDecomposition D)
     (h' : R'.IsCellDecomposition D)

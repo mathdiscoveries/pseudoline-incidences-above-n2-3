@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -29,8 +29,9 @@ by `modelCurve_eq_sides`.
 
 ## The content of Lemma 3.1
 
-The lemma has three clauses. Only the first is proved here; the other two are already on
-`main`, transported along the homeomorphism the first clause supplies:
+The lemma has three clauses. Only the first is proved here. The second is proved in another module,
+directly on the parameter interval and not by transport along this homeomorphism. The third is
+proved only in its version for a simple arc:
 
 * *"`γ` induces a homeomorphism from `S` onto `C`"* — `isJordanCurve_modelCurve` together with
   `IsJordanCurve.homeomorph_modelCurve`. The general fact behind it is `IsLoop.exists_homeomorph`:
@@ -39,8 +40,9 @@ The lemma has three clauses. Only the first is proved here; the other two are al
 * *"two distinct points divide `C` into two simple arcs meeting exactly in those points"* — this
   is `IsJordanCurve.two_arcs` in `Schoenflies/TwoArcs.lean`, proved directly on the parameter
   interval, which is strictly stronger than transporting it from `S`.
-* *"the relatively open subarcs form a basis of the subspace topology"* — `openArc_isRelOpen`,
-  `openArc_subarc_isRelOpen` and `basic_piece_inside_ball` in `Schoenflies/Subarc.lean`.
+* *"the relatively open subarcs form a basis of the subspace topology"* — for a simple arc only, by
+  `image_isRelOpen` and `basic_piece_inside_ball` in `Schoenflies/Subarc.lean`. The first assumes
+  the parametrisation injective on all of `[0,1]`, so the clause is not stated for a Jordan curve.
 
 The route to the homeomorphism is the blueprint's, with the sequence argument replaced by its
 point-set content: `t ↦ γ t` is a continuous surjection from the compact `[0,1]` onto the

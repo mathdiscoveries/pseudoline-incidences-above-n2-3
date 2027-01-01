@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -33,8 +33,9 @@ together.
   together into one crosscut.
 * `Schoenflies.exists_closedPolygon_arcs_oriented` — the realization of a splitting with the
   first arc's *direction* fixed as well, so that two realizations of one arc can be compared.
-* `Graph.IsK33Config.isPolygonal_hexSet`, `…chord_inter_arcA`, `…chord_inter_arcB` — the three
-  curves the crosscut is built from, as polygonal Jordan curves.
+* `Graph.IsK33Config.isPolygonal_hexSet`, `…chord_inter_arcA`, `…chord_inter_arcB` — the six-cycle
+  is polygonal, and the remaining edge meets each half of it in exactly its own two ends: what makes
+  the three curves of the crosscut polygonal Jordan curves.
 * `Graph.IsHexGeneric` — the general-position hypothesis that survives: at each of the two cut
   points, the six-cycle and both spliced curves turn.
 * `Graph.IsK33Config.isHexRealization` — `Graph.IsHexRealization`, discharged from it. **This is
@@ -57,13 +58,15 @@ crosscut forms with the two arcs. `Graph.IsHexGeneric` says exactly that and not
 by the two corner theorems it cannot be weakened while the crosscut is presented as a
 `Schoenflies.IsPolygonalCrosscut`.
 
-For a drawn `K(3,3)` it is the statement that at each of the six vertices the three edges leave
-along three pairwise non-collinear germs. A polygonal drawing need not have that: two of the
+For a drawn `K(3,3)`, asked for every `s`, it is the statement that at each of the six vertices the
+three edges leave along three pairwise non-collinear germs; for one `s` it speaks only of the two
+vertices `x s` and `y (s + 1)`. A polygonal drawing need not have that: two of the
 three edges at a vertex may leave along exactly opposite rays, which is perfectly compatible
-with the drawing condition. The remaining gap is therefore a *bending* lemma — every polygonal
-drawing can be redrawn so that no two edges at a vertex are collinear there — and it is
-genuinely about changing the drawing, not about presentations. `Graph.Bendable` is that
-statement in the shape the theorems below consume; nothing here proves it.
+with the drawing condition. The theorems of this module are therefore conditional on a *bending*
+lemma: every polygonal drawing can be redrawn so that no two edges at a vertex are collinear there.
+It is genuinely about changing the drawing, not about presentations.
+`Schoenflies/Graph/K33Land.lean` proves `lem:k33` without it, with nothing assumed. `Graph.Bendable`
+is the bending lemma in the shape the theorems below consume; nothing here proves it.
 -/
 
 open Metric Set unitInterval
@@ -201,8 +204,9 @@ theorem natCast_ne_zero_of_lt {m t : ℕ} (ht1 : 0 < t) (ht2 : t < m + 3) :
   have := natCast_inj (m := m) ht2 (by omega) h0
   omega
 
-/-- **The first vertex of an arc lies on none of its later edges** — a step index below the
-modulus reaches neither the edge leaving that vertex nor the one arriving at it. -/
+/-- **The first vertex of an arc lies on none of its later edges** — a positive step index below
+`m + 2`, one less than the modulus, reaches neither the edge leaving that vertex nor the one
+arriving at it. -/
 theorem vertex_notMem_edge_natCast (P : ClosedPolygon m) (a : ZMod (m + 3)) {t : ℕ}
     (ht1 : 0 < t) (ht2 : t < m + 2) : P.vertex a ∉ P.edge (a + (t : ZMod (m + 3))) := by
   refine vertex_notMem_edge (fun h => ?_) (fun h => ?_)
@@ -597,8 +601,8 @@ This is not a hypothesis chosen for convenience. `Schoenflies.ClosedPolygon.isCo
 `Schoenflies.ClosedPolygon.exists_vertex_eq_of_isCornerAt` together say that the vertex set of a
 realization *is* the corner set of the curve; a crosscut cutting `C` at these two points forces
 them to be vertices of all three closed polygons, hence corners of all three curves. For a drawn
-`K(3,3)` it says that at each of the six vertices no two of the three edges leave along one
-line. -/
+`K(3,3)` it says that at the two vertices `x s` and `y (s + 1)` no two of the three edges leave
+along one line; asked for every `s`, it says so at all six vertices. -/
 def IsHexGeneric (drawing : β → ℝ → Plane) (e : Fin 3 → Fin 3 → β) (x y : Fin 3 → Plane)
     (s : Fin 3) : Prop :=
   ∀ p ∈ ({x s, y (s + 1)} : Set Plane),
@@ -763,8 +767,8 @@ end IsK33Config
 
 /-- **The bending step**, for the abstract `K(3,3)` on six named points of the plane: every
 polygonal drawing of it can be redrawn, polygonally, so that at each of the six vertices no two
-of the three edges leave along one line. This is the one thing left unproved; see "What is still
-assumed" in the module docstring. -/
+of the three edges leave along one line. It is not proved, and `Schoenflies/Graph/K33Land.lean`
+proves `lem:k33` without it; see "What is still assumed" in the module docstring. -/
 abbrev Bendable (x y : Fin 3 → Plane) : Prop :=
   ∀ dr : Fin 3 × Fin 3 → ℝ → Plane, IsDrawing (k33Graph x y) dr →
     (∀ f ∈ E(k33Graph x y), IsPolygonal (edgeArc dr f)) →

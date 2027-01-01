@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -79,21 +79,19 @@ The new skeleton is a union of two **closed** sets — the old realized skeleton
 (`Realization.isCompact_skeletonSet`) and the drawn ear, which is an arc
 (`EarCrosscut.isArcBetween_earSet`) and hence compact. Continuity of the transported map is the
 pasting lemma `Schoenflies.Plane.continuousOn_union_of_isClosed` on those two pieces; the two
-pieces meet exactly in the ear's two ends (`EarCrosscut.earSet_inter_skeletonSet`, which is
-`SplitData.vertexSet_inter` made geometric), and there the two prescriptions agree. Injectivity
-and the two inverse laws are injectivity on each piece plus the fact that the *images* also meet
-only in the two images of the ends — for which the target-side
-`EarCrosscut.earSet_inter_skeletonSet` is again what is spent. `pos_apply` and `edgeArc_image`
-split into the old cells, where `g`'s own fields serve verbatim, and the ear's cells, where
-`EarHomeo`'s two matching clauses are the statement.
+pieces meet only in the ear's two ends (`EarCrosscut.earSet_inter_skeletonSet`, which is
+`SplitData.vertexSet_inter` made geometric), and there the two prescriptions agree. Injectivity and
+the two inverse laws are injectivity on each piece plus the fact that the *images* also meet only in
+the two images of the ends — for which the target-side `EarCrosscut.earSet_inter_skeletonSet` is
+again what is spent. `pos_apply` and `edgeArc_image` split into the old cells, where `g`'s own
+fields serve verbatim, and the ear's cells, where `EarHomeo`'s two matching clauses are the
+statement.
 
 ## What is *not* here
 
-The **subdivision** analogue — the transported skeleton homeomorphism across an edge
-subdivision — is deliberately absent. It is being built concurrently on branch
-`wt/arc-monotone`, where the missing ingredient (a homeomorphism between two arcs fixing their
-ends is monotone, hence carries initial subarcs to initial subarcs — see the section
-"What is *not* here" of `Schoenflies/RealizeSubdiv.lean`) is the actual content. Nothing below
+The **subdivision** analogue — the transported skeleton homeomorphism across an edge subdivision —
+is not in this module: it is `SubdivData.realizeHomeo` in `Schoenflies/RealizeSubdivHomeo.lean`,
+which rests on the monotonicity results of `Schoenflies/ArcMonotone.lean`. Nothing below
 depends on it, and nothing below should be duplicated there: this module is the split case only.
 
 ## The general lemma this needed
@@ -129,10 +127,10 @@ namespace CellStructure
 
 variable {γ : Type*} {S : CellStructure γ}
 
-/-- **A realized 0-cell is a point of the realized 1-skeleton.** The inlined form of this
-appears at least four times on `main` (`SkeletonHomeo.symm`, `Realization.disjoint_skeleton`
-arguments in `Schoenflies/RealizeSplit.lean`, …); it belongs next to
-`Realization.skeletonSet` in `Schoenflies/CombinatorialInvariance.lean`. -/
+/-- **A realized 0-cell is a point of the realized 1-skeleton.** The inlined form of this appears
+several times elsewhere (`SkeletonHomeo.symm`, `SplitData.EarCrosscut.disjoint_skeleton` arguments
+in `Schoenflies/RealizeSplit.lean`, …); it belongs next to `Realization.skeletonSet` in
+`Schoenflies/CombinatorialInvariance.lean`. -/
 theorem Realization.pos_mem_skeletonSet (R : S.Realization) {v : γ} (hv : v ∈ V(S.skel)) :
     R.pos v ∈ R.skeletonSet :=
   Graph.vertexSet_subset_pointSet (by rw [Realization.vertexSet_graph]; exact ⟨v, hv, rfl⟩)
@@ -166,8 +164,8 @@ theorem skeletonSet_realize {R : S.Realization} {earPos : γ → Plane} {earDraw
   · exact Graph.pointSet_congr fun e he =>
       edgeArc_splitDrawing_of_mem_ear (by rwa [d.edgeSet_earGraph] at he)
 
-/-- **A 2-cell split only grows the realized 1-skeleton.** This is the field
-`Schoenflies.StageSequence.skeletonSet_mono` at a split step. -/
+/-- **A 2-cell split only grows the realized 1-skeleton.** This is what the field
+`Schoenflies.CellStructure.LimitTower.skeletonSet_mono` asks at a split step. -/
 theorem skeletonSet_subset_realize {R : S.Realization} {earPos : γ → Plane}
     {earDraw : γ → ℝ → Plane} (hE : d.EarCrosscut R earPos earDraw) :
     R.skeletonSet ⊆ (d.realize R earPos earDraw hE).skeletonSet :=
@@ -416,7 +414,8 @@ between the two drawn ears, this is the skeleton homeomorphism between the two s
 realizations — `def:matched-pair` clause 3 for the structure `S.splitFace d`.
 
 It is an *extension* of `g`, not a new map: `splitHomeo_eqOn` says it agrees with `g` on the
-whole old realized skeleton, which is precisely the field `StageSequence.skelHomeo_succ`. -/
+whole old realized skeleton, which is precisely the field `CellStructure.LimitTower.skelHomeo_succ`.
+-/
 noncomputable def splitHomeo (g : SkeletonHomeo R₁ R₂)
     (hE₁ : d.EarCrosscut R₁ earPos₁ earDraw₁) (hE₂ : d.EarCrosscut R₂ earPos₂ earDraw₂)
     (m : d.EarHomeo earPos₁ earDraw₁ earPos₂ earDraw₂) :
@@ -493,9 +492,9 @@ noncomputable def splitHomeo (g : SkeletonHomeo R₁ R₂)
 
 /-- **The transported map agrees with `g` on the whole old realized skeleton.**
 
-This is the field `Schoenflies.StageSequence.skelHomeo_succ` at a 2-cell split step: consecutive
-skeleton maps agree wherever both are defined. It holds by definition, which is the point of
-building the map by extension rather than by rebuilding. -/
+This is the field `Schoenflies.CellStructure.LimitTower.skelHomeo_succ` at a 2-cell split step:
+consecutive skeleton maps agree wherever both are defined. It holds by definition, which is the
+point of building the map by extension rather than by rebuilding. -/
 theorem splitHomeo_eqOn :
     EqOn (splitHomeo g hE₁ hE₂ m).toFun g.toFun R₁.skeletonSet :=
   splitMap_eqOn_skeletonSet

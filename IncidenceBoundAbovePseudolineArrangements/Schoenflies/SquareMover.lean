@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -19,13 +19,13 @@ blueprint builds it by coning: the four triangles `conv {x, vᵢ, vᵢ₊₁}` t
 and the affine map of each onto `conv {y, vᵢ, vᵢ₊₁}` fixing the two corners pastes with its
 neighbours along the radial edges.
 
-The construction here is the same map in different coordinates, and it is written so that no
-pasting of four affine pieces is needed. It is the composite of two *shears*. A shear bends
-one coordinate by the piecewise-linear self-map of `[-r, r]` that fixes the two endpoints and
-moves a chosen breakpoint (`bend`), with a displacement that is scaled by a tent function of
-the *other* coordinate (`tent`), so that it dies away to zero on the two transverse sides of
-the square. The first shear moves the first coordinate of `x` to that of `y`, the second moves
-the second coordinate.
+The construction here is a different map with the same properties — it fixes the boundary pointwise
+and carries one point to the other — and it is written so that no pasting of four affine pieces is
+needed. It is the composite of two *shears*. A shear bends one coordinate by the piecewise-linear
+self-map of `[-r, r]` that fixes the two endpoints and moves a chosen breakpoint (`bend`), with a
+displacement that is scaled by a tent function of the *other* coordinate (`tent`), so that it dies
+away to zero on the two transverse sides of the square. The first shear moves the first coordinate
+of `x` to that of `y`, the second moves the second coordinate.
 
 Two features make this cheap. Writing the tent as a minimum of two affine functions makes it
 continuous with no case split at all. And the family of shears is closed under inversion: the
@@ -43,8 +43,9 @@ shear with displacement parameters `k, k'` is undone by the shear with parameter
   against the topological frontier, which `Plane.frontier_closedSquare` identifies with the
   blueprint's boundary square `S`.
 * `Plane.iInter_eq_singleton_of_mem_tail` — the point-set kernel of Proposition (Skeleton
-  agreement). The proposition itself is not statable in the present development; see the
-  section comment at that lemma for exactly what is and is not proved.
+  agreement). The proposition itself is proved in `Schoenflies/LimitMap.lean`
+  (`CellStructure.LimitTower.F_eq_skelHomeo`); see the section comment at that lemma for exactly
+  what is proved there.
 
 Supporting material, of independent use: `Plane.tent` and `Plane.bend` with their algebra,
 `Plane.continuousOn_bend`, the coordinate lemmas `Plane.abs_sub_le_supDist`,
@@ -493,8 +494,8 @@ square carrying `x` to `y` and fixing the boundary pointwise.
 The map is built as two shears: the first moves the first coordinate of `x` to that of `y`
 along the level line of `x`, the second moves the second coordinate along the level line of
 the result. Each shear bends one coordinate by a piecewise-linear map whose displacement dies
-away to zero at the two transverse sides, which is exactly the piecewise-affine cone
-construction of the blueprint, written in coordinates. -/
+away to zero at the two transverse sides, so the boundary is fixed. This replaces the
+piecewise-affine cone construction of the blueprint; it is not the same map. -/
 theorem exists_squareMover {c x y : Plane} {r : ℝ} (hx : x ∈ openSquare c r)
     (hy : y ∈ openSquare c r) :
     ∃ M N : Plane → Plane, IsSquareMover c r M N ∧ M x = y ∧ N y = x := by
@@ -627,9 +628,9 @@ with every finite skeleton map: if `x ∈ G_N ∩ D` then `F x = g_N x`. Its pro
 point-set topology once the combinatorics is in place — the value `g_N x` lies in `T n x` for
 every `n ≥ N`, hence in the intersection, hence is *the* point of the intersection.
 
-That one line is what follows. The proposition itself cannot be stated in this development
-yet: matched cell structures, carriers, stars, the skeleton homeomorphisms `g_n` and the limit
-map `F` do not exist here. What is proved is exactly the implication the proposition rests on,
+That one line is what follows. The proposition itself is `CellStructure.LimitTower.F_eq_skelHomeo`
+in `Schoenflies/LimitMap.lean`, where the cell structures, stars, skeleton homeomorphisms `g_n` and
+the limit map `F` are defined. What is proved is exactly the implication the proposition rests on,
 with the nested stars as an abstract antitone sequence of shrinking compacta and `g_N x` as an
 abstract point of all late terms. -/
 

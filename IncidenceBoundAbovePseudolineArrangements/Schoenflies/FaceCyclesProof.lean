@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -21,8 +21,10 @@ the induction of the blueprint's proof on top of them.
 
 ## READ THIS FIRST: what is assumed
 
-`Graph.face_cycles` **carries a hypothesis, `Schoenflies.CrosscutSplitsRegion`, which nothing
-proves.** It is the exhaustion clause of `thm:polygonal-crosscut` — "the crosscut replaces `F`
+`Graph.face_cycles` **carries a hypothesis, `Schoenflies.CrosscutSplitsRegion`, which this module
+does not prove.** It is proved in `Schoenflies/FaceCyclesLand.lean`
+(`Schoenflies.crosscutSplitsRegion`), where `Graph.face_cycles'` states the lemma without it. It is
+the exhaustion clause of `thm:polygonal-crosscut` — "the crosscut replaces `F`
 by exactly two regions" — stated for a crosscut whose two endpoints are *arbitrary points of
 the curve*. Everything else in the blueprint's proof is discharged here without hypotheses, and
 each of those pieces is a standalone theorem below.
@@ -48,14 +50,9 @@ the crosscut may perfectly well leave a cut vertex along the ray opposite the ar
 `Schoenflies.PrePolygon.deleteLast` — repairs the *realization* and breaks `SameEdges` in the
 same move.
 
-Closing the gap therefore means restating Theorem 2.8 with the edge lists related by *parity*
-rather than by `SameEdges`, for a split made at arbitrary points of the curve. The tools exist:
-`Schoenflies.parity_split` is already stated for arbitrary lists, and
-`Schoenflies.parity_subdivide` (Lemma 2.1) absorbs the difference between a merged piece and its
-two halves. What is missing is the parity theory of presentations carrying redundant vertices —
-`Schoenflies.parity_eq_one_iff` for `Schoenflies.PrePolygon` rather than only for
-`ClosedPolygon`, obtained by carrying the parity along the normalization induction of
-`Schoenflies.PrePolygon.exists_closedPolygon_of_prePolygon`. That is a separate module.
+The gap is closed by the parity theory of presentations carrying redundant vertices, for a split
+made at arbitrary points of the curve: `Schoenflies.PrePolygon.parity_eq_one_iff` in
+`Schoenflies/PrePolygonSep.lean`, used in `Schoenflies/FaceCyclesLand.lean`.
 
 ## Main results
 
@@ -100,8 +97,8 @@ general and belong in `Schoenflies/Graph/Walk.lean` and `Schoenflies/Graph/Cycle
 * `Graph.IsCycleThrough.split_at`, `Graph.IsDrawing.arcs_of_split`,
   `Graph.exists_spliced_cycle` — "Theorem `thm:polygonal-crosscut` replaces `F` by exactly two
   regions, both bounded by cycles", combinatorially.
-* `Schoenflies.CrosscutSplitsRegion` — **the assumed** exhaustion clause of
-  `thm:polygonal-crosscut` at arbitrary cut points.
+* `Schoenflies.CrosscutSplitsRegion` — the exhaustion clause of `thm:polygonal-crosscut` at
+  arbitrary cut points, **assumed** in this module and proved in `Schoenflies/FaceCyclesLand.lean`.
 * `Graph.IsDrawing.hasFaceCycles_union` — one ear.
 * `Graph.face_cycles` — `lem:face-cycles`, modulo `Schoenflies.CrosscutSplitsRegion`.
 -/
@@ -778,10 +775,11 @@ the polygon's edge list **at two of its vertices**; and by
 *corner* of it. In the induction below the two cut points are the ear's endpoints, which are
 graph vertices at which the two cycle edges may perfectly well leave along opposite rays — the
 curve then runs straight through the cut point, which is therefore a vertex of no
-`ClosedPolygon` with that carrier, and no realization theorem can supply one. Discharging this
-hypothesis needs Theorem 2.8 restated for an edge-list split made at arbitrary points, which in
-turn needs the parity theory for polygon presentations carrying redundant vertices
-(`Schoenflies.PrePolygon`) rather than only for `ClosedPolygon`. That is a separate module. -/
+`ClosedPolygon` with that carrier, and no realization theorem can supply one. Proving this
+hypothesis needs Theorem 2.8 restated for an edge-list split made at arbitrary points, which in turn
+needs the parity theory for polygon presentations carrying redundant vertices
+(`Schoenflies.PrePolygon`) rather than only for `ClosedPolygon`. That is done in
+`Schoenflies/PrePolygonSep.lean` and `Schoenflies/FaceCyclesLand.lean`. -/
 
 /-- **The exhaustion clause of the polygonal crosscut theorem, at arbitrary cut points.**
 `J` is a separating polygonal curve cut by the points `p, q` into the arcs `A₁, A₂`; `P` is a
@@ -789,8 +787,9 @@ polygonal crosscut from `p` to `q` meeting `J` only there and running inside the
 The claim is that every component of `Ω ∖ P` is a region of `A₁ ∪ P` or of `A₂ ∪ P` — the
 blueprint's "Theorem 2.8 replaces `F` by exactly two regions, both bounded by cycles".
 
-This is **assumed**, not proved; see the section docstring for why `main`'s Theorem 2.8 does
-not apply. -/
+This is assumed in this module, and proved in `Schoenflies/FaceCyclesLand.lean` as
+`Schoenflies.crosscutSplitsRegion`; see the section docstring for why Theorem 2.8 does not apply
+directly. -/
 def CrosscutSplitsRegion : Prop :=
   ∀ (J A₁ A₂ P Ω : Set Plane) (p q : Plane),
     IsSeparating J → IsPolygonal J → IsPolygonal P →
@@ -949,8 +948,9 @@ by induction that every face is exactly one of the two regions bounded by its bo
 /-- **`lem:face-cycles` (face cycles).** Every face of a finite 2-connected polygonal plane
 graph has a cycle as its boundary and is one of the two complementary regions of that cycle.
 
-**The statement carries the hypothesis `Schoenflies.CrosscutSplitsRegion`**, which is *not*
-proved anywhere: it is the exhaustion clause of `thm:polygonal-crosscut` at a crosscut whose
+**The statement carries the hypothesis `Schoenflies.CrosscutSplitsRegion`**, which is proved later,
+in `Schoenflies/FaceCyclesLand.lean` (`Schoenflies.crosscutSplitsRegion`; `Graph.face_cycles'` is
+the version without it): it is the exhaustion clause of `thm:polygonal-crosscut` at a crosscut whose
 endpoints need not be corners of the curve, and `main`'s Theorem 2.8 cannot supply it — see the
 docstring of `Schoenflies.CrosscutSplitsRegion`. Everything else in the blueprint's proof is
 discharged here: the base cycle and its 2-connectivity (`Schoenflies/FaceCycles.lean`), that

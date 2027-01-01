@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -55,8 +55,8 @@ cells strictly below `F`, and `IsCellDecomposition.faceBoundary_eq_frontier` ide
 `frontier (R.cell F)` as soon as the open 2-cell is open. Assertion (vii) then reads: that
 frontier is a Jordan curve, and `R.cell F` is its `inside`. This is the content every consumer
 uses — (viii) needs only openness of the 2-cell, `lem:star-face-mesh` needs only the closed
-2-cells, and the limit map needs `R.cell F = inside (…)`. Nothing downstream reads the cyclic
-order of the walk.
+2-cells, and the limit map needs `R.cell F = inside (…)`. The cyclic order of the walk is read only
+by the finite-transfer construction, through the separate invariant `CellStructure.BoundaryCycles`.
 
 ## The orientation-aware update of `subdivideEdge`
 
@@ -161,9 +161,9 @@ theorem cellUnion_congr {S₁ S₂ : CellStructure γ} {R₁ : S₁.Realization}
   Set.iUnion₂_congr h
 
 /-- The **realized boundary of a 2-cell**, read off the abstract data: the union of the open
-cells strictly below it. Under assertion (i) this is the topological frontier of the open
-2-cell (`IsCellDecomposition.faceBoundary_eq_frontier`), which is what makes it the right thing
-for the blueprint's "boundary walk of `F`" without a walk being available. -/
+cells strictly below it. Under assertion (i), and when the 2-cell is an open set, this is its
+topological frontier (`IsCellDecomposition.faceBoundary_eq_frontier`), which is what makes it the
+right thing for the blueprint's "boundary walk of `F`" without a walk being available. -/
 def faceBoundary (R : S.Realization) (F : γ) : Set Plane := R.cellUnion (S.subcells F \ {F})
 
 namespace IsCellDecomposition
@@ -251,8 +251,9 @@ theorem isCompact_closure (hJ : R.IsFaceJordan) (hF : F ∈ S.faces) :
     IsCompact (closure (R.cell F)) :=
   Metric.isCompact_of_isClosed_isBounded isClosed_closure (hJ.isBounded hF).closure
 
-/-- **Assertion (vii) in the blueprint's own words**: the union of the open cells strictly below
-a 2-cell is a Jordan curve, and the open 2-cell is its bounded complementary region. -/
+/-- The union of the open cells strictly below a 2-cell is the frontier of the open 2-cell. With
+`isJordanCurve_faceBoundary` and `cell_eq_inside_faceBoundary` below, this gives **assertion (vii)
+in the blueprint's own words**. -/
 theorem faceBoundary_eq (hJ : R.IsFaceJordan) (h : R.IsCellDecomposition D) (hF : F ∈ S.faces) :
     R.faceBoundary F = frontier (R.cell F) :=
   h.faceBoundary_eq_frontier (S.mem_cells_of_mem_faces hF) (hJ.isOpen hF)
@@ -696,7 +697,7 @@ Everything the split needs downstream — assertion (i) at the new stage
 (`IsCrosscutSplit.isFaceJordan`) — is *constructed* from this by
 `Schoenflies.crosscut_theorem`, not assumed.
 
-The four clauses about the ear's own cells are the only thing left assumed: the crosscut theorem
+The five clauses about the ear's own cells are the only thing left assumed: the crosscut theorem
 treats the ear as a single arc `P` and says nothing about how the ear's vertices and edges
 subdivide it. They are statements about the drawing of a path graph and belong with whichever
 module draws the ear. -/

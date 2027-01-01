@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -31,8 +31,8 @@ namespace Schoenflies
 
 variable {γ : Type*} {S₀ : CellStructure γ} {C : Set Plane}
 
-/-- An admissible realization of the closed Jordan domain is exactly a finite stage in the
-form consumed by the skeleton-crosscut theorem. -/
+/-- An admissible realization of the closed Jordan domain satisfies `Graph.IsStageOn`, the
+conditions consumed by the skeleton-crosscut theorem. -/
 theorem CellStructure.Realization.IsAdmissible.isStageOn
     {S : CellStructure γ} {R : S.Realization}
     (h : R.IsAdmissible C (C ∪ inside C)) :

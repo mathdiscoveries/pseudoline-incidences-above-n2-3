@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the type variable `γ` of the section `TargetSegmentCover`, auto-bound upstream, is bound explicitly.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the type variable `γ` of the section `TargetSegmentCover`, auto-bound upstream, is bound explicitly. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -337,9 +337,9 @@ theorem accessibleTargetBoundary_dense_inside
   rw [union_inside_sdiff]
   exact IsRegionOf.inside C
 
-/-- If accessible target-boundary points are relatively dense, then at every positive scale
-there is a finite dense list of accessible points avoiding all old target vertices and hence
-all old nonouter target-edge carriers. -/
+/-- If accessible target-boundary points are relatively dense, then at every positive scale there is
+a finite dense list of accessible points, also a net at that scale, avoiding all old nonouter
+target-edge carriers. The proof chooses them off the old target vertices. -/
 theorem exists_clean_freshDense_of_accessibleTargetBoundary_dense
     (P : GeneratedPair S₀ srcOuter srcDom modelCurve (Plane.closedSquare 0 1))
     (haccessible : modelCurve ⊆ closure (accessibleTargetBoundary P))

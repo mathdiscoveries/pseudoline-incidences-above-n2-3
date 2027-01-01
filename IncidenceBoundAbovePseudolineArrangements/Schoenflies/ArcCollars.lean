@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -16,8 +16,9 @@ public import IncidenceBoundAbovePseudolineArrangements.Schoenflies.StripLocal
 # Two-sided collars along a simple polygonal arc
 
 `Schoenflies/CrosscutAtMostTwo.lean` proves Lemma "At most two sides" assuming
-`Schoenflies.HasArcCollars`: every compact piece of `D ∩ P` has a two-sided collar inside `D`.
-This module discharges that hypothesis for a polygonal arc presented by its vertex list.
+`Schoenflies.HasArcCollars`: every compact connected piece of `D ∩ P` with more than one point has a
+two-sided collar inside `D`. This module discharges that hypothesis for a polygonal arc presented by
+its vertex list.
 
 ## The route: a linear chain, not a cyclic one
 
@@ -44,17 +45,15 @@ What does **not** change is the germ argument at a corner: `Plane.germs_split'` 
 exactly as in the cyclic case, with the incoming ray at vertex `i + 1` written `A.back i` and
 the outgoing one `A.tang (i + 1)`.
 
-## The one thing left open
+## The presentation hypothesis
 
 `PolyArc` is a *presentation*: a simple polygonal arc given by its vertex list, exactly as
 `ClosedPolygon` presents a simple closed polygonal curve. Everything is proved for a `PolyArc`,
 and `Schoenflies.polyArc_crosscut_at_most_two` is Lemma "At most two sides" for one with no
-hypothesis left standing at all. What is *not* proved is the converse presentation statement:
-that a set which happens to be a simple polygonal arc is the carrier of some `PolyArc`. That is
-the arc analogue of `Schoenflies.exists_closedPolygon`, which `Schoenflies/Realization.lean`
-proves for a Jordan curve; it is normalisation, not geometry.
-`Schoenflies.hasArcCollars` therefore carries it as the hypothesis
-`Schoenflies.IsPolyArcCarrier`. See the note at the end of the file for the route.
+hypothesis left standing at all. What this module does not prove is the converse presentation
+statement: that a set which happens to be a simple polygonal arc is the carrier of some `PolyArc`.
+`Schoenflies.hasArcCollars` therefore carries it as the hypothesis `Schoenflies.IsPolyArcCarrier`,
+and `Schoenflies/PolyArcRealize.lean` proves it (`Schoenflies.isPolyArcCarrier_of_isPolygonal`).
 
 The presentation is checked in both other directions, so neither the structure nor the
 hypothesis is vacuous or accidentally false: `Schoenflies.PolyArc.isArcBetween_carrier` and
@@ -445,9 +444,10 @@ end PolyArc
 
 `ArcStrip` is the arc analogue of `Schoenflies.StripData`: the blueprint's "choose the blocks so
 that consecutive ones overlap and nonadjacent closures are disjoint", with every constant named.
-Three fields have no counterpart in the closed case, and they are what makes the collar a collar
-*of `K` inside `D`*: `ball_subset` and `tube_subset` put every piece inside the prescribed open
-set, and `sep_ends` keeps `K` clear of the two ends of the arc, where the collar has no pieces.
+Four fields have no counterpart in the closed case, and they are what makes the collar a collar *of
+`K` inside `D`*: `ball_subset` and `tube_subset` put every piece inside the prescribed open set,
+`subset_carrier` says that `K` lies on the arc, and `sep_ends` keeps `K` clear of the two ends of
+the arc, where the collar has no pieces.
 
 `sep_ends` is not a restriction in the intended application: the two endpoints of a crosscut lie
 outside `D` and `K` lies inside, so the distance from `K` to either endpoint is positive and `R`
@@ -884,7 +884,7 @@ theorem ball_diff_carrier_subset (hi : i < n) :
   · exact Or.inr ⟨harc, hy⟩
   · exact Or.inl ⟨harc, hy⟩
 
-/-- **A tube minus the arc is its two blocks.** -/
+/-- **A tube minus the arc is contained in its two blocks.** -/
 theorem tube_diff_carrier_subset (hi : i ≤ n) :
     S.tube i \ A.carrier ⊆ S.blockL i ∪ S.blockR i := by
   rintro y ⟨⟨h1, h2, h3, h4⟩, hyc⟩
@@ -1932,14 +1932,15 @@ theorem isPolyArcCarrier_segment {a b : Plane} (hab : a ≠ b) :
     segmentPolyArc_vertex_one hab⟩
 
 /-!
-## What is still missing
+## The set-level form
 
-Exactly one thing: `Schoenflies.IsPolyArcCarrier`. Everything above is proved for an arc
-*presented by its vertex list*, and `Schoenflies.hasArcCollars` therefore carries that
-presentation as a hypothesis in place of the blueprint's set-level "`P` is a simple polygonal
-arc" (`IsArcBetween P a b` together with `IsPolygonal P`).
+Everything above is proved for an arc *presented by its vertex list*, and
+`Schoenflies.hasArcCollars` carries that presentation as a hypothesis. The set-level form, for
+`IsArcBetween P a b` together with `IsPolygonal P`, is `Schoenflies.isPolyArcCarrier_of_isPolygonal`
+and `Schoenflies.hasArcCollars_of_isPolygonal` in `Schoenflies/PolyArcRealize.lean`; the sketch of
+that proof which follows is superseded by that file.
 
-The missing theorem is
+That theorem is, in outline for `a ≠ b`,
 
 ```
 theorem isPolyArcCarrier_of_isPolygonal {P : Set Plane} {a b : Plane}
@@ -1965,7 +1966,8 @@ the one `Schoenflies/Realization.lean` takes in the closed case, and its three s
    collinear") and is what `corner` needs; the closed-curve analogue is
    `Schoenflies.PrePolygon.exists_closedPolygon_of_prePolygon`.
 
-None of the three is formalised for an arc. The remaining results require no such interface.
+The construction is carried out for an arc in `Schoenflies/PolyArcRealize.lean`. The remaining
+results require no such interface.
 -/
 
 end Schoenflies

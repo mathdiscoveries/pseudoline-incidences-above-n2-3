@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -23,9 +23,10 @@ The recipe is the blueprint's own, in the blueprint's order:
 
 1. `R` from three sources — the pairwise vertex separations, the distance from each vertex to
    each nonincident edge, and the prescribed open set — each an instance of Lemma 1.4, plus
-   `R ≤ len i` so that a sector cannot run past the far end of an incident edge. The vertex
-   separations are asked for with a factor `2` of slack, which is what the block-versus-sector
-   estimates of `Strip.lean` spend.
+   `R ≤ len i` so that a sector cannot run past the far end of an incident edge. The distances from
+   a vertex to the nonincident edges are asked for with a factor `2` of slack, which is what the
+   block-versus-sector estimates of `Strip.lean` spend; distinct vertices are at least `2 * R`
+   apart, which makes distinct sectors disjoint.
 2. `lam := R / 5`, which gives `2 * lam < R` and, through `R ≤ len i`, also `4 * lam < len i`.
 3. `rho` from the distance of each *trimmed* edge to every other edge, and from the germ
    threshold `rho * (1 + |⟪r₁, r₂⟫|) ≤ lam * |det r₁ r₂|` at every vertex. The determinant is

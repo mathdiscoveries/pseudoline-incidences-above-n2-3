@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the variables of four theorems, auto-bound upstream, are bound explicitly, and one vertex-set membership of `deleteVerts` is unfolded with `vertexSet_deleteVerts`, which a `module` file needs.
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Also: the variables of four theorems, auto-bound upstream, are bound explicitly, and one vertex-set membership of `deleteVerts` is unfolded with `vertexSet_deleteVerts`, which a `module` file needs. Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -215,7 +215,8 @@ theorem edgeArc_relabelDrawing [Nonempty β] (hf : InjOn f E(G))
   change relabelDrawing G f drawing (f e) '' I = drawing e '' I
   rw [relabelDrawing_apply hf he]
 
-/-- Edge relabelling changes neither the occupied point set nor any geometric edge arc. -/
+/-- Edge relabelling does not change the occupied point set. (For the edge arcs see
+`edgeArc_relabelDrawing`.) -/
 theorem pointSet_relabelEdges [Nonempty β] (hf : InjOn f E(G)) :
     pointSet (G.relabelEdges f hf) (relabelDrawing G f drawing) = pointSet G drawing := by
   rw [pointSet, pointSet, vertexSet_relabelEdges, edgeSet_relabelEdges]

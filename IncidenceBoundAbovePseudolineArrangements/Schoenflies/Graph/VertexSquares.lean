@@ -2,7 +2,7 @@
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
-Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section).
+Modified in 2026 (see Schoenflies/NOTICE): converted to a Lean `module` file (public imports, exposed public section). Comments corrected (see Schoenflies/NOTICE).
 -/
 module
 
@@ -47,8 +47,8 @@ Bricks B2, B3 and B4 of `lem:polygonal-redrawing`.
 
 * `Plane.closedBall_subset_closedSquare`, `Plane.closedSquare_subset_ball` — a square sits
   inside a ball and vice versa, the comparison every separation argument passes through.
-* `Plane.supDist_triangle`, `Plane.closedSquare_mono_center`, `Plane.mem_closedSquare_self` —
-  square arithmetic missing from `Schoenflies/Square.lean`.
+* `Plane.closedSquare_mono_center`, `Plane.mem_closedSquare_self` — square arithmetic missing from
+  `Schoenflies/Square.lean`, which does have the triangle inequality `Plane.supDist_triangle`.
 * `exists_last_mem_Icc`, `exists_first_mem_Icc`, `exists_last_mem`, `exists_first_mem` — B3,
   with `isCompact_parameters_mem` behind them.
 * `Graph.IsDrawing.exists_square_at` — B2 at one vertex.
@@ -68,12 +68,11 @@ namespace Plane
 
 /-! ### Square arithmetic
 
-`Schoenflies/Square.lean` has convexity, openness and closedness of `closedSquare` but no
-triangle inequality for `supDist` and no monotonicity at a general centre; both are needed
-here. -/
+`Schoenflies/Square.lean` has convexity, openness and closedness of `closedSquare` and the triangle
+inequality for `supDist`, but no monotonicity at a general centre, which is needed here. -/
 
-/-- Squares about a common centre grow with the radius. `Bounded.closedSquare_mono` says this
-only about the origin. -/
+/-- Squares about a common centre grow with the radius. `Plane.closedSquare_mono` in
+`Schoenflies/Bounded.lean` says this only about the origin. -/
 theorem closedSquare_mono_center (c : Plane) {r s : ℝ} (h : r ≤ s) :
     closedSquare c r ⊆ closedSquare c s := fun _ hx => le_trans hx h
 
